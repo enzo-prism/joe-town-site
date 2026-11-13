@@ -9,6 +9,6 @@
 Replaced obsolete coming-soon/review-pending text in title, description, social metadata, structured data, hero, mobile section, purchase CTAs and FAQs. Added a release-note-based 1.9 section and manual file-transfer FAQ. Removed unsupported fixed building-count claims from purchase answer. Replaced the coming-soon social card with existing platform-neutral artwork. Historical screenshots remain explicitly dated and their asset provenance is unchanged. Existing privacy, analytics, purchase terms and interaction code are unchanged.
 
 ## Verification
-Source validator, JavaScript syntax, JSON-LD parse and diff whitespace checks run before publication. Browser runtime returned no available browsers on the selected Mac, so responsive visual and interactive QA was not performed in this run. No screenshot was recaptured or relabeled as version 1.9. Existing layout classes were reused without CSS or JavaScript changes.
+Source validator, JavaScript syntax, JSON-LD parse and diff whitespace checks run before publication. Browser runtime returned no available browsers on the selected Mac, so responsive visual and interactive QA was not performed in this run. No screenshot was recaptured or relabeled as version 1.9. Existing layout classes were reused with two scoped CSS rules for readable release-card headings and full mobile heading width. JavaScript is unchanged.
 
 Production receipts are reported separately after deployment.

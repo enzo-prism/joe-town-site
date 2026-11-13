@@ -1502,3 +1502,7 @@ html:not(.js) .resource-chain li:after { animation: none; }
 }
 @keyframes gesture-draw-tiny { 0%,15%,100% { transform:translateX(0); } 65%,85% { transform:translateX(25px); } }
 html:not(.js) *,html:not(.js) *::before,html:not(.js) *::after { animation:none!important; transition:none!important; }
+
+/* Release cards reuse the mobile grid without its decorative gesture column. */
+#latest .touch-card { color: #f3efdf; }
+#latest .touch-card h3 { margin-right: 0; }
