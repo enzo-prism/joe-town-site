@@ -1,6 +1,6 @@
 # Joe Town marketing site
 
-Dependency-free static website for Joe Town. The forest-green and parchment field guide combines real gameplay captures, an original animated Blender town, and a clearly labeled preview of the upcoming iPhone and iPad edition.
+Dependency-free static website for Joe Town. The forest-green and parchment field guide combines real gameplay captures, an original animated Blender town, and clearly dated earlier mobile development captures.
 
 ## Develop and validate
 
@@ -34,7 +34,16 @@ The original Blender miniature is explicitly labeled as a 3D illustration. Its e
 
 The mobile chapter adds decorative gesture and device motion. Every continuous animation must obey the page motion control and pause offscreen, in hidden tabs, while navigation is open, or behind the screenshot dialog. Reduced motion, data saver, and no-JavaScript visits start static. Content stays readable without animation or enhancement JavaScript. See `DESIGN.md` for the interaction contract and `design-qa.md` for observed checks.
 
-## Product truth — September 30, 2026
+## Product truth — November 13, 2026
+
+- Joe Town 1.9 iOS build 43 and macOS build 44 were released and verified in App Store Connect as READY_FOR_DISTRIBUTION.
+- The public US Apple lookup independently confirms iPhone/iPad availability, $9.99, and iOS 17 minimum. Its cached version was still 1.8 immediately after release; do not claim all storefronts have propagated.
+- One purchase covers iPhone, iPad and Mac. Version 1.9 adds manual `.joetown` export/import with comparison, explicit replacement and restore. Receiving devices need 1.9 or later. This is NOT automatic sync.
+- Current release copy comes from the exact 1.9 ASC metadata, not current source-tree assumptions. Screenshots remain explicitly historical.
+- The social card uses the existing platform-neutral `images/og.png`; the obsolete coming-soon card remains archived and is no longer referenced by public metadata.
+- See `docs/RELEASE_WEBSITE_2026_11_13.md` for checks and limitations.
+
+## Historical release evidence — September 30, 2026
 
 Live App Store Connect and the US public Apple listing were checked independently:
 

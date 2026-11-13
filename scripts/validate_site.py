@@ -219,20 +219,21 @@ def main() -> int:
                 'as "no gameplay tracking" or explicitly name the Mac game',
             )
 
-    # A downloadable offer must describe the verified public Mac edition.
-    # Mobile is a coming-soon preview until the release record is refreshed.
+    # Release metadata must match the independently checked platform availability.
     schemas = [json.loads(value) for value in re.findall(
         r'<script type="application/ld\+json">(.*?)</script>', index, re.DOTALL)]
     game = next((value for value in schemas if value.get("@type") == "VideoGame"), {})
-    if game.get("gamePlatform") != "Mac" or game.get("operatingSystem") != "macOS 14 or later":
-        fail(errors, "index.html: downloadable schema must remain Mac-only while mobile is pending")
-    if game.get("softwareVersion") != "1.7.1":
-        fail(errors, "index.html: public Mac softwareVersion must match verified 1.7.1")
-    if not re.search(r"Coming to iPhone(?: \+| and) iPad", index):
-        fail(errors, "index.html: pending mobile release must be explicitly labeled coming")
-    for phrase in ("now on iPhone", "download for iPhone", "play the 1.4 update"):
-        if phrase.lower() in index.lower():
-            fail(errors, f"index.html: unverified public mobile release wording {phrase!r}")
+    if game.get("gamePlatform") != ["iPhone", "iPad", "Mac"]:
+        fail(errors, "index.html: release schema must include iPhone, iPad and Mac")
+    if game.get("operatingSystem") != ["iOS 17 or later", "iPadOS 17 or later", "macOS 14 or later"]:
+        fail(errors, "index.html: platform requirements must match verified release")
+    if game.get("softwareVersion") != "1.9":
+        fail(errors, "index.html: softwareVersion must match released 1.9")
+    for phrase in ("coming to iphone", "coming soon", "awaiting app store review", "version 1.7.1"):
+        if phrase in index.lower():
+            fail(errors, f"index.html: stale release wording {phrase!r}")
+    if "manual transfer, not automatic sync" not in index:
+        fail(errors, "index.html: manual transfer must not imply automatic sync")
     index_ids = {value for value, _ in parsers[ROOT / "index.html"].ids}
     for attribute, reference, line in parsers[ROOT / "index.html"].references:
         if reference.startswith("#") and reference[1:] not in index_ids:

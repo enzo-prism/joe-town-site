@@ -1,6 +1,10 @@
 # Joe Town field guide
 
-## Intent
+## Current release contract — November 13, 2026
+
+This update supersedes the September 30 release-status statements below. iPhone, iPad and Mac are available with one purchase. ASC has released 1.9 (iOS 43 / Mac 44). Manual .joetown file transfer requires 1.9+ on receiving devices; no automatic sync. Keep historical captures dated, never present them as version 1.9 screenshots. Existing field-guide layout and interactions are preserved.
+
+## Historical design intent (September 30)
 
 Show a small, believable civilization, explain how it plays, and make the platform decision clear. The website introduces the forthcoming iPhone and iPad edition while giving visitors a direct route to the current Mac game. Real gameplay evidence stays distinct from illustration and future previews.
 
