@@ -47,7 +47,7 @@
   <link rel="preload" as="image" href="images/v16/video/hero-1600.poster.webp" media="(min-width: 1001px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/v16/video/hero-960.poster.webp" media="(min-width: 641px) and (max-width: 1000px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/v16/video/hero-p-720.poster.webp" media="(max-width: 640px)" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261210-v164">
+  <link rel="stylesheet" href="css/style.css?v=20261210-d2">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -152,10 +152,11 @@
         </button>
         <ul id="nav-links" class="nav-links">
           <li><a href="#eras"><img class="nav-ico" src="images/v16/art/bldg_corn_press.webp" alt="" width="325" height="247" loading="lazy"><span>Town</span></a></li>
+          <li><a href="#hours"><img class="nav-ico" src="images/v16/art/fx_firework_0.webp" alt="" width="272" height="274" loading="lazy"><span>Light</span></a></li>
           <li><a href="#flock"><img class="nav-ico" src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" loading="lazy"><span>Flock</span></a></li>
           <li><a href="#raid"><img class="nav-ico" src="images/v16/art/unit_brawler_joe.webp" alt="" width="325" height="298" loading="lazy"><span>Raid</span></a></li>
-          <li><a href="#pond"><img class="nav-ico" src="images/v16/art/water_lotus.webp" alt="" width="244" height="164" loading="lazy"><span>Pond</span></a></li>
-          <li class="nav-extra"><a href="#heroes"><img class="nav-ico" src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" loading="lazy"><span>Heroes</span></a></li>
+          <li class="nav-extra"><a href="#pond"><img class="nav-ico" src="images/v16/art/water_lotus.webp" alt="" width="244" height="164" loading="lazy"><span>Pond</span></a></li>
+          <li><a href="#heroes"><img class="nav-ico" src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" loading="lazy"><span>Heroes</span></a></li>
           <li><a href="#modes"><img class="nav-ico" src="images/v16/art/icon_magic_book.webp" alt="" width="325" height="319" loading="lazy"><span>Modes</span></a></li>
           <li class="nav-extra"><a href="#updates"><img class="nav-ico" src="images/v16/art/icon_league_champion.webp" alt="" width="313" height="325" loading="lazy"><span>What’s new</span></a></li>
           <li><a href="#faq"><img class="nav-ico" src="images/v16/art/icon_currency_star.webp" alt="" width="236" height="325" loading="lazy"><span>FAQ</span></a></li>
@@ -372,6 +373,7 @@
 
     <!-- HOURS -->
     <section class="hours" id="hours" data-bed="village" aria-labelledby="hours-title" style="--hour: 0">
+      <div class="night" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="wrap hours-grid">
         <div class="hours-copy">
           <p class="eyebrow"><span class="new-tag"><!--rel:new16e-->New in 16.4 · in testing<!--/rel--></span></p>
@@ -655,6 +657,7 @@
 
     <!-- HEROES -->
     <section class="heroes" id="heroes" aria-labelledby="heroes-title">
+      <div class="bunting" aria-hidden="true"></div>
       <div class="wrap heroes-grid">
         <div class="heroes-copy">
           <p class="eyebrow">Heroes <span class="new-tag"><!--rel:new16f-->New in 16.4 · in testing<!--/rel--></span></p>
@@ -675,7 +678,7 @@
               <span class="ability-pop" aria-hidden="true">Royal Roar!</span>
               <span class="poof" aria-hidden="true"></span>
             </button>
-            <figcaption><strong>King Joe</strong> leads from the front.</figcaption>
+            <figcaption><strong>King Joe</strong> Leads from the front. <span class="ability-chip">Royal Roar</span></figcaption>
           </figure>
           <figure class="hero-card">
             <button type="button" class="pedestal" data-hero="queen" data-ability="Shadow Plume" data-classic="motion_queen_cluck" data-sunfire="motion_queen_sunfire" data-frostborn="motion_queen_frostborn" data-shadow="motion_queen_shadow" aria-label="Queen Cluck: show Shadow Plume">
@@ -683,7 +686,7 @@
               <span class="ability-pop" aria-hidden="true">Shadow Plume!</span>
               <span class="poof" aria-hidden="true"></span>
             </button>
-            <figcaption><strong>Queen Cluck</strong> picks her shots.</figcaption>
+            <figcaption><strong>Queen Cluck</strong> Picks her shots. <span class="ability-chip">Shadow Plume</span></figcaption>
           </figure>
         </div>
       </div>
@@ -805,7 +808,7 @@
             <div>
               <!--rel:state164--><p class="update-state is-test">In testing</p><!--/rel-->
               <h3>The whole cast, in one light</h3>
-              <p>Four poses for every troop, hero, outfit and siege machine. One light from noon to lantern dusk, sharper walls, and buttons that press down like toys. Plus clearer prices and tutorial steps, and resource counts that fit on every iPhone.</p>
+              <p>Four poses for every troop, hero and siege machine, one light from noon to lantern dusk, sharper walls and toy buttons. Resource counts now fit on every iPhone.</p>
             </div>
           </li>
         </ol>
@@ -908,6 +911,6 @@
     <p class="trailer-hint">Turn your phone sideways to watch full screen.</p>
   </dialog>
 
-  <script src="js/main.js?v=20261210-v164" defer></script>
+  <script src="js/main.js?v=20261210-d2" defer></script>
 </body>
 </html>

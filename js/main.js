@@ -212,6 +212,30 @@
     document.addEventListener('jt:dialog', e => { dialogOpen = e.detail; paint(); });
   })();
 
+  /* Hero parallax: the floating sprites lean toward the pointer -------- */
+  (() => {
+    const hero = $('.hero');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1001px)');
+    if (!hero) return;
+    let raf = 0;
+    let tx = 0, ty = 0, x = 0, y = 0;
+    const step = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      hero.style.setProperty('--px', x.toFixed(3));
+      hero.style.setProperty('--py', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (nx, ny) => { tx = nx; ty = ny; if (!raf) raf = requestAnimationFrame(step); };
+    hero.addEventListener('pointermove', e => {
+      if (!motion || !fine.matches || e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      aim(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1));
+    });
+    hero.addEventListener('pointerleave', () => aim(0, 0));
+    onMotion(on => { if (!on) aim(0, 0); });
+  })();
+
   /* Footage: play only while on screen and while motion is on ---------- */
   const clips = $$('video.clip');
   const onScreen = new Set();

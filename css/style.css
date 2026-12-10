@@ -1229,7 +1229,7 @@ a, button, summary { touch-action: manipulation; }
   html.js .nav-links {
     position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
     top: calc(var(--header-h) + 2px); margin-left: auto; max-width: 520px; min-width: 0;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; border-radius: 26px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; border-radius: 26px;
     transform-origin: top right;
   }
   html.js .nav-links a {
@@ -1453,3 +1453,162 @@ html:not(.js) .pond-hint { display: none; }
 /* Without JavaScript there is no menu sheet: narrow headers keep the brand and the store button only. */
 .btn { white-space: nowrap; }
 @media (max-width: 960px) { html:not(.js) .site-nav { display: none; } }
+
+/* =====================================================================
+   Design pass, 16.4: toy buttons with one color per meaning (the game's
+   16.2 rule), a release board, a royal hall for the heroes, a night sky
+   for lantern dusk, a bigger hero stage and a tighter rhythm.
+   ===================================================================== */
+
+/* Toy buttons: a face sitting on a ledge; pressing sinks the face onto it.
+   Colors mean what they mean in the game: amber spends (the App Store),
+   crimson fights, amethyst is the army, cream is secondary. */
+:root { --amethyst: #8a5cd6; --amethyst-dark: #5b3796; --crimson: #e04a3c; --crimson-dark: #9e2a20; }
+.btn::after { /* the glossy lip along the top of the face */
+  content: ""; position: absolute; left: 10px; right: 10px; top: 4px; height: 38%; border-radius: 12px 12px 40% 40% / 12px 12px 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none;
+}
+.btn > * { position: relative; z-index: 1; }
+.btn { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .08), 0 6px 0 var(--b-dark), 0 16px 22px -10px rgba(42, 29, 18, .55); }
+@media (hover: hover) { .btn:hover { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .08), 0 8px 0 var(--b-dark), 0 22px 26px -12px rgba(42, 29, 18, .55); } }
+.btn:active { transform: translateY(5px); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08), 0 1px 0 var(--b-dark), 0 4px 10px -6px rgba(42, 29, 18, .5); transition-duration: .05s; }
+.army-strike { --b: var(--crimson); --b-dark: var(--crimson-dark); }
+.raid-switch button.is-active { background: linear-gradient(180deg, #ff7a6a, var(--crimson) 55%); color: rgba(255, 246, 230, .82); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 4px 0 var(--crimson-dark); }
+.raid-switch button.is-active strong { color: #fff; }
+.army-pick button.is-active { background: rgba(138, 92, 214, .26); box-shadow: inset 0 0 0 2px #b99af0, 0 4px 0 var(--amethyst-dark); }
+@media (hover: hover) { .army-pick button:hover { background: rgba(138, 92, 214, .18); } }
+.army-chips { color: #cdb6ff; }
+
+/* Release board: three plaques, one per channel, under the hero. */
+.status { background: none; box-shadow: none; padding: 0; width: min(1180px, 100% - var(--gutter) * 2); }
+.status-list { gap: 14px; margin: 0; }
+.status-list li {
+  --tone: var(--meadow); --tone-ink: #3c6d17;
+  position: relative; display: block; padding: 16px 18px 17px; border-radius: 20px; font-size: 15px; line-height: 1.45;
+  background: var(--paper); color: var(--ink-2);
+  box-shadow: 0 0 0 2px rgba(201, 138, 75, .24), 0 6px 0 rgba(141, 90, 43, .28), 0 24px 40px -26px rgba(42, 29, 18, .6);
+}
+.status-list li:has(.is-review) { --tone: var(--honey); --tone-ink: #8a5a07; }
+.status-list li:has(.is-test) { --tone: var(--canal); --tone-ink: #126a74; }
+.status-list li::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 5px; border-radius: 0 0 6px 6px; background: var(--tone); }
+.status-list li > .dot { display: none; }
+.status-list strong { display: table; margin: 4px 0 8px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 1000; letter-spacing: .05em; text-transform: uppercase; color: var(--tone-ink); background: color-mix(in srgb, var(--tone) 20%, transparent); }
+.status-note { border: 0; margin: 14px auto 0; padding: 0; width: max-content; max-width: 100%; color: var(--wood-dark); }
+.status-note::before { content: "★ "; color: var(--gold-dark); }
+.eras { margin-top: 0; }
+.eras::before { height: clamp(180px, 20vw, 300px); }
+
+/* A bigger hero stage on wide screens, with the floating sprites following the pointer. */
+@media (min-width: 1001px) {
+  .hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.38fr); gap: clamp(20px, 3vw, 48px); }
+  .hero-board { rotate: 1.6deg; }
+}
+.hero { --px: 0; --py: 0; }
+.pop-king { transform: translate(calc(var(--px) * -14px), calc(var(--py) * -10px)); }
+.pop-chick { transform: translate(calc(var(--px) * 18px), calc(var(--py) * 12px)); }
+.hero .sun { transform: translate(calc(var(--px) * -22px), calc(var(--py) * -14px)); }
+.hero .sky { transform: translate(calc(var(--px) * -10px), 0); }
+.hero-board-wrap { transform: perspective(1400px) rotateY(calc(var(--px) * -2.2deg)) rotateX(calc(var(--py) * 1.6deg)); transition: transform .5s var(--ease-out); }
+
+/* Rhythm: a little less air between sections on big screens. */
+@media (min-width: 1001px) { .flock { padding-top: clamp(70px, 7vw, 100px); } }
+@media (min-width: 1001px) {
+  .working, .hours, .practice, .pond-section, .heroes, .modes, .devices, .updates, .faq { padding-top: clamp(80px, 8.6vw, 126px); padding-bottom: clamp(80px, 8.6vw, 126px); }
+}
+
+/* ---------- Heroes: the royal hall ---------- */
+.heroes {
+  position: relative; color: var(--cream);
+  background:
+    radial-gradient(30% 60% at 66% 10%, rgba(255, 214, 120, .26), transparent 70%),
+    radial-gradient(30% 60% at 86% 10%, rgba(255, 214, 120, .2), transparent 70%),
+    radial-gradient(70% 50% at 75% 100%, rgba(255, 201, 60, .14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 90px, transparent 90px 180px),
+    linear-gradient(180deg, #4a2347 0%, #34183a 55%, #26122c 100%);
+}
+.bunting {
+  position: absolute; left: 0; right: 0; top: 0; height: 40px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--crimson) 0 52px, var(--gold) 52px 104px, var(--canal) 104px 156px, var(--cream) 156px 208px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 4px no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 4px / 52px 30px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% 4px no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 4px / 52px 30px repeat-x;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .25));
+}
+.motion-on .bunting { animation: bunting-sway 6s ease-in-out infinite; transform-origin: top; }
+@keyframes bunting-sway { 50% { transform: skewX(1.5deg); } }
+.heroes h2, .heroes .heroes-copy > p { color: var(--cream); }
+.heroes .heroes-copy > p { color: rgba(255, 246, 230, .8); }
+.heroes .eyebrow { color: var(--gold); }
+.heroes h2 { text-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+.heroes [data-skin-name] { color: rgba(255, 246, 230, .7); }
+.heroes .skin-switch button:not(.is-active) { background: rgba(255, 250, 240, .1); color: var(--cream); box-shadow: inset 0 0 0 2px rgba(255, 246, 230, .18), 0 4px 0 rgba(0, 0, 0, .3); }
+.heroes .skin-switch button[data-skin="classic"].is-active { background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 var(--gold-dark); }
+.heroes .skin-switch button[data-skin="shadow"].is-active { background: #1b1024; box-shadow: inset 0 0 0 2px #8d73c7, 0 4px 0 #000; }
+.heroes .hero-pair { position: relative; isolation: isolate; }
+.heroes .hero-pair::before { /* two spotlights from the rafters */
+  content: ""; position: absolute; z-index: -1; left: -6%; right: -6%; top: -170px; bottom: 30px; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 236, 170, .28), rgba(255, 236, 170, 0) 85%) 0 0 / 50% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 236, 170, .22), rgba(255, 236, 170, 0) 85%) 100% 0 / 50% 100% no-repeat;
+  clip-path: polygon(18% 0, 32% 0, 46% 100%, 4% 100%, 18% 0, 68% 0, 82% 0, 96% 100%, 54% 100%, 68% 0);
+}
+.heroes .pedestal::before {
+  background: radial-gradient(ellipse at 50% 34%, #f6c862 0 44%, #c98a2b 45% 60%, #8d5a2b 61% 100%);
+  box-shadow: 0 8px 0 #4a2a10, 0 0 0 3px rgba(255, 214, 120, .25), 0 30px 40px -14px rgba(0, 0, 0, .7);
+}
+.heroes .pedestal .strip-img { filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .45)); }
+.heroes .hero-card figcaption { color: rgba(255, 246, 230, .75); font-size: 15.5px; }
+.heroes .hero-card figcaption strong { color: var(--cream); font-size: 21px; }
+.ability-chip {
+  display: table; margin: 10px auto 0; padding: 4px 12px; border-radius: 999px; font-weight: 1000; font-size: 13px; letter-spacing: .02em;
+  background: rgba(255, 201, 60, .16); color: var(--gold); box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .35);
+}
+@media (min-width: 861px) {
+  .heroes-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .heroes .hero-pair { padding-top: 20px; }
+}
+
+/* ---------- Hours: stars and fireflies at lantern dusk ---------- */
+.hours > .wrap { z-index: 2; }
+.night::after { /* lantern glow along the horizon */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background: radial-gradient(60% 70% at 70% 100%, rgba(255, 196, 92, .22), transparent 70%), radial-gradient(40% 60% at 15% 100%, rgba(255, 196, 92, .14), transparent 70%);
+}
+.night { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: clamp(0, calc((var(--hour) - 1.15) * 1.6), 1); transition: opacity .3s; }
+.night::before { /* stars */
+  content: ""; position: absolute; inset: 0 0 40% 0;
+  background:
+    radial-gradient(1.6px 1.6px at 8% 18%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 22% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 36% 26%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 47% 10%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 22%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 74% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 88% 16%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 95% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 14% 44%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 54% 40%, #fff 50%, transparent 51%);
+  opacity: .8;
+}
+.night span {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle, #fffde6 0 28%, #ffe066 46%, rgba(255, 224, 102, 0) 72%);
+  box-shadow: 0 0 18px 7px rgba(255, 214, 90, .5), 0 0 40px 10px rgba(255, 214, 90, .18);
+}
+.motion-on .night span { animation: firefly 7s ease-in-out infinite; }
+.night span:nth-child(1) { left: 6%; top: 70%; animation-delay: -1s; }
+.night span:nth-child(2) { left: 14%; top: 86%; animation-delay: -3s; animation-duration: 9s; }
+.night span:nth-child(3) { left: 24%; top: 76%; animation-delay: -5s; }
+.night span:nth-child(4) { left: 33%; top: 90%; animation-delay: -2s; animation-duration: 8s; }
+.night span:nth-child(5) { left: 41%; top: 80%; animation-delay: -6s; }
+.night span:nth-child(6) { left: 3%; top: 54%; animation-delay: -4s; animation-duration: 10s; }
+.night span:nth-child(7) { left: 18%; top: 62%; animation-delay: -7s; }
+.night span:nth-child(8) { left: 48%; top: 92%; animation-delay: -2.5s; animation-duration: 9s; }
+.night span:nth-child(9) { left: 58%; top: 88%; animation-delay: -1.5s; }
+.night span:nth-child(10) { left: 70%; top: 94%; animation-delay: -4.5s; animation-duration: 8s; }
+.night span:nth-child(11) { left: 82%; top: 90%; animation-delay: -6.5s; }
+.night span:nth-child(12) { left: 92%; top: 84%; animation-delay: -3.5s; animation-duration: 10s; }
+.night span:nth-child(13) { left: 96%; top: 66%; animation-delay: -5.5s; }
+.night span:nth-child(14) { left: 28%; top: 96%; animation-delay: -0.5s; animation-duration: 11s; }
+@keyframes firefly {
+  0%, 100% { translate: 0 0; opacity: .35; }
+  25% { translate: 18px -22px; opacity: 1; }
+  50% { translate: -10px -40px; opacity: .45; }
+  75% { translate: 14px -16px; opacity: 1; }
+}
+.hours-board { transition: box-shadow .4s; }
+.hours.is-night .hours-board { box-shadow: 0 0 0 2px rgba(255, 224, 140, .3), 0 10px 0 -1px #1a1f45, 0 0 60px -10px rgba(255, 214, 120, .35), 0 40px 60px -30px rgba(0, 0, 0, .7); }
