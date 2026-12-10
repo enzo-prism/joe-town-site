@@ -13,3 +13,6 @@ scripts/
 
 # Root-level editable Blender source (anchored so images/v11/art/ still ships).
 /art/
+
+# Not deployed: release state is read by scripts/validate_site.py and scripts/launch_state.py.
+release.json

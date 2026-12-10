@@ -45,8 +45,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/v11/shots/hero-sunlit-2000.webp" imagesrcset="images/v11/shots/hero-sunlit-1100.webp 1100w, images/v11/shots/hero-sunlit-2000.webp 2000w" imagesizes="(min-width: 1200px) 1120px, 94vw">
-  <link rel="stylesheet" href="css/style.css?v=20261209-v11b">
+  <link rel="preload" as="image" href="images/v11/video/hero-sunlit-1600.poster.webp" imagesrcset="images/v11/video/hero-sunlit-960.poster.webp 960w, images/v11/video/hero-sunlit-1600.poster.webp 1600w" imagesizes="(min-width: 1200px) 1120px, 94vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=20261209-v14">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -166,6 +166,11 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
+      <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
+        <svg class="icon icon-off" aria-hidden="true"><use href="images/icons.svg#i-sound-off"></use></svg>
+        <svg class="icon icon-on" aria-hidden="true"><use href="images/icons.svg#i-sound-on"></use></svg>
+        <span class="sound-label">Sound off</span>
+      </button>
       <a class="btn btn-gold btn-small header-cta" href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="header">
         <img src="images/apple-mark.svg" width="14" height="17" alt="" class="apple-mark">Get Joe Town
       </a>
@@ -174,7 +179,7 @@
 
   <main id="main">
     <!-- HERO ----------------------------------------------------------- -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title" data-bed="village">
       <div class="sky" aria-hidden="true">
         <span class="cloud cloud-a"></span><span class="cloud cloud-b"></span><span class="cloud cloud-c"></span>
         <span class="stars"></span>
@@ -188,33 +193,53 @@
             <img src="images/apple-mark.svg" width="16" height="19" alt="" class="apple-mark">
             <span><small>Download on the</small>App Store</span>
           </a>
-          <a class="btn btn-ghost btn-large" href="#village">Tour the village <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost btn-large" href="images/v11/video/joe-town-11-trailer-1080.mp4" data-trailer-open>
+            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg>Watch the trailer
+          </a>
         </div>
         <p class="hero-fine"><span>$9.99 once</span> · <span>iPhone, iPad &amp; Mac</span> · <span>No ads</span> · <span>No in-app purchases</span></p>
       </div>
 
       <div class="diorama wrap">
         <div class="diorama-frame">
-          <picture class="diorama-shot is-active" data-light-shot="sunlit">
-            <img src="images/v11/shots/hero-sunlit-2000.webp" srcset="images/v11/shots/hero-sunlit-1100.webp 1100w, images/v11/shots/hero-sunlit-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="A Joe Town 11 village in morning sun: a dark crystal-crowned Throne Hall ringed by walls, a gold mine, a laboratory, a barracks campfire, and chickens at work on a green meadow." fetchpriority="high">
-          </picture>
-          <picture class="diorama-shot" data-light-shot="golden">
-            <img src="images/v11/shots/hero-golden-2000.webp" srcset="images/v11/shots/hero-golden-1100.webp 1100w, images/v11/shots/hero-golden-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="The same village at golden hour, with warmer light across the roofs." loading="lazy">
-          </picture>
-          <picture class="diorama-shot" data-light-shot="twilight">
-            <img src="images/v11/shots/hero-twilight-2000.webp" srcset="images/v11/shots/hero-twilight-1100.webp 1100w, images/v11/shots/hero-twilight-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="The same village at lantern dusk, with cooler evening light." loading="lazy">
-          </picture>
+          <div class="diorama-shot is-active" data-light-shot="sunlit">
+            <img src="images/v11/video/hero-sunlit-1600.poster.webp" srcset="images/v11/video/hero-sunlit-960.poster.webp 960w, images/v11/video/hero-sunlit-1600.poster.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="864" alt="A Joe Town 11 village in morning sun: a dark crystal-crowned Throne Hall, a laboratory, a barracks campfire, a gold mine and a cannon on a green meadow, with a koi pond in the corner." fetchpriority="high">
+            <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/hero-sunlit-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-sunlit-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/hero-sunlit-960.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-sunlit-1600.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="diorama-shot" data-light-shot="golden">
+            <img src="images/v11/video/hero-golden-1600.poster.webp" srcset="images/v11/video/hero-golden-960.poster.webp 960w, images/v11/video/hero-golden-1600.poster.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="864" alt="The same village at golden hour, with warm amber light across the roofs." loading="lazy">
+            <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/hero-golden-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-golden-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/hero-golden-960.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-golden-1600.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="diorama-shot" data-light-shot="twilight">
+            <img src="images/v11/video/hero-twilight-1600.poster.webp" srcset="images/v11/video/hero-twilight-960.poster.webp 960w, images/v11/video/hero-twilight-1600.poster.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="864" alt="The same village at lantern dusk, with cool moonlight and glowing windows." loading="lazy">
+            <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/hero-twilight-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-twilight-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/hero-twilight-960.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="images/v11/video/hero-twilight-1600.mp4" type="video/mp4">
+            </video>
+          </div>
           <img class="popout popout-king" src="images/v11/art/unit_king_joe.webp" width="269" height="296" alt="">
           <img class="popout popout-queen" src="images/v11/art/unit_queen_cluck.webp" width="239" height="294" alt="">
           <img class="popout popout-gold" src="images/v11/art/icon_currency_gold.webp" width="239" height="245" alt="">
           <img class="popout popout-gem" src="images/v11/art/icon_currency_gem.webp" width="223" height="248" alt="">
-          <p class="shot-tag">Real Joe Town 11 render · TestFlight build</p>
+          <p class="shot-tag"><span class="rec-dot" aria-hidden="true"></span>Captured in-engine · Joe Town 11</p>
         </div>
         <div class="light-switch" role="radiogroup" aria-label="Village lighting">
           <span class="light-switch-label" aria-hidden="true">Light</span>
-          <button type="button" role="radio" aria-checked="true" data-light="sunlit"><span class="ls-icon ls-sun" aria-hidden="true"></span>Sunlit Meadow</button>
-          <button type="button" role="radio" aria-checked="false" data-light="golden"><span class="ls-icon ls-golden" aria-hidden="true"></span>Golden Hour</button>
-          <button type="button" role="radio" aria-checked="false" data-light="twilight"><span class="ls-icon ls-moon" aria-hidden="true"></span>Lantern Dusk</button>
+          <button type="button" role="radio" aria-checked="true" data-light="sunlit"><span class="ls-icon ls-sun" aria-hidden="true"></span>Sunlit<span class="ls-long"> Meadow</span></button>
+          <button type="button" role="radio" aria-checked="false" data-light="golden"><span class="ls-icon ls-golden" aria-hidden="true"></span>Golden<span class="ls-long"> Hour</span></button>
+          <button type="button" role="radio" aria-checked="false" data-light="twilight"><span class="ls-icon ls-moon" aria-hidden="true"></span><span class="ls-long">Lantern </span>Dusk</button>
         </div>
         <button type="button" class="motion-toggle" aria-pressed="false" data-motion-toggle><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
       </div>
@@ -229,15 +254,15 @@
     </section>
 
     <!-- VILLAGE -------------------------------------------------------- -->
-    <section class="section section-meadow" id="village" aria-labelledby="village-title">
+    <section class="section section-meadow" id="village" aria-labelledby="village-title" data-bed="village">
       <div class="wrap">
-        <header class="section-head">
+        <header class="section-head reveal">
           <p class="kicker"><img src="images/v11/art/bldg_throne_t1.webp" width="252" height="256" alt="" class="kicker-icon">Your village</p>
           <h2 id="village-title">From a timber hall to a crystal citadel.</h2>
           <p class="section-lede">Everything grows around your Throne Hall. Place mines and presses, raise walls, start upgrades and watch your builders get to work. Ten Throne Hall levels change what you can build and how your village looks.</p>
         </header>
 
-        <div class="growth" data-tabs>
+        <div class="reveal growth" data-tabs>
           <div class="growth-tabs" role="tablist" aria-label="Throne Hall level">
             <button type="button" role="tab" id="tab-th1" aria-controls="panel-th1" aria-selected="true">
               <img src="images/v11/art/bldg_throne_t1.webp" width="252" height="256" alt=""><span>Throne Hall 1<small>First morning</small></span>
@@ -251,21 +276,45 @@
           </div>
           <div class="growth-panels">
             <figure class="growth-panel" role="tabpanel" id="panel-th1" aria-labelledby="tab-th1">
-              <img src="images/v11/shots/th1-1400.webp" srcset="images/v11/shots/th1-800.webp 800w, images/v11/shots/th1-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A starting village: a small timber-roofed Throne Hall, a gold mine, a vault and a barracks on open meadow." loading="lazy">
+              <div class="clip-frame">
+              <img src="images/v11/video/grow-th1-1280.poster.webp" srcset="images/v11/video/grow-th1-720.poster.webp 720w, images/v11/video/grow-th1-1280.poster.webp 1280w" sizes="(min-width: 1100px) 760px, 92vw" width="1280" height="720" alt="A starting village: a small timber Throne Hall, a gold mine, a vault and a barracks on open meadow." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/grow-th1-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th1-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/grow-th1-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th1-1280.mp4" type="video/mp4">
+            </video>
+              </div>
               <figcaption>A cottage, a gold mine and a lot of meadow. Your first builder is already hammering.</figcaption>
             </figure>
             <figure class="growth-panel" role="tabpanel" id="panel-th5" aria-labelledby="tab-th5">
-              <img src="images/v11/shots/th5-1400.webp" srcset="images/v11/shots/th5-800.webp 800w, images/v11/shots/th5-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A mid-game village with a stone Throne Hall, gold walls, a laboratory and an army camp." loading="lazy">
+              <div class="clip-frame">
+              <img src="images/v11/video/grow-th5-1280.poster.webp" srcset="images/v11/video/grow-th5-720.poster.webp 720w, images/v11/video/grow-th5-1280.poster.webp 1280w" sizes="(min-width: 1100px) 760px, 92vw" width="1280" height="720" alt="A mid-game village with a stone Throne Hall, gold walls, a laboratory and an army camp." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/grow-th5-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th5-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/grow-th5-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th5-1280.mp4" type="video/mp4">
+            </video>
+              </div>
               <figcaption>Stone keeps, gold walls, a laboratory and room for a real army.</figcaption>
             </figure>
             <figure class="growth-panel" role="tabpanel" id="panel-th10" aria-labelledby="tab-th10">
-              <img src="images/v11/shots/th10-1400.webp" srcset="images/v11/shots/th10-800.webp 800w, images/v11/shots/th10-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A late-game village with a dark crystal-crowned Throne Hall, lava-glow walls and a brass laboratory." loading="lazy">
+              <div class="clip-frame">
+              <img src="images/v11/video/grow-th10-1280.poster.webp" srcset="images/v11/video/grow-th10-720.poster.webp 720w, images/v11/video/grow-th10-1280.poster.webp 1280w" sizes="(min-width: 1100px) 760px, 92vw" width="1280" height="720" alt="A late-game village with a dark crystal-crowned Throne Hall and a brass laboratory." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" loop>
+              <source src="images/v11/video/grow-th10-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th10-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/grow-th10-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/grow-th10-1280.mp4" type="video/mp4">
+            </video>
+              </div>
               <figcaption>The crystal crown. At its top level the hall itself awakens as a defense.</figcaption>
             </figure>
           </div>
         </div>
 
-        <div class="evolve">
+        <div class="reveal evolve">
           <div class="evolve-copy">
             <h3>Upgrades you can see from across the map.</h3>
             <p>Twelve buildings get an all-new model at their higher tiers. Vaults and silos fill from empty to overflowing. New construction starts as a real dirt-and-timber site with stakes and a pulley crane.</p>
@@ -293,11 +342,53 @@
           </ul>
         </div>
 
-        <div class="economy">
+        <div class="reveal economy">
           <div class="res"><img src="images/v11/art/icon_currency_gold.webp" width="239" height="245" alt="" loading="lazy"><span><strong>Gold</strong> from hoist-wheel mines</span></div>
           <div class="res"><img src="images/v11/art/icon_currency_corn.webp" width="182" height="246" alt="" loading="lazy"><span><strong>Corn</strong> from humming presses</span></div>
           <div class="res"><img src="images/v11/art/icon_currency_relic.webp" width="184" height="250" alt="" loading="lazy"><span><strong>Relics</strong> from deep drills</span></div>
           <div class="res"><img src="images/v11/art/icon_currency_gem.webp" width="223" height="248" alt="" loading="lazy"><span><strong>Gems</strong> earned by playing, never sold</span></div>
+        </div>
+
+        <div class="kingdom reveal" id="kingdom">
+          <div class="kingdom-head">
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-map"></use></svg>Explore</p>
+            <h3>Walk the whole kingdom.</h3>
+            <p>One real Joe Town 11 village, rendered from the game at full size. Drag to look around, pinch or use the buttons to zoom, and tap a marker to meet the building.</p>
+          </div>
+          <div class="map" data-map>
+            <div class="map-viewport" tabindex="0" role="group" aria-roledescription="map" aria-label="Kingdom map. Use arrow keys to pan and plus or minus to zoom.">
+              <div class="map-world">
+                <img src="images/v11/map/map-2000.webp" srcset="images/v11/map/map-2000.webp 2000w, images/v11/map/map-4000.webp 4000w" sizes="(min-width: 1200px) 1180px, 96vw" width="2000" height="1166" alt="A wide view of a Joe Town 11 village in the middle of a large meadow, with a river and stone bridge, a trader's tent, an airship dock, a koi pond and a windmill around it." loading="lazy" draggable="false">
+              <button type="button" class="spot" style="--x:50.00%;--y:45.34%" data-name="Throne Hall" data-art="images/v11/art/bldg_throne_t4.webp" data-text="The heart of Joe Town. Upgrading it unlocks new defenses, troops and building tiers."><span class="spot-label">Throne Hall</span></button>
+              <button type="button" class="spot" style="--x:43.25%;--y:48.81%" data-name="Builder Hut" data-art="images/v11/art/unit_builder_joe.webp" data-text="Home to a Builder Joe. More huts mean more upgrades running at once."><span class="spot-label">Builder Hut</span></button>
+              <button type="button" class="spot" style="--x:54.05%;--y:39.56%" data-name="Builder Hut" data-art="images/v11/art/unit_builder_joe.webp" data-text="Home to a Builder Joe. More huts mean more upgrades running at once."><span class="spot-label">Builder Hut</span></button>
+              <button type="button" class="spot" style="--x:51.35%;--y:56.91%" data-name="Gold Mine" data-art="images/v11/art/bldg_gold_mine.webp" data-text="Hoists gold out of the hillside over time. Tap its floating bubble to collect."><span class="spot-label">Gold Mine</span></button>
+              <button type="button" class="spot" style="--x:62.14%;--y:45.34%" data-name="Corn Press" data-art="images/v11/art/icon_currency_corn.webp" data-text="Presses golden corn over time. Tap it to harvest."><span class="spot-label">Corn Press</span></button>
+              <button type="button" class="spot" style="--x:37.86%;--y:45.34%" data-name="Gold Vault" data-art="images/v11/art/bldg_gold_vault_full.webp" data-text="Raises how much gold you can hold, and visibly fills with treasure."><span class="spot-label">Gold Vault</span></button>
+              <button type="button" class="spot" style="--x:50.00%;--y:34.94%" data-name="Corn Silo" data-art="images/v11/art/icon_currency_corn.webp" data-text="Stores the corn that trains armies and pays for research."><span class="spot-label">Corn Silo</span></button>
+              <button type="button" class="spot" style="--x:56.75%;--y:52.28%" data-name="Barracks" data-art="images/v11/art/bldg_barracks.webp" data-text="Trains the flock, from Brawler Joes up to stronger fighters."><span class="spot-label">Barracks</span></button>
+              <button type="button" class="spot" style="--x:41.90%;--y:39.56%" data-name="Army Camp" data-art="images/v11/art/unit_chonk_rooster.webp" data-text="Your trained troops wait around the campfires here, ready to raid."><span class="spot-label">Army Camp</span></button>
+              <button type="button" class="spot" style="--x:47.30%;--y:53.44%" data-name="Cannon" data-art="images/v11/art/turret_cannon_se.webp" data-text="A reliable ground cannon. Its barrel swivels to track raiders while the plinth stays put."><span class="spot-label">Cannon</span></button>
+              <button type="button" class="spot" style="--x:39.21%;--y:53.44%" data-name="Laboratory" data-art="images/v11/art/bldg_laboratory.webp" data-text="Permanently upgrades your troop and spell levels."><span class="spot-label">Laboratory</span></button>
+              <button type="button" class="spot" style="--x:56.75%;--y:36.09%" data-name="Flock Hall" data-art="images/v11/art/ui_kingdom_crest.webp" data-text="Garrisons allied reinforcements that join you on offense and defense."><span class="spot-label">Flock Hall</span></button>
+              <button type="button" class="spot spot-scenery" style="--x:31.10%;--y:18.20%" data-name="Trader" data-art="images/v11/art/prop_airship_dock.webp" data-text="A traveling trader sets up camp with a weekly stock of goods."><span class="spot-label">Trader</span></button>
+              <button type="button" class="spot spot-scenery" style="--x:68.75%;--y:20.40%" data-name="Sky Outpost" data-art="images/v11/art/prop_airship_dock.webp" data-text="Restore the airship dock to bring Master Otto aboard as your sixth builder."><span class="spot-label">Sky Outpost</span></button>
+              <button type="button" class="spot spot-scenery" style="--x:80.60%;--y:25.70%" data-name="River bridge" data-art="images/v11/art/prop_toy_fountain.webp" data-text="A stone bridge and a rooster fountain. Tap the fountain and it answers."><span class="spot-label">River bridge</span></button>
+              <button type="button" class="spot spot-scenery" style="--x:23.10%;--y:76.10%" data-name="Koi pond" data-art="images/v11/art/prop_toy_lantern_post.webp" data-text="Lily pads, lotus flowers and koi. Tap the water to make it splash."><span class="spot-label">Koi pond</span></button>
+              <button type="button" class="spot spot-scenery" style="--x:13.60%;--y:61.60%" data-name="Meadow windmill" data-art="images/v11/art/prop_toy_windmill.webp" data-text="Give the sails a spin. Most things in the village react when you poke them."><span class="spot-label">Meadow windmill</span></button>
+              </div>
+            </div>
+            <div class="map-tools">
+              <button type="button" class="map-btn" data-zoom="in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-plus"></use></svg></button>
+              <button type="button" class="map-btn" data-zoom="out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-minus"></use></svg></button>
+              <button type="button" class="map-btn" data-zoom="reset" aria-label="Show the whole map"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-reset"></use></svg></button>
+            </div>
+            <div class="map-card" aria-live="polite" hidden>
+              <img src="images/v11/art/bldg_throne_t4.webp" width="282" height="300" alt="" class="map-card-art">
+              <div><h4 class="map-card-name">Throne Hall</h4><p class="map-card-text"></p></div>
+              <button type="button" class="map-card-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -305,19 +396,20 @@
     <!-- DEFENSE -------------------------------------------------------- -->
     <section class="section section-stone" id="defense" aria-labelledby="defense-title">
       <div class="wrap defense">
-        <div class="turret-stage" aria-hidden="true">
-          <div class="turret">
+        <div class="turret-stage reveal">
+          <button type="button" class="turret" data-turret data-facing="se" aria-label="Fire the cannon">
             <img src="images/v11/art/base_cannon_plinth.webp" width="248" height="179" alt="" class="turret-base" loading="lazy">
             <img src="images/v11/art/turret_cannon_se.webp" width="234" height="190" alt="" class="turret-head head-se" loading="lazy">
             <img src="images/v11/art/turret_cannon_ne.webp" width="235" height="200" alt="" class="turret-head head-ne" loading="lazy">
-          </div>
-          <div class="turret-cast">
+          </button>
+          <p class="turret-hint"><span class="hint-pointer">Move your pointer and the barrel follows. Click to fire.</span><span class="hint-touch">Tap the cannon to fire. Tap around it to aim.</span></p>
+          <div class="turret-cast" aria-hidden="true">
             <img src="images/v11/art/bldg_mortar.webp" width="254" height="239" alt="" loading="lazy">
             <img src="images/v11/art/bldg_sunbeam_tower.webp" width="167" height="286" alt="" loading="lazy">
             <img src="images/v11/art/bldg_wizard_tower_t2.webp" width="213" height="277" alt="" loading="lazy">
           </div>
         </div>
-        <div class="defense-copy">
+        <div class="reveal defense-copy">
           <p class="kicker kicker-light">Defense</p>
           <h2 id="defense-title">Defenses that turn to face the fight.</h2>
           <p class="section-lede">In Joe Town 11, turrets are built in two pieces. The stone plinth stays put while the barrel swivels to track its target, and only the barrel kicks when it fires.</p>
@@ -332,34 +424,94 @@
     </section>
 
     <!-- RAID ----------------------------------------------------------- -->
-    <section class="section section-dusk" id="raid" aria-labelledby="raid-title">
+    <section class="section section-dusk" id="raid" data-biome="b8" data-bed="raid" aria-labelledby="raid-title">
       <div class="wrap">
-        <header class="section-head section-head-light">
+        <header class="section-head section-head-light reveal">
           <p class="kicker kicker-light"><img src="images/v11/art/unit_chonk_rooster.webp" width="270" height="293" alt="" class="kicker-icon">Raid</p>
           <h2 id="raid-title">Sixty stages. Ten biomes. One very determined flock.</h2>
           <p class="section-lede">Scout the base, pin your plan, then drop troops where you want them. Pause the battle, slow it to half speed, and watch the replay afterward to see where it went right.</p>
         </header>
 
-        <div class="biomes" data-tabs>
+        <div class="reveal biomes" data-tabs>
           <div class="biome-view">
             <figure class="biome-panel" role="tabpanel" id="panel-b8" aria-labelledby="tab-b8">
-              <img src="images/v11/shots/battle-8-1600.webp" srcset="images/v11/shots/battle-8-900.webp 900w, images/v11/shots/battle-8-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="An early raid: Brawler Joes and Feather Archers march on a small walled base among autumn trees." loading="lazy">
+              <img src="images/v11/video/battle-8-1280.poster.webp" srcset="images/v11/video/battle-8-720.poster.webp 720w, images/v11/video/battle-8-1280.poster.webp 1280w" sizes="(min-width: 1200px) 1120px, 94vw" width="1280" height="720" alt="An early raid: the flock breaks into a small walled base and leaves it in rubble." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1">
+              <source src="images/v11/video/battle-8-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-8-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/battle-8-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-8-1280.mp4" type="video/mp4">
+            </video>
+              <ol class="beats" aria-hidden="true">
+                <li data-t="0">The flock lands at the edge of the walls.</li>
+                <li data-t="3">Pyro Hens torch the first huts.</li>
+                <li data-t="6.5">The mine, the vault, the hall: rubble.</li>
+              </ol>
+              <p class="raid-done" aria-hidden="true"><span>Raid replay</span></p>
             </figure>
             <figure class="biome-panel" role="tabpanel" id="panel-b22" aria-labelledby="tab-b22">
-              <img src="images/v11/shots/battle-22-1600.webp" srcset="images/v11/shots/battle-22-900.webp 900w, images/v11/shots/battle-22-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A raid on a meadow base with cannons, mortars and rocket launchers; damage numbers rise as troops break in." loading="lazy">
+              <img src="images/v11/video/battle-22-1280.poster.webp" srcset="images/v11/video/battle-22-720.poster.webp 720w, images/v11/video/battle-22-1280.poster.webp 1280w" sizes="(min-width: 1200px) 1120px, 94vw" width="1280" height="720" alt="Ember Drakes and Pyro Hens raid a meadow base with cannons and mortars until it is rubble." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1">
+              <source src="images/v11/video/battle-22-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-22-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/battle-22-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-22-1280.mp4" type="video/mp4">
+            </video>
+              <ol class="beats" aria-hidden="true">
+                <li data-t="0">Drakes and hens hit the outer ring.</li>
+                <li data-t="3.5">Rage drives the push through the middle.</li>
+                <li data-t="7">Where a village stood, a field of rubble.</li>
+              </ol>
+              <p class="raid-done" aria-hidden="true"><span>Raid replay</span></p>
             </figure>
             <figure class="biome-panel" role="tabpanel" id="panel-b33" aria-labelledby="tab-b33">
-              <img src="images/v11/shots/battle-33-1600.webp" srcset="images/v11/shots/battle-33-900.webp 900w, images/v11/shots/battle-33-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A dense base ringed by stone and gold walls, under attack at its lower edge." loading="lazy">
+              <img src="images/v11/video/battle-33-1280.poster.webp" srcset="images/v11/video/battle-33-720.poster.webp 720w, images/v11/video/battle-33-1280.poster.webp 1280w" sizes="(min-width: 1200px) 1120px, 94vw" width="1280" height="720" alt="A freeze spell coats a dense walled base in ice crystals as troops push through the gold and stone walls." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1">
+              <source src="images/v11/video/battle-33-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-33-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/battle-33-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-33-1280.mp4" type="video/mp4">
+            </video>
+              <ol class="beats" aria-hidden="true">
+                <li data-t="0">Freeze locks the cannons in ice.</li>
+                <li data-t="3">Walls slow the flock down. Briefly.</li>
+                <li data-t="7">King Joe clears the inner ring.</li>
+              </ol>
+              <p class="raid-done" aria-hidden="true"><span>Raid replay</span></p>
             </figure>
             <figure class="biome-panel" role="tabpanel" id="panel-b45" aria-labelledby="tab-b45">
-              <img src="images/v11/shots/battle-45-1600.webp" srcset="images/v11/shots/battle-45-900.webp 900w, images/v11/shots/battle-45-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="King Joe and an Ember Drake lead a raid into a golden-plains fortress with violet and gold walls." loading="lazy">
+              <img src="images/v11/video/battle-45-1280.poster.webp" srcset="images/v11/video/battle-45-720.poster.webp 720w, images/v11/video/battle-45-1280.poster.webp 1280w" sizes="(min-width: 1200px) 1120px, 94vw" width="1280" height="720" alt="King Joe and Queen Cluck lead a raid into a golden-plains fortress with violet and gold walls." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1">
+              <source src="images/v11/video/battle-45-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-45-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/battle-45-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-45-1280.mp4" type="video/mp4">
+            </video>
+              <ol class="beats" aria-hidden="true">
+                <li data-t="0">King Joe and Queen Cluck lead the charge.</li>
+                <li data-t="3.5">Every hut on the wall line falls.</li>
+                <li data-t="7.5">The defenders answer with chained lightning.</li>
+              </ol>
+              <p class="raid-done" aria-hidden="true"><span>Raid replay</span></p>
             </figure>
             <figure class="biome-panel" role="tabpanel" id="panel-b58" aria-labelledby="tab-b58">
-              <img src="images/v11/shots/battle-58-1600.webp" srcset="images/v11/shots/battle-58-900.webp 900w, images/v11/shots/battle-58-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A late-campaign volcanic fortress glowing with lava vents and violet walls." loading="lazy">
+              <img src="images/v11/video/battle-58-1280.poster.webp" srcset="images/v11/video/battle-58-720.poster.webp 720w, images/v11/video/battle-58-1280.poster.webp 1280w" sizes="(min-width: 1200px) 1120px, 94vw" width="1280" height="720" alt="Lightning towers arc across a raid on a late-campaign volcanic fortress with violet walls." loading="lazy">
+              <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1">
+              <source src="images/v11/video/battle-58-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-58-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
+              <source src="images/v11/video/battle-58-720.mp4" type="video/mp4" media="(max-width: 700px)">
+              <source src="images/v11/video/battle-58-1280.mp4" type="video/mp4">
+            </video>
+              <ol class="beats" aria-hidden="true">
+                <li data-t="0">A frozen front line on the volcanic rim.</li>
+                <li data-t="3.5">Lightning towers arc across the attack.</li>
+                <li data-t="7">The fortress fights to its last tower.</li>
+              </ol>
+              <p class="raid-done" aria-hidden="true"><span>Raid replay</span></p>
             </figure>
           </div>
           <div class="biome-tabs" role="tablist" aria-label="Campaign stage">
-            <button type="button" role="tab" id="tab-b8" aria-controls="panel-b8" aria-selected="true"><span class="stage-no">Stage 8</span>Autumn border</button>
+            <button type="button" role="tab" id="tab-b8" aria-controls="panel-b8" aria-selected="true"><span class="stage-no">Stage 8</span>First walls</button>
             <button type="button" role="tab" id="tab-b22" aria-controls="panel-b22" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 22</span>Open meadow</button>
             <button type="button" role="tab" id="tab-b33" aria-controls="panel-b33" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 33</span>Walled hills</button>
             <button type="button" role="tab" id="tab-b45" aria-controls="panel-b45" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 45</span>Golden plains</button>
@@ -367,7 +519,7 @@
           </div>
         </div>
 
-        <div class="army">
+        <div class="reveal army">
           <div class="army-head">
             <h3>Fifteen troops. Nine spells. Three siege machines.</h3>
             <p>Every unit is its own sculpted miniature, from the humble Brawler Joe to the fire-breathing Ember Drake.</p>
@@ -388,15 +540,15 @@
           </ul>
           <div class="shelf">
             <ul class="spells" role="list" aria-label="Spells">
-              <li><img src="images/v11/art/spell_lightning.webp" width="194" height="262" alt="" loading="lazy"><span>Lightning</span></li>
-              <li><img src="images/v11/art/spell_heal.webp" width="188" height="262" alt="" loading="lazy"><span>Healing</span></li>
-              <li><img src="images/v11/art/spell_rage.webp" width="171" height="263" alt="" loading="lazy"><span>Rage</span></li>
-              <li><img src="images/v11/art/spell_jump.webp" width="182" height="262" alt="" loading="lazy"><span>Jump</span></li>
-              <li><img src="images/v11/art/spell_freeze.webp" width="155" height="264" alt="" loading="lazy"><span>Freeze</span></li>
-              <li><img src="images/v11/art/spell_poison.webp" width="174" height="262" alt="" loading="lazy"><span>Poison</span></li>
-              <li><img src="images/v11/art/spell_earthquake.webp" width="188" height="261" alt="" loading="lazy"><span>Earthquake</span></li>
-              <li><img src="images/v11/art/spell_haste.webp" width="250" height="261" alt="" loading="lazy"><span>Haste</span></li>
-              <li><img src="images/v11/art/spell_skeleton.webp" width="159" height="261" alt="" loading="lazy"><span>Skeleton</span></li>
+              <li data-fx="shock" data-sfx="lightning"><img src="images/v11/art/spell_lightning.webp" width="194" height="262" alt="" loading="lazy"><span>Lightning</span></li>
+              <li data-fx="firework" data-sfx="spell_heal"><img src="images/v11/art/spell_heal.webp" width="188" height="262" alt="" loading="lazy"><span>Healing</span></li>
+              <li data-fx="boom" data-sfx="spell_rage"><img src="images/v11/art/spell_rage.webp" width="171" height="263" alt="" loading="lazy"><span>Rage</span></li>
+              <li data-fx="dust" data-sfx="tap_magic"><img src="images/v11/art/spell_jump.webp" width="182" height="262" alt="" loading="lazy"><span>Jump</span></li>
+              <li data-fx="ice" data-sfx="spell_freeze"><img src="images/v11/art/spell_freeze.webp" width="155" height="264" alt="" loading="lazy"><span>Freeze</span></li>
+              <li data-fx="shock" data-sfx="spell_poison"><img src="images/v11/art/spell_poison.webp" width="174" height="262" alt="" loading="lazy"><span>Poison</span></li>
+              <li data-fx="dust" data-sfx="building_collapse"><img src="images/v11/art/spell_earthquake.webp" width="188" height="261" alt="" loading="lazy"><span>Earthquake</span></li>
+              <li data-fx="firework" data-sfx="tap_magic"><img src="images/v11/art/spell_haste.webp" width="250" height="261" alt="" loading="lazy"><span>Haste</span></li>
+              <li data-fx="dust" data-sfx="tap_magic"><img src="images/v11/art/spell_skeleton.webp" width="159" height="261" alt="" loading="lazy"><span>Skeleton</span></li>
             </ul>
             <ul class="siege" role="list" aria-label="Siege machines">
               <li><img src="images/v11/art/siege_timber_ram.webp" width="268" height="242" alt="" loading="lazy"><span>Timber Ram</span></li>
@@ -412,7 +564,7 @@
     <!-- HEROES --------------------------------------------------------- -->
     <section class="section section-royal" id="heroes" aria-labelledby="heroes-title">
       <div class="wrap heroes">
-        <div class="heroes-copy">
+        <div class="reveal heroes-copy">
           <p class="kicker">Heroes</p>
           <h2 id="heroes-title">Long live King Joe. And Queen Cluck. Mostly Queen Cluck.</h2>
           <p class="section-lede">Three heroes lead your raids, level up between them and carry gear you forge yourself. Each has a sculpted wardrobe: three full 3D skins apiece, worn in your village, in battle and in the wardrobe.</p>
@@ -446,12 +598,12 @@
     <!-- MODES ---------------------------------------------------------- -->
     <section class="section section-parchment" id="modes" aria-labelledby="modes-title">
       <div class="wrap">
-        <header class="section-head">
+        <header class="section-head reveal">
           <p class="kicker"><img src="images/v11/art/ui_kingdom_crest.webp" width="254" height="271" alt="" class="kicker-icon">Ways to play</p>
           <h2 id="modes-title">More to do than any one chicken could manage.</h2>
           <p class="section-lede">The campaign is the spine. Around it sit puzzles, endless defense, team wars and rivals who remember you.</p>
         </header>
-        <ul class="modes" role="list">
+        <ul class="reveal modes" role="list">
           <li class="mode mode-wide">
             <img src="images/v11/art/prop_airship_dock.webp" width="259" height="274" alt="" class="mode-art" loading="lazy">
             <h3>Campaign Trail</h3>
@@ -495,7 +647,7 @@
     <!-- LIFE ----------------------------------------------------------- -->
     <section class="section section-pond" id="life" aria-labelledby="life-title">
       <div class="wrap life">
-        <div class="life-copy">
+        <div class="reveal life-copy">
           <p class="kicker">A living diorama</p>
           <h2 id="life-title">Poke everything. Most of it pokes back.</h2>
           <p class="section-lede">Tap the windmill, the rooster fountain or the lantern posts. Rustle the trees. Splash the koi pond. The baker, the farmer and the scholar all have something to say about it.</p>
@@ -506,15 +658,15 @@
           </ul>
         </div>
         <div class="toybox" aria-hidden="true">
-          <img src="images/v11/art/prop_toy_windmill.webp" width="202" height="279" alt="" class="toy toy-mill" loading="lazy">
-          <img src="images/v11/art/prop_toy_fountain.webp" width="234" height="265" alt="" class="toy toy-fountain" loading="lazy">
-          <img src="images/v11/art/prop_toy_lantern_post.webp" width="182" height="285" alt="" class="toy toy-lantern" loading="lazy">
-          <img src="images/v11/art/prop_cherry_blossom.webp" width="249" height="284" alt="" class="toy toy-tree" loading="lazy">
-          <img src="images/v11/art/unit_villager_baker.webp" width="204" height="297" alt="" class="toy toy-baker" loading="lazy">
-          <img src="images/v11/art/unit_villager_farmer.webp" width="267" height="280" alt="" class="toy toy-farmer" loading="lazy">
-          <img src="images/v11/art/unit_villager_scholar.webp" width="240" height="294" alt="" class="toy toy-scholar" loading="lazy">
-          <img src="images/v11/art/unit_builder_joe.webp" width="244" height="287" alt="" class="toy toy-builder" loading="lazy">
-          <img src="images/v11/art/prop_bird_flock.webp" width="250" height="195" alt="" class="toy toy-birds" loading="lazy">
+          <img src="images/v11/art/prop_toy_windmill.webp" width="202" height="279" alt="" class="toy toy-mill" data-sfx="tap_wood" loading="lazy">
+          <img src="images/v11/art/prop_toy_fountain.webp" width="234" height="265" alt="" class="toy toy-fountain" data-sfx="tap_magic" loading="lazy">
+          <img src="images/v11/art/prop_toy_lantern_post.webp" width="182" height="285" alt="" class="toy toy-lantern" data-sfx="tap_magic" loading="lazy">
+          <img src="images/v11/art/prop_cherry_blossom.webp" width="249" height="284" alt="" class="toy toy-tree" data-sfx="tap_wood" loading="lazy">
+          <img src="images/v11/art/unit_villager_baker.webp" width="204" height="297" alt="" class="toy toy-baker" data-sfx="chicken_cluck" loading="lazy">
+          <img src="images/v11/art/unit_villager_farmer.webp" width="267" height="280" alt="" class="toy toy-farmer" data-sfx="chicken_cluck" loading="lazy">
+          <img src="images/v11/art/unit_villager_scholar.webp" width="240" height="294" alt="" class="toy toy-scholar" data-sfx="chicken_cluck" loading="lazy">
+          <img src="images/v11/art/unit_builder_joe.webp" width="244" height="287" alt="" class="toy toy-builder" data-sfx="tap_wood" loading="lazy">
+          <img src="images/v11/art/prop_bird_flock.webp" width="250" height="195" alt="" class="toy toy-birds" data-sfx="chicken_cluck" loading="lazy">
         </div>
       </div>
     </section>
@@ -522,11 +674,11 @@
     <!-- PLATFORMS ------------------------------------------------------ -->
     <section class="section section-meadow" id="platforms" aria-labelledby="platforms-title">
       <div class="wrap">
-        <header class="section-head">
+        <header class="section-head reveal">
           <p class="kicker">iPhone · iPad · Mac</p>
           <h2 id="platforms-title">Made for the device in your hands.</h2>
         </header>
-        <ul class="platforms" role="list">
+        <ul class="reveal platforms" role="list">
           <li class="platform">
             <span class="platform-glyph glyph-phone" aria-hidden="true"></span>
             <h3>iPhone</h3>
@@ -543,7 +695,7 @@
             <p>A native Mac app with menus, keyboard shortcuts, undo in the layout editor and a window that remembers where you left it. Apple silicon and Intel.</p>
           </li>
         </ul>
-        <ul class="promises" role="list">
+        <ul class="reveal promises" role="list">
           <li><strong>Plays offline.</strong> Every mode runs on your device.</li>
           <li><strong>No ads, no in-app purchases.</strong> Gems are earned, never sold.</li>
           <li><strong>No gameplay tracking.</strong> Your village stays on your device.</li>
@@ -555,11 +707,11 @@
     <!-- FAQ ------------------------------------------------------------ -->
     <section class="section section-parchment" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-wrap">
-        <header class="section-head">
+        <header class="section-head reveal">
           <p class="kicker">Questions</p>
           <h2 id="faq-title">Good questions, plainly answered.</h2>
         </header>
-        <div class="faq">
+        <div class="reveal faq">
           <details open>
             <summary>Is Joe Town 11 on the App Store today?</summary>
             <p>Not yet. The App Store currently offers <strong>Joe Town 1.9</strong>. Joe Town 11, the Living 3D Diorama update shown on this page, is in TestFlight testing. It will arrive as an update to the same app, so you won’t need to buy it again.</p>
@@ -595,7 +747,7 @@
     <!-- CLOSE ---------------------------------------------------------- -->
     <section class="closer" aria-labelledby="closer-title">
       <div class="closer-bg" aria-hidden="true">
-        <img src="images/v11/shots/hero-golden-1100.webp" width="1100" height="595" alt="" loading="lazy">
+        <img src="images/v11/video/hero-golden-960.poster.webp" width="960" height="518" alt="" loading="lazy">
       </div>
       <div class="wrap closer-inner">
         <img src="images/v11/art/bldg_golden_rooster.webp" width="191" height="286" alt="" class="closer-rooster" loading="lazy">
@@ -615,15 +767,30 @@
         <img src="images/logo-mark.svg" width="28" height="28" alt="" class="brand-mark">
         <span class="brand-name">Joe Town</span>
       </a>
-      <p class="footer-note">Made by <a href="https://www.design-prism.com/" target="_blank" rel="noopener">Design Prism</a>. Screens and art on this page are real Joe Town 11 renders from the TestFlight source; the App Store edition today is 1.9.</p>
+      <p class="footer-note">Made by <a href="https://www.design-prism.com/" target="_blank" rel="noopener">Design Prism</a>. Footage, screens and art on this page are captured in-engine from the Joe Town 11 source. Joe Town 11 is in TestFlight; the App Store edition today is 1.9.</p>
       <ul class="footer-links" role="list">
         <li><a href="https://www.design-prism.com/contact" target="_blank" rel="noopener">Support</a></li>
         <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="press.html">Press</a></li>
         <li><a href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="footer">App Store</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261209-v11" defer></script>
+  <dialog class="trailer" id="trailer" aria-labelledby="trailer-title">
+    <div class="trailer-inner">
+      <div class="trailer-bar">
+        <h2 id="trailer-title">Joe Town 11 trailer</h2>
+        <button type="button" class="trailer-close" data-trailer-close aria-label="Close trailer"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg></button>
+      </div>
+      <video class="trailer-video" controls playsinline preload="none" data-poster="images/v11/video/joe-town-11-trailer-poster.jpg">
+        <source src="images/v11/video/joe-town-11-trailer-720.mp4" type="video/mp4" media="(max-width: 800px)">
+        <source src="images/v11/video/joe-town-11-trailer-1080.mp4" type="video/mp4">
+      </video>
+      <p class="trailer-note">All footage is captured in-engine from Joe Town 11. Music and sound are the game’s own.</p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js?v=20261209-v14" defer></script>
 </body>
 </html>

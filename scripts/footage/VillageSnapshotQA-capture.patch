@@ -1,0 +1,208 @@
+--- a/Sources/GameQA/VillageSnapshotQA.swift
++++ b/Sources/GameQA/VillageSnapshotQA.swift
+@@ -6,6 +6,7 @@
+ import GameRenderer
+ import SpriteKit
+ import SwiftUI
++import Metal
+ 
+ /// Non-shipping offscreen visual QA snapshot generator for Joe Town 3.0 Village & Live Battle.
+ /// Linked ONLY by `CavernCrownApp` (SwiftPM dev tool) — never by shipping App Store targets.
+@@ -42,6 +43,7 @@
+         if isGolden {
+             engine.state.daylightTheme = .goldenDusk
+         }
++        if arguments.contains("--twilight") { engine.state.daylightTheme = .twilight }
+ 
+         if thLevel > 1 {
+             // Showcase upgraded village at requested TH level
+@@ -100,36 +102,53 @@
+                 }
+             }
+             // Start an active upgrade so Builder Joe + scaffolding + countdown show in the still!
+-            if let cIdx = engine.state.buildings.firstIndex(where: { $0.kind == .cannon }) {
++            if !arguments.contains("--noupgrade"), let cIdx = engine.state.buildings.firstIndex(where: { $0.kind == .cannon }) {
+                 engine.state.buildings[cIdx].buildCompleteAt = Date().timeIntervalSince1970 + 185
+                 engine.state.buildings[cIdx].assignedBuilderID = 0
+             }
+         }
+ 
+-        let size = CGSize(width: 1280, height: 800)
++        var size = CGSize(width: 1280, height: 800)
++        if let zi = arguments.firstIndex(of: "--qsize"), zi + 1 < arguments.count {
++            let parts = arguments[zi + 1].split(separator: "x").compactMap { Double($0) }
++            if parts.count == 2 { size = CGSize(width: parts[0], height: parts[1]) }
++        }
+         let controller = VillageController(store: store, engine: engine)
+         controller.stopSimulationTimer()
+ 
+         let skView = SKView(frame: CGRect(origin: .zero, size: size))
+         if isBattle {
+-            if stageIndex >= 40 {
+-                engine.state.army = [.chonkRooster: 6, .ironcladJoe: 2, .pyroHen: 8, .emberDrake: 2, .eggBomber: 4, .cluckCleric: 1]
++            let strong = stageIndex >= 40 || arguments.contains("--strong")
++            let dx = Double(Self.strArg(arguments, "--dx") ?? "0") ?? 0
++            if strong {
++                engine.state.army = [.chonkRooster: 8, .ironcladJoe: 4, .pyroHen: 10, .emberDrake: 6, .eggBomber: 6, .cluckCleric: 1]
+                 engine.state.heroes[.kingJoe] = HeroProgress(kind: .kingJoe, level: 10)
+                 engine.state.heroes[.queenCluck] = HeroProgress(kind: .queenCluck, level: 10)
+-                engine.state.spells[.rage] = 2
+-                engine.state.spells[.freeze] = 1
++                engine.state.spells[.rage] = 3
++                engine.state.spells[.freeze] = 2
+             }
+             let scenario = VillageCampaignCatalog.buildScenario(campaignIndex: stageIndex, playerState: engine.state)
+             var sim = BattleSim(scenario: scenario)
+-            if stageIndex >= 40 {
+-                _ = sim.submit(.deployHero(tick: 0, kind: .kingJoe, x: 4.5, y: 17.0))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .ironcladJoe, x: 5.5, y: 15.5))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 5.0, y: 19.0))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .eggBomber, x: 6.0, y: 17.5))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .emberDrake, x: 4.0, y: 14.5))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .pyroHen, x: 3.5, y: 16.5))
+-                _ = sim.submit(.deployTroop(tick: 0, kind: .pyroHen, x: 3.5, y: 18.5))
+-                _ = sim.submit(.deploySpell(tick: 60, kind: .rage, x: 11.0, y: 17.0))
++            if strong {
++                _ = sim.submit(.deployHero(tick: 0, kind: .kingJoe, x: 4.5 + dx, y: 17.0))
++                _ = sim.submit(.deployHero(tick: 8, kind: .queenCluck, x: 4.0 + dx, y: 19.5))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .ironcladJoe, x: 5.5 + dx, y: 15.5))
++                _ = sim.submit(.deployTroop(tick: 2, kind: .ironcladJoe, x: 5.5 + dx, y: 18.5))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 5.0 + dx, y: 19.0))
++                _ = sim.submit(.deployTroop(tick: 3, kind: .chonkRooster, x: 5.0 + dx, y: 14.0))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .eggBomber, x: 6.0 + dx, y: 17.5))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .emberDrake, x: 4.0 + dx, y: 14.5))
++                _ = sim.submit(.deployTroop(tick: 4, kind: .emberDrake, x: 4.0 + dx, y: 20.0))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .pyroHen, x: 3.5 + dx, y: 16.5))
++                _ = sim.submit(.deployTroop(tick: 0, kind: .pyroHen, x: 3.5 + dx, y: 18.5))
++                _ = sim.submit(.deployTroop(tick: 5, kind: .pyroHen, x: 3.5 + dx, y: 15.0))
++                _ = sim.submit(.deploySpell(tick: 60, kind: .rage, x: 11.0 + dx, y: 17.0))
++                if arguments.contains("--horde") {
++                    let wave: [(VillageTroopKind, Double)] = [(.emberDrake, 13.0), (.emberDrake, 21.0), (.chonkRooster, 16.0), (.chonkRooster, 18.0), (.ironcladJoe, 17.0), (.pyroHen, 14.0), (.pyroHen, 20.0), (.eggBomber, 15.5), (.eggBomber, 19.0)]
++                    for (kind, y) in wave { _ = sim.submit(.deployTroop(tick: 20, kind: kind, x: 3.0 + dx, y: y)) }
++                    _ = sim.submit(.deploySpell(tick: 120, kind: .freeze, x: 14.0 + dx, y: 17.5))
++                    _ = sim.submit(.deploySpell(tick: 150, kind: .rage, x: 15.0 + dx, y: 17.0))
++                }
+             } else {
+                 _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 4.5, y: 15.5))
+                 _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 4.5, y: 18.5))
+@@ -140,7 +159,8 @@
+                 _ = sim.submit(.deployTroop(tick: 0, kind: .featherArcher, x: 3.5, y: 17.5))
+                 _ = sim.submit(.deployTroop(tick: 0, kind: .featherArcher, x: 3.5, y: 20.0))
+             }
+-            for _ in 0..<140 { sim.step() }
++            let preSteps = Self.intArg(arguments, "--presteps") ?? 140
++            for _ in 0..<preSteps { sim.step() }
+             controller.activeBattleSim = sim
+             let bScene = BattleScene(size: size, controller: controller)
+             skView.presentScene(bScene)
+@@ -149,13 +169,41 @@
+         } else {
+             let vScene = VillageScene(size: size, controller: controller)
+             skView.presentScene(vScene)
+-            if let cannon = engine.state.buildings.first(where: { $0.kind == .cannon }) {
++            if !arguments.contains("--clean"), let cannon = engine.state.buildings.first(where: { $0.kind == .cannon }) {
+                 controller.selectedBuildingID = cannon.id
+             }
+             vScene.syncFromController(force: true)
+             vScene.update(1.0)
+         }
+ 
++        if let frames = Self.intArg(arguments, "--frames"), let rawPath = Self.strArg(arguments, "--raw") {
++            Self.captureFrames(scene: skView.scene!, size: size, frames: frames, rawPath: rawPath, arguments: arguments)
++            try? FileManager.default.removeItem(at: tempDir)
++            exit(0)
++        }
++        if let hotspots = Self.strArg(arguments, "--hotspots"), let scene = skView.scene, let cam = scene.camera {
++            Self.applyCamera(scene: scene, arguments: arguments, progress: 0)
++            var items: [[String: Any]] = []
++            for b in engine.state.buildings where b.kind != .wall {
++                let half = Double(b.kind.footprint) / 2.0
++                let wp = VillageIsoProjection.screenPoint(tileX: Double(b.origin.x) + half, tileY: Double(b.origin.y) + half)
++                let vx = (wp.x - cam.position.x) / cam.xScale + size.width / 2
++                let vy = size.height / 2 - (wp.y - cam.position.y) / cam.yScale
++                items.append(["kind": "\(b.kind)", "level": b.level, "x": vx / size.width, "y": vy / size.height])
++            }
++            if let data = try? JSONSerialization.data(withJSONObject: items, options: [.prettyPrinted, .sortedKeys]) {
++                try? data.write(to: URL(fileURLWithPath: hotspots))
++            }
++        }
++        if let scene = skView.scene, let cam = scene.camera {
++            let tp = VillageIsoProjection.tilePosition(at: cam.position)
++            fputs("camera: tile \(tp) zoom \(cam.xScale)\n", stderr)
++        }
++        if Self.strArg(arguments, "--cam") != nil, let scene = skView.scene {
++            Self.applyCamera(scene: scene, arguments: arguments, progress: 0)
++            scene.update(1.05)
++        }
++
+         // Render SKScene directly to PNG via SKView.texture(from:)
+         guard let tex = skView.texture(from: skView.scene!) else {
+             fputs("village-snapshot: failed to render texture\n", stderr)
+@@ -176,5 +224,67 @@
+         try? FileManager.default.removeItem(at: tempDir)
+         exit(0)
+     }
++    static func intArg(_ a: [String], _ k: String) -> Int? {
++        guard let i = a.firstIndex(of: k), i + 1 < a.count else { return nil }
++        return Int(a[i + 1])
++    }
++    static func strArg(_ a: [String], _ k: String) -> String? {
++        guard let i = a.firstIndex(of: k), i + 1 < a.count else { return nil }
++        return a[i + 1]
++    }
++    /// --cam tileX,tileY,zoom[;tileX,tileY,zoom]  (second triple = end of an eased camera move)
++    static func applyCamera(scene: SKScene, arguments: [String], progress: Double) {
++        guard let spec = strArg(arguments, "--cam"), let cam = scene.camera else { return }
++        let triples = spec.split(separator: ";").map { $0.split(separator: ",").compactMap { Double($0) } }.filter { $0.count == 3 }
++        guard let a = triples.first else { return }
++        let b = triples.count > 1 ? triples[1] : a
++        let e = 0.5 - 0.5 * cos(Double.pi * min(1, max(0, progress)))
++        let tx = a[0] + (b[0] - a[0]) * e, ty = a[1] + (b[1] - a[1]) * e, z = a[2] + (b[2] - a[2]) * e
++        cam.removeAllActions()
++        cam.position = VillageIsoProjection.screenPoint(tileX: tx, tileY: ty)
++        cam.setScale(CGFloat(z))
++    }
++    /// Offscreen SKRenderer capture: advances SpriteKit time, actions, shaders and the battle sim
++    /// deterministically and appends raw BGRA frames to `rawPath` (a file or a FIFO for ffmpeg).
++    static func captureFrames(scene: SKScene, size: CGSize, frames: Int, rawPath: String, arguments: [String]) {
++        let fps = Double(intArg(arguments, "--fps") ?? 30)
++        let scale = Double(strArg(arguments, "--scale") ?? "2") ?? 2
++        let warm = Double(strArg(arguments, "--warm") ?? "1.5") ?? 1.5
++        let pxW = Int(size.width * scale), pxH = Int(size.height * scale)
++        guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
++            fputs("frames: no Metal device\n", stderr); exit(1)
++        }
++        scene.scaleMode = .fill
++        let renderer = SKRenderer(device: device)
++        renderer.scene = scene
++        let desc = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: pxW, height: pxH, mipmapped: false)
++        desc.usage = [.renderTarget, .shaderRead]
++        desc.storageMode = .shared
++        guard let tex = device.makeTexture(descriptor: desc) else { exit(1) }
++        let rpd = MTLRenderPassDescriptor()
++        rpd.colorAttachments[0].texture = tex
++        rpd.colorAttachments[0].loadAction = .clear
++        rpd.colorAttachments[0].storeAction = .store
++        rpd.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
++        if !FileManager.default.fileExists(atPath: rawPath) { FileManager.default.createFile(atPath: rawPath, contents: nil) }
++        guard let out = FileHandle(forWritingAtPath: rawPath) else { fputs("frames: cannot open raw\n", stderr); exit(1) }
++        var bytes = [UInt8](repeating: 0, count: pxW * pxH * 4)
++        let t0 = 10.0
++        // Warm-up so ambient actions and the sim are mid-motion on frame 0
++        var t = t0 - warm
++        while t < t0 { applyCamera(scene: scene, arguments: arguments, progress: 0); renderer.update(atTime: t); t += 1.0 / fps }
++        for i in 0..<frames {
++            applyCamera(scene: scene, arguments: arguments, progress: Double(i) / Double(max(1, frames - 1)))
++            renderer.update(atTime: t0 + Double(i) / fps)
++            guard let cb = queue.makeCommandBuffer() else { exit(1) }
++            renderer.render(withViewport: CGRect(x: 0, y: 0, width: pxW, height: pxH), commandBuffer: cb, renderPassDescriptor: rpd)
++            cb.commit()
++            cb.waitUntilCompleted()
++            tex.getBytes(&bytes, bytesPerRow: pxW * 4, from: MTLRegionMake2D(0, 0, pxW, pxH), mipmapLevel: 0)
++            out.write(Data(bytes))
++        }
++        try? out.close()
++        fputs("frames: wrote \(frames) frames \(pxW)x\(pxH)\n", stderr)
++    }
+ }
+ #endif

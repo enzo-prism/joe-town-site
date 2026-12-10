@@ -8,22 +8,125 @@
   },
   "app_store_public_version_at_capture": "1.9 (iOS and macOS READY_FOR_SALE; no 11.0 App Store version exists yet)",
   "renders": {
-    "tool": "swift run JoeTown --village-snapshot (Sources/GameQA/VillageSnapshotQA.swift, non-shipping QA harness)",
-    "harness_changes": "Rendered from an uncommitted scratch copy whose QA harness adds only three capture flags: --qsize WxH (render size), --twilight (sets daylightTheme = .twilight), --clean (skips the selection ring). Game, renderer and art code are unchanged.",
+    "tool": "JoeTown --village-snapshot (Sources/GameQA/VillageSnapshotQA.swift, non-shipping QA harness), run from a scratch copy of game commit 6d77777",
+    "lighting_fix": "The 11.0 VillageDioramaLighting SKShader fails Metal compilation at 6d77777 (and in TestFlight builds 65/66), so the game draws the unlit fallback. Every capture here was made with the two-part fix on local game branch fix/diorama-lighting-and-pond (commit 8cc5ff5, not yet pushed): the shader samples SKDefaultShading() instead of texture2D(u_texture) and has no early return, and the koi pond caustic shader premultiplies its alpha with an oval edge fade (it drew an opaque rectangle). No art, scene or gameplay code differs from 6d77777.",
+    "harness_flags": "QA harness only: --qsize WxH, --golden, --twilight, --clean (no selection ring), --th N, --battle --stage N, --presteps N, --strong (a fixed hero army: King Joe and Queen Cluck at level 10, Ironclads, Chonk Roosters, an Egg Bomber, Ember Drakes, Pyro Hens, rage at tick 60), --horde (a second wave plus freeze and rage spells), --dx X (deploy offset), --cam 'tx,ty,zoom[;tx,ty,zoom]' (eased camera move), --hotspots out.json (building positions), --frames N --raw FIFO --fps 30 --scale S (offscreen SKRenderer frames advanced deterministically, streamed as BGRA to ffmpeg).",
     "commands": {
-      "hero-sunlit / th10": "--village-snapshot <out> --th 10 --clean --qsize 1440x810",
-      "hero-golden": "--village-snapshot <out> --th 10 --clean --qsize 1440x810 --golden",
-      "hero-twilight": "--village-snapshot <out> --th 10 --clean --qsize 1440x810 --twilight",
-      "th1": "--village-snapshot <out> --clean --qsize 1440x810",
-      "th5": "--village-snapshot <out> --th 5 --clean --qsize 1440x810",
-      "battle-N": "--village-snapshot <out> --battle --stage N --qsize 1440x810"
+      "hero-{sunlit,golden,twilight}": "--village-snapshot - --th 10 --clean [--golden|--twilight] --frames 300 --cam 16.4,17.3,0.9 at 2000x1080",
+      "grow-th{1,5,10}": "--village-snapshot - --th N --clean --frames 210 at 1920x1080",
+      "battle-{8,22}": "--battle --stage N --strong --dx 1.5 --presteps 0 --cam '13.2,18.2,1.02;15.6,17.6,0.92' --frames 330 at 1920x1080",
+      "battle-45": "--battle --stage 45 --strong --dx 1.5 --presteps 0 (same camera)",
+      "battle-33": "--battle --stage 33 --strong --horde --dx 0 --presteps 0 (same camera)",
+      "battle-58": "--battle --stage 58 --strong --horde --dx -1 --presteps 0 (same camera)",
+      "map": "--village-snapshot map.png --th 10 --clean --qsize 2400x1400 --cam 17.5,17.5,1.05 --hotspots map-hotspots.json (4800x2800 PNG)"
     },
-    "post": "2880x1620 PNG -> cropped (village: 600,60-2780,1240 which also excludes a pond water-texture artifact; battle: 300,40-2620,1400) -> Lanczos resize -> WebP q78. No retouching.",
-    "known_runtime_note": "VillageDioramaLighting SKShader fails Metal compilation at runtime in this source (early 'return;' in VillageDioramaPrefabs.swift), so renders show the unlit fallback; the same is true of TestFlight builds from this commit."
+    "post": "Masters: ffmpeg rawvideo BGRA -> x264 CRF 12 yuv444p. Site clips: Lanczos scale; hero and growth loops drop the first second and cross-fade the last second into the first (seamless loop); battles play straight through. AV1 (SVT-AV1 preset 5, CRF 40) in WebM plus H.264 (CRF 25, battles CRF 28) MP4 fallback; posters are the first frame as WebP q80. Map: Lanczos to 4000 and 2000 px wide, WebP q76. No retouching, no generated imagery."
   },
-  "sprites": "Sources/GameRenderer/Resources/VillageSprites/*.png from the same commit, trimmed to alpha bounds and encoded as WebP q88 with alpha. No retouching.",
-  "social_card": "images/v11/og.jpg is an editorial composition (headless Chrome) of hero-golden, two hero sprites and site typography; it is not game UI.",
+  "sprites": "Sources/GameRenderer/Resources/VillageSprites/*.png from game commit 6d77777, trimmed to alpha bounds and encoded as WebP q88 with alpha. No retouching. The fx_* and vfx_* effect frames are the game's own effect sprites, played frame by frame on the site.",
+  "social_card": "images/v11/og.jpg is an editorial composition (headless Chrome) of the lit hero-golden poster frame, two hero sprites and site typography; it is not game UI.",
   "assets": [
+    {
+      "path": "audio/battle-theme-excerpt.m4a",
+      "kind": "game-audio-excerpt",
+      "sha256": "66630b863a0da4665ac7498b026088673124cda1e27d600582cfdf5aa033768b",
+      "bytes": 399659
+    },
+    {
+      "path": "audio/sfx_building_collapse.m4a",
+      "kind": "game-audio",
+      "sha256": "8e484aa3b70b77dcc1f8ee6274d864c856f17e63cc1f5e3e9a5d40d6a3af1882",
+      "bytes": 14556
+    },
+    {
+      "path": "audio/sfx_cannon_boom.m4a",
+      "kind": "game-audio",
+      "sha256": "8f956affe815a68df6521da61cf4fd8a4b368955a1df0e7cbb60d58e5642d8fa",
+      "bytes": 11997
+    },
+    {
+      "path": "audio/sfx_chicken_cluck.m4a",
+      "kind": "game-audio",
+      "sha256": "e9022ba98b9b145398f25f3ac2ae6d580e6347426a221cd7771634446bed6ced",
+      "bytes": 8416
+    },
+    {
+      "path": "audio/sfx_hero_ability.m4a",
+      "kind": "game-audio",
+      "sha256": "1f912b3726cfaaec7380c66021899530841a81bb2c861923875525861bab55f3",
+      "bytes": 16928
+    },
+    {
+      "path": "audio/sfx_lightning.m4a",
+      "kind": "game-audio",
+      "sha256": "3b16de6d0cbbde9a0900e6cd644ba259ceae6c25c1eba265122101fb743fa613",
+      "bytes": 13390
+    },
+    {
+      "path": "audio/sfx_spell_freeze.m4a",
+      "kind": "game-audio",
+      "sha256": "02ba193625adbdda236b17dd38b750e438a7d740dfaa1eadfb1b25d644ffb680",
+      "bytes": 13374
+    },
+    {
+      "path": "audio/sfx_spell_heal.m4a",
+      "kind": "game-audio",
+      "sha256": "f922d1dda1fa6ef2116e9d8b80b0f0b43e2a3e219f3c8ab39fe2cc87e16a9cb8",
+      "bytes": 17046
+    },
+    {
+      "path": "audio/sfx_spell_poison.m4a",
+      "kind": "game-audio",
+      "sha256": "ed0b29a8054d869c48285646996ea72648728ce842bc789ee31b701217419ac8",
+      "bytes": 13439
+    },
+    {
+      "path": "audio/sfx_spell_rage.m4a",
+      "kind": "game-audio",
+      "sha256": "cbd1a16ecaaabebc5acf71351a1f7ceef760f835414c6bb409b59a1b69fbbdbe",
+      "bytes": 14419
+    },
+    {
+      "path": "audio/sfx_star_fanfare.m4a",
+      "kind": "game-audio",
+      "sha256": "463d4146dda313b2136c032326e28516c6665cbaff7689c057a68edfa490e626",
+      "bytes": 17955
+    },
+    {
+      "path": "audio/sfx_tap_magic.m4a",
+      "kind": "game-audio",
+      "sha256": "a57d8d59d208c0d5eef15f87533832ceefb22b0cf35fd0f6abaacfdc9c447427",
+      "bytes": 10882
+    },
+    {
+      "path": "audio/sfx_tap_wood.m4a",
+      "kind": "game-audio",
+      "sha256": "3a75fb8a9c2fcac20a5e6039ef7018d7e9f5d94096122b7371576f6b5bdf4520",
+      "bytes": 7173
+    },
+    {
+      "path": "audio/sfx_upgrade_complete.m4a",
+      "kind": "game-audio",
+      "sha256": "4af12ad9a524489cd81139eab28d34efcba52433f2022729ea0c29dde723dce9",
+      "bytes": 20665
+    },
+    {
+      "path": "audio/sfx_upgrade_start.m4a",
+      "kind": "game-audio",
+      "sha256": "ee71b9bfa36fac920b10aac739cdb99bcc4ed53dd20ddff67c0b63043d090375",
+      "bytes": 10866
+    },
+    {
+      "path": "audio/sfx_war_horn.m4a",
+      "kind": "game-audio",
+      "sha256": "6254d685504f535dc2c8b561d5ec21727e2b60638aaf604ac6e47d411ff49e87",
+      "bytes": 17796
+    },
+    {
+      "path": "audio/village-peace-excerpt.m4a",
+      "kind": "game-audio-excerpt",
+      "sha256": "51b9aa5e929ebee3d9267403f19bfbc493434c1836699c9c37c89a5582fa6c94",
+      "bytes": 499500
+    },
     {
       "path": "images/v11/art/base_cannon_plinth.webp",
       "kind": "game-sprite",
@@ -143,6 +246,72 @@
       "kind": "game-sprite",
       "sha256": "2a028573fe69ce9d8d75bae53d8b668c9018ff7bbc789c1623c8f85f7028ac48",
       "bytes": 15378
+    },
+    {
+      "path": "images/v11/art/fx_boom_0.webp",
+      "kind": "game-sprite",
+      "sha256": "f64931115a4ef30daafe70228876bbc7207f5a6159c0b81c443d0989a73e5ae7",
+      "bytes": 12430
+    },
+    {
+      "path": "images/v11/art/fx_boom_1.webp",
+      "kind": "game-sprite",
+      "sha256": "dca0a4322dfc08b21a8070a220932f4a7baeb695f189013a8ebcb396b983e375",
+      "bytes": 10356
+    },
+    {
+      "path": "images/v11/art/fx_boom_2.webp",
+      "kind": "game-sprite",
+      "sha256": "a9210a6ca111ea85417dacf6c5497f3f96bf831bd56c7d62e3c7341f951b4fcd",
+      "bytes": 14720
+    },
+    {
+      "path": "images/v11/art/fx_boom_3.webp",
+      "kind": "game-sprite",
+      "sha256": "24af904354816a8b14b1c3129bde2f005e39729948c19dd1557c818bfca4871f",
+      "bytes": 8336
+    },
+    {
+      "path": "images/v11/art/fx_dust_0.webp",
+      "kind": "game-sprite",
+      "sha256": "08cf4d3d01ba1da5c344eaebc240ca58a50bb682b57cf52424b5ff2f845c625d",
+      "bytes": 6164
+    },
+    {
+      "path": "images/v11/art/fx_dust_1.webp",
+      "kind": "game-sprite",
+      "sha256": "319906ad56ae60b2fb1a5aae5230f93f44477feb046fb240eb7d97afefc30974",
+      "bytes": 9628
+    },
+    {
+      "path": "images/v11/art/fx_dust_2.webp",
+      "kind": "game-sprite",
+      "sha256": "a8b82e2fd534acc6b94e6736ed744e50699a735297816197bfde910367a4351a",
+      "bytes": 3782
+    },
+    {
+      "path": "images/v11/art/fx_firework_0.webp",
+      "kind": "game-sprite",
+      "sha256": "6b001abc9a49bf3299c397606d5d48b4367e2c0525faa9b48109484edb4bf86a",
+      "bytes": 21628
+    },
+    {
+      "path": "images/v11/art/fx_firework_1.webp",
+      "kind": "game-sprite",
+      "sha256": "b21c6eafa5aab2049586d6965304ca66b80deeb2057d33df3575cc36214f488f",
+      "bytes": 17824
+    },
+    {
+      "path": "images/v11/art/fx_shock_0.webp",
+      "kind": "game-sprite",
+      "sha256": "f57b089f4641b73fdda66df07b4b1d97e67e21b18078e915da1b97706e071808",
+      "bytes": 15480
+    },
+    {
+      "path": "images/v11/art/fx_shock_1.webp",
+      "kind": "game-sprite",
+      "sha256": "0bb7dce624a948d1bd1ac5c9a233449f3aa5d8f55bcbf8c265bd1cec431a05b6",
+      "bytes": 18328
     },
     {
       "path": "images/v11/art/hero_king_frostborn.webp",
@@ -457,142 +626,455 @@
       "bytes": 15274
     },
     {
+      "path": "images/v11/art/vfx_ice_crystal.webp",
+      "kind": "game-sprite",
+      "sha256": "0833b63216d2d85dd04731e5b8161600497d20a588ee2ebb59b1b89505b2d55d",
+      "bytes": 9994
+    },
+    {
+      "path": "images/v11/map/map-2000.webp",
+      "kind": "gameplay-render",
+      "sha256": "8a66f3bde4dc48f80ded334cf3a36e0f6ad7676b43d858af40a61562e32060fa",
+      "bytes": 158614
+    },
+    {
+      "path": "images/v11/map/map-4000.webp",
+      "kind": "gameplay-render",
+      "sha256": "6375bbad5bc3e2c3417d2dcc675cebbe1f0eac5633b5f05f8d8de8fea742ecf0",
+      "bytes": 367798
+    },
+    {
       "path": "images/v11/og.jpg",
       "kind": "editorial-social-card",
-      "sha256": "4723d9fafe43c568c1d0c8a65a84cfcdc888939121f8a78cca715d255c41ecff",
-      "bytes": 139171
+      "sha256": "d875e6b82ad0dced3d52dcbfecc27f7c4759b03782e006ef95d0e786c58b751f",
+      "bytes": 140852
     },
     {
-      "path": "images/v11/shots/battle-22-1600.webp",
-      "kind": "gameplay-render",
-      "sha256": "f152785cbd17b8f1a2e09080aae8ac5d083d80ab3b03c04c4b67e1f14173b40f",
-      "bytes": 110616
+      "path": "images/v11/video/battle-22-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "f9ea21b29b8f7c74dee9aaefcbcd58c959e534118c5c9b259b447b7f8e4cddff",
+      "bytes": 732896
     },
     {
-      "path": "images/v11/shots/battle-22-900.webp",
-      "kind": "gameplay-render",
-      "sha256": "7fc167b395046298cdc9325b391f89e613e514f7a87cbfeb5126711309f0988c",
-      "bytes": 54012
+      "path": "images/v11/video/battle-22-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "559cb7da9b970a19facf4fddb7500e8384f776b9e1100937e9c7120e1f9c6141",
+      "bytes": 1000649
     },
     {
-      "path": "images/v11/shots/battle-33-1600.webp",
-      "kind": "gameplay-render",
-      "sha256": "660bccdfdc786fc53e905a85cca5c29964e595d2628597f8142bfdc41b6fc4fe",
-      "bytes": 150572
+      "path": "images/v11/video/battle-22-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "ef825a41c13d103d8d9efc52f87b73618d86c8f0c54a1cbfd8b383814231f45a",
+      "bytes": 88526
     },
     {
-      "path": "images/v11/shots/battle-33-900.webp",
-      "kind": "gameplay-render",
-      "sha256": "eb576851c9a88325e9acef16089abe3dec1fed7d5972b9eec2b11bb15600dd58",
-      "bytes": 72524
+      "path": "images/v11/video/battle-22-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "fb9dc1906ad6a22e983c649db8683746376be4ea76a93e1ad2aa377fac8a06bc",
+      "bytes": 372340
     },
     {
-      "path": "images/v11/shots/battle-45-1600.webp",
-      "kind": "gameplay-render",
-      "sha256": "98258db175d3ec25ce32139b9705bee7cdd6492618546d64c384ef94844de1fe",
-      "bytes": 159660
+      "path": "images/v11/video/battle-22-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "d232410f59aa3cfca66bdde4d70bdf1382da9f15eddfccb854530a76ffb79eb1",
+      "bytes": 467615
     },
     {
-      "path": "images/v11/shots/battle-45-900.webp",
-      "kind": "gameplay-render",
-      "sha256": "114ca48af2c5fc9888fe9d04a61ff5047828d86c781b2d8da6fb942e849acdc4",
-      "bytes": 76740
+      "path": "images/v11/video/battle-22-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "59eec96255cd3ef7aaa9d477bccbb709908ba9c623b018e778cbc02233ba4990",
+      "bytes": 41064
     },
     {
-      "path": "images/v11/shots/battle-58-1600.webp",
-      "kind": "gameplay-render",
-      "sha256": "a9f576cc4b148c71ff90056a5fdf6e17655e1231743dac357a122ba3895d7c4f",
-      "bytes": 172368
+      "path": "images/v11/video/battle-33-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "27eb946d34bdb563d84cb6bfab80779392f2e4f43e1f4413246da4d24bf27942",
+      "bytes": 912333
     },
     {
-      "path": "images/v11/shots/battle-58-900.webp",
-      "kind": "gameplay-render",
-      "sha256": "ee0bddee48965fab9129a156f0f44f5cd214ccfa11fd761d766505ebe0108ec2",
-      "bytes": 82656
+      "path": "images/v11/video/battle-33-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "56134421915b5052a0beedaba8b5e796429abbbdec8b460f1fceb0b36668121f",
+      "bytes": 1264572
     },
     {
-      "path": "images/v11/shots/battle-8-1600.webp",
-      "kind": "gameplay-render",
-      "sha256": "a64204e2aace5c103b2e1a58df489d9393270844e81d2ee5bd939628122ee0eb",
-      "bytes": 106016
+      "path": "images/v11/video/battle-33-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "369baa5e3a9cebb46dfc67f6b0a017850c8b086ce288490d53045b0ea0ad33f2",
+      "bytes": 116250
     },
     {
-      "path": "images/v11/shots/battle-8-900.webp",
-      "kind": "gameplay-render",
-      "sha256": "e8f12ac6e731380b1e48b627c67ee5a2a75be1c0f6b06cc3e2662ca879e17704",
-      "bytes": 51350
+      "path": "images/v11/video/battle-33-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "8f4cc1cb247ee423d5724213083ab5ae0c9de57bf368639c598604deff1eeb94",
+      "bytes": 440941
     },
     {
-      "path": "images/v11/shots/hero-golden-1100.webp",
-      "kind": "gameplay-render",
-      "sha256": "5f8316be545c2fdccfb9fed22f5cf1a1c5e2af5702ca4574e92522292e7405c2",
-      "bytes": 69272
+      "path": "images/v11/video/battle-33-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "c45abcffada8f11e00b0e0e2c600ef02c59cf60dbc6daf3474103e0c5d3c72fd",
+      "bytes": 581727
     },
     {
-      "path": "images/v11/shots/hero-golden-2000.webp",
-      "kind": "gameplay-render",
-      "sha256": "362e266eec06971778fd4f43e7265e2dd50ec257eb65f13cf088d88094bc117d",
-      "bytes": 142286
+      "path": "images/v11/video/battle-33-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "a04755ed1240c61a9a61df2995d8b4ae89b5693e55627f664859ddffa72391e2",
+      "bytes": 53478
     },
     {
-      "path": "images/v11/shots/hero-sunlit-1100.webp",
-      "kind": "gameplay-render",
-      "sha256": "006ce088a8928cce0231e0b99239702a9d309c2369707d8873c84eac54016602",
-      "bytes": 75738
+      "path": "images/v11/video/battle-45-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "5cb5962e86f325466845a19581ac432f40232f952814aa7c0a3c8a0758a00f08",
+      "bytes": 994164
     },
     {
-      "path": "images/v11/shots/hero-sunlit-2000.webp",
-      "kind": "gameplay-render",
-      "sha256": "21fca305b493de6e0e6de9333040c5ac16404962579d755f4e8021d93669c985",
-      "bytes": 153598
+      "path": "images/v11/video/battle-45-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "880c16730f894f2d06f931647035b7d12002bc287f85525846a0809e7d11d602",
+      "bytes": 1310166
     },
     {
-      "path": "images/v11/shots/hero-twilight-1100.webp",
-      "kind": "gameplay-render",
-      "sha256": "3a83813683ea60cbc373f2532eef79818bbd9cf454ac75742ddc22be55afc6b3",
-      "bytes": 55568
+      "path": "images/v11/video/battle-45-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "9505e44157aa6137d25e3c261e5a479901d5e60e4b534ffd993c5ddebbf40b0f",
+      "bytes": 112960
     },
     {
-      "path": "images/v11/shots/hero-twilight-2000.webp",
-      "kind": "gameplay-render",
-      "sha256": "2458037f9d11816ba781828e5e5ac3d4a28ad58c6fa2479396e1977c7bf4f8e4",
-      "bytes": 115002
+      "path": "images/v11/video/battle-45-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "3830436ec19140de9242600a9e89e0b1991dbac9d45741b1e52293f44dfbd0dc",
+      "bytes": 491783
     },
     {
-      "path": "images/v11/shots/th1-1400.webp",
-      "kind": "gameplay-render",
-      "sha256": "3dcdf229d13f9ae4cfad67ba9722a5dfc5160fe1a05671f95d1bfd68e1da9896",
-      "bytes": 97822
+      "path": "images/v11/video/battle-45-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "e55021d72ca26f23f97ef328b65665367d2736b3ee8404c695985832bfb77357",
+      "bytes": 630592
     },
     {
-      "path": "images/v11/shots/th1-800.webp",
-      "kind": "gameplay-render",
-      "sha256": "ce6d94e23b3c065a592a7501c99fee0397881f8c806c70edd10296c37b7fd00b",
-      "bytes": 47710
+      "path": "images/v11/video/battle-45-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "7f1a1711c8060a48abd41ff6963c335ba9e479cee91fe5f47e19cfc3ebaba2e8",
+      "bytes": 51066
     },
     {
-      "path": "images/v11/shots/th10-1400.webp",
-      "kind": "gameplay-render",
-      "sha256": "2e4935ab8e3f1aa4ed90f193ddb5d71a142f37e0de682d8e823e56929d40fa10",
-      "bytes": 101716
+      "path": "images/v11/video/battle-58-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "188b39b8e1ecc06056df38c71e604ecaf66e0aee5ba617de2961a180146ccfea",
+      "bytes": 1217505
     },
     {
-      "path": "images/v11/shots/th10-800.webp",
-      "kind": "gameplay-render",
-      "sha256": "fd751c2ce45a7fc1253e1c62225feedf49fcbb180927ef49380d2618af23d879",
-      "bytes": 49836
+      "path": "images/v11/video/battle-58-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "62c559ebed2d589385a1f7450a79887f46c74a7b0e5bc30106972dddd66f86d9",
+      "bytes": 1513374
     },
     {
-      "path": "images/v11/shots/th5-1400.webp",
-      "kind": "gameplay-render",
-      "sha256": "b7aa7177ba9da1ea310be3dde633a48f1e094dd57344a8e8c01897b4ef89f885",
-      "bytes": 100384
+      "path": "images/v11/video/battle-58-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "0546baca254275444dabbfdd81b4d097b474b800e8570a11b2ecee769e06782d",
+      "bytes": 133642
     },
     {
-      "path": "images/v11/shots/th5-800.webp",
-      "kind": "gameplay-render",
-      "sha256": "f11bd49a8ef294988d8a55600ce46629847df9e144457eff9f1f785ecac2493c",
-      "bytes": 49052
+      "path": "images/v11/video/battle-58-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "c293169c51e16b2471b439219070349d9afdd593e581ae2127882a549e776797",
+      "bytes": 569634
+    },
+    {
+      "path": "images/v11/video/battle-58-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "7662c606e4b28ccda964a87d4d5edfdca66357debf672146d9ee9544442e9e68",
+      "bytes": 703371
+    },
+    {
+      "path": "images/v11/video/battle-58-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "7e78adc6bb5ac5c239575907f85dd54a2a5fdf4ecad5b6e54f0b3890d947a71d",
+      "bytes": 61200
+    },
+    {
+      "path": "images/v11/video/battle-8-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "6beb6d5d1265ba381b68fd13661ba62234de2e9d589dff9ec3e1e40d2eed709c",
+      "bytes": 701248
+    },
+    {
+      "path": "images/v11/video/battle-8-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "5bd73f76a9cb84f11578dcacf008f7d7f6c82591de5c1c894130506318abe392",
+      "bytes": 967651
+    },
+    {
+      "path": "images/v11/video/battle-8-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "3141d277fbc5f81853fe3ff791389a1f842212a62043f3baec383af5c3427499",
+      "bytes": 81342
+    },
+    {
+      "path": "images/v11/video/battle-8-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "bd1249c0c3b768008de905051429356b20a8d03fc39e7a7a246483c4778d4477",
+      "bytes": 359510
+    },
+    {
+      "path": "images/v11/video/battle-8-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "4de7e13b2752103445db1aae7d42083404a56b3aab1f0125f0a24ac1f2c09e62",
+      "bytes": 447938
+    },
+    {
+      "path": "images/v11/video/battle-8-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "86066e52b3dd7560b8dfc81d2ad43c4c3565aed5ee8b1b96f1b399ed822a5c66",
+      "bytes": 38306
+    },
+    {
+      "path": "images/v11/video/grow-th1-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "b2af10bd299d1e5573dc463c9226b0eeda2272a7cac2297f915cba09b9f39a49",
+      "bytes": 230355
+    },
+    {
+      "path": "images/v11/video/grow-th1-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "27ab3ea77283cc48cb4b82f02974751615bece2b0912d55e2f4a895b6b1959e2",
+      "bytes": 285015
+    },
+    {
+      "path": "images/v11/video/grow-th1-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "98a802eea08fbcc7af4f0bb14ec48b2eded8a3872653184b16515ddd58429202",
+      "bytes": 78974
+    },
+    {
+      "path": "images/v11/video/grow-th1-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "190f7c009bf02133d6d3d5722cd96d5c843d84ca93b0c102388568c38ed9d93b",
+      "bytes": 113962
+    },
+    {
+      "path": "images/v11/video/grow-th1-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "e65f6cec22ca1cac7fae0526e530c345f54fb38e96ab21bb67881c7e628edcc6",
+      "bytes": 135129
+    },
+    {
+      "path": "images/v11/video/grow-th1-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "4cd2172b1df7c7cd4942102d6154e2cd71a4296ba9736434ac8286d1569fd0fc",
+      "bytes": 39418
+    },
+    {
+      "path": "images/v11/video/grow-th10-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "c3f4c5873794c7f6ab4bb74a09dd3183aca913c84af030c1b9b98af4bdcee479",
+      "bytes": 256316
+    },
+    {
+      "path": "images/v11/video/grow-th10-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "12f1e2c25fe287f9e068bcc5f837291c5fa98a6e65fd9d5cbd35b05956945a7e",
+      "bytes": 307828
+    },
+    {
+      "path": "images/v11/video/grow-th10-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "bca0c55f17382f47d66d36854dcd86438d2f9c9935c30ff6ab933a1dc63986de",
+      "bytes": 92456
+    },
+    {
+      "path": "images/v11/video/grow-th10-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "ec0355a050f226203eebc8f49b00f6b3b8c52ae0ebe75be21da498c79b5141d9",
+      "bytes": 126931
+    },
+    {
+      "path": "images/v11/video/grow-th10-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "2c060e8826b8f6549abbba632c474f5e59f0967f3bbd6922915f3895e6914ca5",
+      "bytes": 144919
+    },
+    {
+      "path": "images/v11/video/grow-th10-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "2d31eb76561b702b887ebe51469c964a01acbdb8c63a130077b04b98d0d1b21b",
+      "bytes": 45812
+    },
+    {
+      "path": "images/v11/video/grow-th5-1280.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "fe194e23efcf1fa269c6ccc5124b6dee7df463a51c6fd0d924242992ffd443be",
+      "bytes": 256970
+    },
+    {
+      "path": "images/v11/video/grow-th5-1280.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "75eaf18dd50878214ad6aeaf1e6786ac640ad859a9323801ea53e152810467ef",
+      "bytes": 324833
+    },
+    {
+      "path": "images/v11/video/grow-th5-1280.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "4930153266d0b3f57e6c6c54640aefa9f89101c0fe7b804d0846c05f6626a5d9",
+      "bytes": 89748
+    },
+    {
+      "path": "images/v11/video/grow-th5-720.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "7f0db666e39bf8259c8f4980b4d77e93d6c83ef628d9145efdeb59c73ffc522e",
+      "bytes": 124059
+    },
+    {
+      "path": "images/v11/video/grow-th5-720.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "2382c3edf8e94b7772426849a122fe7ee3f2ed409294ee52d20e763cb6769055",
+      "bytes": 147509
+    },
+    {
+      "path": "images/v11/video/grow-th5-720.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "5b9a8b3645c794054ae21438b97a1fb556d77b831b64cffad9c546f2d38634c9",
+      "bytes": 44168
+    },
+    {
+      "path": "images/v11/video/hero-golden-1600.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "3fe2dbc3c7cc65bb68c3cbce61ddb709f3d159bd23eefacdae400e1d36f2ccb7",
+      "bytes": 256878
+    },
+    {
+      "path": "images/v11/video/hero-golden-1600.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "263956c4ae0764eea45d0cc135222e6ae16ebbc87f1c61c5a71f97c0d1a42688",
+      "bytes": 377206
+    },
+    {
+      "path": "images/v11/video/hero-golden-1600.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "ee525027e4fe7758ebc20f87d99132ac67973c114d0c339ffa4105372a04af88",
+      "bytes": 77736
+    },
+    {
+      "path": "images/v11/video/hero-golden-960.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "c509701cdc8ae3fd752bde146499453e8364bc06393bdb5aa4c00663990026ce",
+      "bytes": 140490
+    },
+    {
+      "path": "images/v11/video/hero-golden-960.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "d5b7125417a432f552762a064915307159df1e640183c70fae92308d35fca3ae",
+      "bytes": 176888
+    },
+    {
+      "path": "images/v11/video/hero-golden-960.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "e6fcc7d02e0ef760ad75a6817a268e92295cc953de95595ef3d77cbf1190a35e",
+      "bytes": 40360
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-1600.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "ae0615c6d458337beada9699577e813974aa96aaad2d28d9ee83d4a256e9e3d4",
+      "bytes": 401848
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-1600.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "02a18ab70e08d1003bcff598b649505e8751ac98812163c463d01818d683e03a",
+      "bytes": 521647
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-1600.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "a1180d619a9b39ec398f506e7544d64959c922a52bee9cdd621cb539c19a4a9e",
+      "bytes": 120858
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-960.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "4dcc3cab23c74bfa7f581d0969aa4d289b2574c9fe9f312e79a077ba0cc1863b",
+      "bytes": 213582
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-960.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "4d851e6b517f5e4241c97fc34e579775eceed4a86708e49915a6298bad3f48ad",
+      "bytes": 261600
+    },
+    {
+      "path": "images/v11/video/hero-sunlit-960.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "fde821a90c790a1740351bf4c383113af35b6ec3a694aacf091a62314d38e88c",
+      "bytes": 66382
+    },
+    {
+      "path": "images/v11/video/hero-twilight-1600.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "dca590268acf60748ebdcd03f93cc6b8e9df479fea6eb6c359ea8e40b942b4da",
+      "bytes": 221648
+    },
+    {
+      "path": "images/v11/video/hero-twilight-1600.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "1bd923d87000f022f21b56966319595b699fa26bfe94f835c05db9b258a9054d",
+      "bytes": 325057
+    },
+    {
+      "path": "images/v11/video/hero-twilight-1600.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "eedcb2e08b71a735ea45ba651ed9ab5220214ed8fb63a83db5ad84a240ed6105",
+      "bytes": 64336
+    },
+    {
+      "path": "images/v11/video/hero-twilight-960.av1.webm",
+      "kind": "gameplay-footage",
+      "sha256": "29d678779148eff127b9853bed91de0082bfa087b2b6bb8cc2569bc9141ea4eb",
+      "bytes": 122169
+    },
+    {
+      "path": "images/v11/video/hero-twilight-960.mp4",
+      "kind": "gameplay-footage",
+      "sha256": "82a61ce34dda633efa44b8cb8803db82950fecee38dc57a5b5791ef96d6e2e9a",
+      "bytes": 153706
+    },
+    {
+      "path": "images/v11/video/hero-twilight-960.poster.webp",
+      "kind": "gameplay-footage-poster",
+      "sha256": "873af9c4e3c855fc8c142735adb3c37a33cac018a7b6dfb48be311ec2383d2cd",
+      "bytes": 33714
+    },
+    {
+      "path": "images/v11/video/joe-town-11-trailer-1080.mp4",
+      "kind": "trailer",
+      "sha256": "bc151789e4ef23d76b0f05f6b98f926e107da6c67980460fe01e0940941ac84f",
+      "bytes": 17398042
+    },
+    {
+      "path": "images/v11/video/joe-town-11-trailer-720.mp4",
+      "kind": "trailer",
+      "sha256": "be9a54ad92f483bd372adca1698bf177bbecc01a8a25cce932ae1da413d24527",
+      "bytes": 7786731
+    },
+    {
+      "path": "images/v11/video/joe-town-11-trailer-poster.jpg",
+      "kind": "trailer",
+      "sha256": "690bd7e44305f14b0562cc4770373b2e777cae9529e2cf83d30bb4bb15601240",
+      "bytes": 294187
     }
-  ]
+  ],
+  "audio": {
+    "source": "Sources/GameRenderer/Resources/Audio at game commit 6d77777 (shipping game audio; see docs/RELEASE_10_0.md in the game repo).",
+    "music": "Suno v6 via the official Suno MCP, Suno Premier plan permitted WAV downloads: village_peace_1 'Sunlit Valley Morning' (6e89937c-df93-42ee-a95a-c90e7dffb85e) and battle_theme 'Valley Siege Drums' (b70b3ad4-a86f-4663-876f-f912ba474759).",
+    "sfx_and_ambience": "ElevenLabs text-to-sound-effects API (official CLI), per the game's release notes.",
+    "site_edits": "battle-theme-excerpt: 32 s from 0:18 of battle_theme.m4a; village-peace-excerpt: 40 s from 0:04 of village_peace_1.m4a; both with fades, loudnorm, AAC 96 kb/s stereo. sfx_*.m4a are byte-for-byte copies.",
+    "playback": "Off by default. Plays only after the visitor turns sound on."
+  },
+  "trailer": {
+    "tool": "HyperFrames (plugin CLI 0.10.29), HTML composition rendered to video",
+    "sources": "Only this site's in-engine footage masters (hero, growth and battle captures listed under renders, plus a stage 58 wide shot and a stage 45 close-up from the same harness), the game's sprites and logo mark, the game's battle theme and village theme (Suno Premier permitted downloads, see audio) and the game's sound effects. Typography: Bricolage Grotesque and Figtree (Google Fonts, OFL). No generated imagery.",
+    "cut": "46.0 s: title, Throne Hall 1/5/10, three lighting moods, five raids, end card ('Joe Town 11 arrives as an update to the same app').",
+    "encode": "H.264 High yuv420p 30 fps, AAC 160 kb/s, faststart, -16 LUFS integrated, true peak below -1 dBTP; 1920x1080 and 1280x720. Poster is the 4.5 s title frame."
+  }
 }
