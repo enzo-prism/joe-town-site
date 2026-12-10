@@ -238,11 +238,52 @@ def main() -> int:
     for attribute, reference, line in parsers[ROOT / "index.html"].references:
         if reference.startswith("#") and reference[1:] not in index_ids:
             fail(errors, f"index.html:{line}: broken fragment {reference!r}")
-    provenance = json.loads((ROOT / "docs/MOBILE_ASSET_PROVENANCE.json").read_text())
+    # Joe Town 11 is in TestFlight while the App Store ships 1.9: say so plainly.
+    lowered = index.lower()
+    for phrase in ("testflight", "1.9"):
+        if phrase not in lowered:
+            fail(errors, f"index.html: release status must mention {phrase!r}")
+    for phrase in ("joe town 11 is out", "joe town 11 is available on the app store",
+                   "11 is on the app store", "out now"):
+        if phrase in lowered:
+            fail(errors, f"index.html: overstates release status with {phrase!r}")
+
+    # The game borrows familiar genre mechanics; the site must not borrow other games' names.
+    banned = re.compile(
+        r"\b(clash|supercell|town hall|x-bow|grand warden|elixir|tesla|air sweeper|"
+        r"barbarian king|archer queen)\b",
+        re.IGNORECASE,
+    )
+    for path in (*HTML_FILES, *CSS_FILES, *JS_FILES):
+        text = path.read_text(encoding="utf-8")
+        for match in banned.finditer(text):
+            line = text.count("\n", 0, match.start()) + 1
+            fail(errors, f"{path.relative_to(ROOT)}:{line}: third-party game term {match.group(0)!r}")
+
+    # Every v11 capture must match its recorded provenance, and every shipped image must be used.
+    provenance = json.loads((ROOT / "docs/V11_ASSET_PROVENANCE.json").read_text())
+    recorded = set()
     for asset in provenance["assets"]:
+        recorded.add(asset["path"])
         path = ROOT / asset["path"]
-        if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
-            fail(errors, f"{asset['path']}: differs from recorded preview provenance")
+        if not path.is_file():
+            fail(errors, f"{asset['path']}: recorded in provenance but missing")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
+            fail(errors, f"{asset['path']}: differs from recorded v11 provenance")
+    on_disk = {str(p.relative_to(ROOT)) for p in (ROOT / "images/v11").rglob("*") if p.is_file()}
+    for extra in sorted(on_disk - recorded):
+        fail(errors, f"{extra}: v11 asset has no provenance record")
+    sources = "\n".join(p.read_text(encoding="utf-8") for p in (*HTML_FILES, *CSS_FILES, *JS_FILES))
+    sources += (ROOT / "site.webmanifest").read_text() if (ROOT / "site.webmanifest").is_file() else ""
+    unused_ok = {"images/icon.png", "images/icon-512.png"}
+    for image in sorted((ROOT / "images").rglob("*")):
+        if not image.is_file() or image.name.startswith("."):
+            continue
+        rel = str(image.relative_to(ROOT))
+        if rel in unused_ok or "images/raw/" in rel:
+            continue
+        if image.name not in sources:
+            fail(errors, f"{rel}: deployed image is not referenced by the site")
 
     for path in JS_FILES:
         result = subprocess.run(
@@ -267,7 +308,8 @@ def main() -> int:
     print(
         "Site validation passed: "
         f"{total_refs} HTML references, {total_ids} IDs, image alts/dimensions, "
-        "GA singleton, tracking language, CSS assets, and JavaScript syntax."
+        "GA singleton, tracking language, release honesty, third-party terms, "
+        "v11 provenance, unused images, CSS assets, and JavaScript syntax."
     )
     return 0
 

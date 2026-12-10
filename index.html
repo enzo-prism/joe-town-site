@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Joe Town — Chicken Civilization for iPhone, iPad &amp; Mac.</title>
-  <meta name="description" content="Build a chicken civilization through ten ages. Available for iPhone, iPad and Mac. Real roads, named Joes, and offline towns.">
+  <title>Joe Town — Build a sunlit chicken kingdom. Raid. Defend. Repeat.</title>
+  <meta name="description" content="Joe Town is an offline base-building and raiding strategy game about a kingdom of chickens, for iPhone, iPad and Mac. One purchase, no ads, no in-app purchases.">
   <link rel="canonical" href="https://gojoetown.com/">
-  <meta name="theme-color" content="#10251f">
+  <meta name="theme-color" content="#7cc4ef">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1">
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -22,20 +21,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Joe Town">
-  <meta property="og:title" content="Joe Town — A whole civilization at your fingertips.">
-  <meta property="og:description" content="Build your chicken civilization through ten ages on iPhone, iPad and Mac. One purchase, $9.99 in the US.">
+  <meta property="og:title" content="Joe Town — Build a sunlit chicken kingdom.">
+  <meta property="og:description" content="Build a 3D miniature village, train a flock army and raid across sixty stages. iPhone, iPad and Mac. Offline, no ads, no in-app purchases.">
   <meta property="og:url" content="https://gojoetown.com/">
-  <meta property="og:image" content="https://gojoetown.com/images/og.png">
-  <meta property="og:image:secure_url" content="https://gojoetown.com/images/og.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://gojoetown.com/images/v11/og.jpg">
+  <meta property="og:image:secure_url" content="https://gojoetown.com/images/v11/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Joe Town: build a chicken civilization from campfire to starlight. Ten ages, named Joes, offline, no ads.">
+  <meta property="og:image:alt" content="King Joe and Queen Cluck beside a sunlit 3D chicken village from Joe Town 11.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Joe Town — A whole civilization at your fingertips.">
-  <meta name="twitter:description" content="Build your chicken civilization through ten ages on iPhone, iPad and Mac. One purchase, $9.99 in the US.">
-  <meta name="twitter:image" content="https://gojoetown.com/images/og.png">
-  <meta name="twitter:image:alt" content="Joe Town: build a chicken civilization from campfire to starlight. Ten ages, named Joes, offline, no ads.">
+  <meta name="twitter:title" content="Joe Town — Build a sunlit chicken kingdom.">
+  <meta name="twitter:description" content="Build a 3D miniature village, train a flock army and raid across sixty stages. iPhone, iPad and Mac.">
+  <meta name="twitter:image" content="https://gojoetown.com/images/v11/og.jpg">
+  <meta name="twitter:image:alt" content="King Joe and Queen Cluck beside a sunlit 3D chicken village from Joe Town 11.">
 
   <link rel="icon" type="image/svg+xml" sizes="any" href="/images/logo-mark.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -45,15 +44,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261113-release19">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/v11/shots/hero-sunlit-2000.webp" imagesrcset="images/v11/shots/hero-sunlit-1100.webp 1100w, images/v11/shots/hero-sunlit-2000.webp 2000w" imagesizes="(min-width: 1200px) 1120px, 94vw">
+  <link rel="stylesheet" href="css/style.css?v=20261209-v11b">
+  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Joe Town",
-  "description": "A native strategy city-builder for iPhone, iPad and Mac where named chickens build a civilization across ten ages.",
+  "description": "An offline base-building and raiding strategy game for iPhone, iPad and Mac about a kingdom of chickens.",
   "operatingSystem": [
     "iOS 17 or later",
     "iPadOS 17 or later",
@@ -63,14 +64,14 @@
   "applicationCategory": "GameApplication",
   "genre": [
     "Strategy",
-    "Simulation"
+    "Base building"
   ],
   "gamePlatform": [
     "iPhone",
     "iPad",
     "Mac"
   ],
-  "image": "https://gojoetown.com/images/og.png",
+  "image": "https://gojoetown.com/images/v11/og.jpg",
   "url": "https://gojoetown.com/",
   "author": {
     "@type": "Organization",
@@ -93,583 +94,536 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What kind of strategy game is Joe Town?",
+      "name": "What kind of game is Joe Town?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A native city-builder and simulation. Paint roads, tune production chains, make permanent technology choices, and keep an eye on the neighbors. Available for iPhone, iPad and Mac."
+        "text": "Joe Town is an offline base-building and raiding strategy game. You grow a village of chickens around a Throne Hall, design its defenses, train a flock army and raid your way along a sixty-stage campaign trail."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Joe Town available on iPhone and iPad?",
+      "name": "Is Joe Town 11 on the App Store today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Joe Town is available on iPhone, iPad and Mac with one App Store purchase. Each device keeps its own town."
+        "text": "Not yet. The App Store currently offers Joe Town 1.9. Joe Town 11, the Living 3D Diorama update shown on this page, is in TestFlight testing and will arrive as an update to the same app, so you will not need to buy it again."
       }
     },
     {
       "@type": "Question",
-      "name": "Which iPhones and iPads are supported?",
+      "name": "How much does Joe Town cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The mobile edition is designed for iOS 17 or iPadOS 17 and later, on devices with an A12 chip or newer. Play in landscape on iPhone; iPad supports portrait and landscape."
+        "text": "$9.99 once in the US App Store for iPhone, iPad and Mac. There are no ads and no in-app purchases. Pricing varies by region."
       }
     },
     {
       "@type": "Question",
-      "name": "Is $9.99 the full game?",
+      "name": "Does Joe Town play offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The US App Store price is $9.99 once for iPhone, iPad and Mac, including all ten ages, permanent technology choices, a branching guild system, named Joes, and local saves. There are no ads or in-app purchases. Pricing can vary by region."
+        "text": "Yes. Every mode runs on your device with the internet off. Game Center achievements and leaderboards are optional."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Joe Town an idle game?",
+      "name": "Do my towns sync between devices?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Joe Town combines hands-on town planning with an economy that keeps working. Town-defining choices wait for you, and bounded offline progress arrives as a report when you return."
+        "text": "Each device keeps its own town. Joe Town 1.9 can move a town with a .joetown file through AirDrop or Files. That is manual transfer, not automatic sync."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it play offline?",
+      "name": "Which devices are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Joe Town saves locally and runs with the internet off. Each device has its own town; saves do not automatically sync between devices."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Macs are supported?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Joe Town supports Macs running macOS 14 or later."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is every town the same?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Worlds are seeded, founders arrive in a different order, and towns diverge through their Joes and choices."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Joe Town collect data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The game collects no gameplay data and requires no account. This website uses Google Analytics for aggregate visits."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I move my town to another device?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. In Joe Town 1.9 or later, export a .joetown file and compare it on another iPhone, iPad or Mac before replacing that device’s town. A restore option is available. Each copy stays independent; this is manual transfer, not automatic sync."
+        "text": "iPhone and iPad with iOS or iPadOS 17 or later and an A12 chip or newer, and Mac with macOS 14 or later on Apple silicon or Intel."
       }
     }
   ]
 }
 </script>
-
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<a href="/" class="brand" aria-label="Joe Town home">
-<img src="images/logo-mark.svg" width="34" height="34" alt="">
-<span>Joe Town</span>
-</a>
-<nav aria-label="Main navigation">
-<a href="#mobile">Mobile</a>
-<a href="#how-it-works">The game</a>
-<a href="#ages">Ten ages</a>
-<a href="#questions">Questions</a>
-</nav>
-<a class="button button-small" href="https://apps.apple.com/app/id6790244910">Get for Mac <span aria-hidden="true">↗</span>
-</a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation" hidden>Menu</button>
-<nav id="mobile-menu" aria-label="Mobile navigation" hidden>
-<a href="#mobile">Mobile</a>
-<a href="#how-it-works">The game</a>
-<a href="#ages">Ten ages</a>
-<a href="#questions">Questions</a>
-</nav>
-</header>
-<main id="main">
-<section class="hero section-wrap" aria-labelledby="hero-title">
-<div class="hero-copy" data-reveal>
-<a class="mobile-announcement" href="#mobile"><span class="announcement-mark" aria-hidden="true">✦</span> Now on iPhone, iPad &amp; Mac <span aria-hidden="true">↓</span></a>
-<p class="eyebrow">
-<span class="tiny-sun" aria-hidden="true">✳</span> A little town. A very long story.</p>
-<h1 id="hero-title">Civilization.<br>
-<em>With chickens.</em>
-</h1>
-<p class="hero-intro">Start with a camp. Build a kingdom. Somehow, get your flock to space.</p>
-<div class="hero-buy">
-<a class="button" href="https://apps.apple.com/app/id6790244910">
-<img src="images/apple-mark.svg" alt="" width="18" height="21"> Get Joe Town <span aria-hidden="true">↗</span>
-</a>
-<a class="button button-outline" href="#mobile">Explore the mobile edition <span aria-hidden="true">↓</span></a>
-<p>$9.99 once · US App Store<br>
-<span>One purchase · iPhone, iPad &amp; Mac</span>
-</p>
-</div>
-</div>
-<figure class="hero-diorama" aria-labelledby="diorama-caption">
-<div class="diorama-stage">
-<img class="diorama-poster" src="images/refresh/hero-diorama.webp" width="1440" height="1080" alt="A miniature chicken town with connected teal roads, a crowned hall, chickens and a turning mill wheel, illustrated in 3D" fetchpriority="high">
-<video id="diorama-video" class="diorama-video" width="1440" height="1080" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-desktop-src="media/joe-town-diorama.mp4" data-mobile-src="media/joe-town-diorama-mobile.mp4"></video>
-</div>
-<figcaption id="diorama-caption" class="diorama-caption">
-<span>3D illustration · not gameplay</span>
-<button id="diorama-toggle" class="diorama-toggle" aria-controls="diorama-video" aria-label="Play town animation" hidden><span class="diorama-toggle-icon" aria-hidden="true">▶</span><span class="diorama-toggle-text">Play animation</span></button>
-</figcaption>
-</figure>
-<div class="hero-facts">
-<span>Ten ages to grow through</span>
-<span>Your town, saved locally</span>
-<span>No ads. No in-app purchases.</span>
-</div>
-</section>
-<section id="latest" class="parchment section-space" aria-labelledby="latest-title">
-<div class="section-wrap">
-<div class="section-heading" data-reveal>
-<p class="eyebrow">New in Joe Town 1.9</p>
-<h2 id="latest-title">An easier start.<br><em>More ways to grow.</em></h2>
-<p>Start playing before choosing an origin. Get practical guidance for roads, storage and your first Joe assignment.</p>
-</div>
-<div class="touch-features">
-<article class="touch-card" data-reveal><p class="eyebrow">01 / Try a fresh challenge</p><h3>Restore the<br>bread route.</h3><p>A separate practice puzzle gives you fifteen road placements. Connect the Corn Field, Mill, Bakery and Food Market to deliver 120 Food, then return to your saved town.</p></article>
-<article class="touch-card" data-reveal><p class="eyebrow">02 / Follow your flock</p><h3>Find your Joes.<br>See what’s next.</h3><p>Pinned Joes lead straight to their profile, current story task or completed landmark. Clearer production previews show seconds, and resolving a defense gives two minutes of town work before scheduled counter-raid announcements resume.</p></article>
-<article class="touch-card" data-reveal><p class="eyebrow">03 / Take your town along</p><h3>Share a file.<br>Keep your town.</h3><p>Export and compare .joetown files across iPhone, iPad and Mac, with explicit replacement and a restore option. Receiving devices need version 1.9 or later. Each copy stays independent, without automatic sync.</p></article>
-</div>
-</div>
-</section>
-<section id="mobile" class="mobile-edition section-space" aria-labelledby="mobile-title">
-<div class="section-wrap">
-<div class="mobile-heading" data-reveal>
-<div>
-<p class="eyebrow"><span class="coming-tag">Available now</span> iPhone &amp; iPad</p>
-<h2 id="mobile-title">A whole civilization.<br><em>At your fingertips.</em></h2>
-</div>
-<div class="mobile-heading-note">
-<p>Your roads. Your Joes. Your next big idea. Joe Town is on the devices you already have in hand.</p>
-<button id="site-motion-toggle" class="quiet-button" aria-pressed="false" hidden>Pause visual effects</button>
-</div>
-</div>
-<div class="mobile-showcase motion-paused" data-motion-scene>
-<div class="mobile-route-art" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" class="town-route" viewBox="0 0 1200 690" focusable="false"><title>Mobile route illustration</title><desc>A decorative route from a road to a star.</desc><path id="mobile-route-grid" d="M0 180h1200M0 360h1200M0 540h1200M180 0v690M420 0v690M660 0v690M900 0v690M1140 0v690" class="route-grid"/><defs><path id="mobile-route-path" d="M-20 550h150q45 0 45-45V140q0-45 45-45h470q45 0 45 45v450q0 45 45 45h220q45 0 45-45V50"/></defs><g id="mobile-route-track"><use class="route-track" href="#mobile-route-path"/><use class="route-traveller" href="#mobile-route-path"/></g><g id="mobile-route-stations" class="route-stations"><circle cx="175" cy="275" r="8"/><circle cx="445" cy="95" r="8"/><circle cx="735" cy="450" r="8"/><circle cx="900" cy="635" r="8"/><path d="m1045 25 6 18 19 1-15 11 5 19-15-11-15 11 5-19-15-11 19-1z"/></g></svg>
-</div>
-<div class="mobile-orbit orbit-one" aria-hidden="true"><span></span></div>
-<div class="mobile-orbit orbit-two" aria-hidden="true"><span></span></div>
-<div class="mobile-sticker" aria-hidden="true"><img src="images/joe-avatar-john.webp" width="256" height="256" alt=""><span>Your town goes places.</span></div>
-<figure class="device-figure device-phone" data-reveal>
-<div class="device-label"><span class="device-number">01</span> iPhone <span>Landscape play</span></div>
-<a class="device-shell phone-shell" href="images/mobile/iphone-road.webp" data-zoom data-caption="iPhone touch interface · September 2026 development capture; current interface may differ">
-<img src="images/mobile/iphone-road.webp" width="2622" height="1206" alt="September 2026 development capture of Joe Town on iPhone, with a road draft and explicit Build, Cancel and Done controls" loading="lazy">
-<span class="device-zoom" aria-hidden="true">↗</span>
-</a>
-<figcaption>A little screen. Room for big plans.<br><span>September 2026 capture · tap to enlarge</span></figcaption>
-</figure>
-<figure class="device-figure device-ipad" data-reveal>
-<div class="device-label"><span class="device-number">02</span> iPad <span>Portrait or landscape</span></div>
-<a class="device-shell ipad-shell" href="images/mobile/ipad-town.webp" data-zoom data-caption="iPad touch interface · September 2026 development capture; current interface may differ">
-<img src="images/mobile/ipad-town.webp" width="1488" height="2266" alt="September 2026 development capture of Joe Town on iPad in portrait, with the town, resources and a selected Fungal Farm inspector arranged for touch" loading="lazy">
-<span class="device-zoom" aria-hidden="true">↗</span>
-</a>
-<figcaption>More room to watch your world grow.<br><span>September 2026 capture · tap to enlarge</span></figcaption>
-</figure>
-</div>
-<p class="mobile-preview-note"><span aria-hidden="true">✦</span> Mobile is available now. These authentic September 2026 development captures show an earlier interface, not screenshots of version 1.9.</p>
-<div class="touch-features motion-paused" data-motion-scene>
-<article class="touch-card" data-reveal>
-<div class="gesture gesture-road" aria-hidden="true"><span class="gesture-track"></span><span class="gesture-finger"></span><span class="gesture-destination"></span></div>
-<p class="eyebrow">01 / Make your mark</p><h3>Draw it.<br>Then build it.</h3>
-<p>Drag to plan a road. See your draft, then choose Build when it feels right. Your next great route starts with your finger.</p>
-</article>
-<article class="touch-card" data-reveal>
-<div class="gesture gesture-tap" aria-hidden="true"><span class="gesture-target"></span><span class="gesture-finger"></span><span class="gesture-ring"></span></div>
-<p class="eyebrow">02 / Get closer</p><h3>A tap.<br>A clearer picture.</h3>
-<p>Inspect a building, check its workers and see what it needs. Thoughtful controls bring the next useful action within reach.</p>
-</article>
-<article class="touch-card" data-reveal>
-<div class="gesture gesture-pinch" aria-hidden="true"><span class="gesture-grid"></span><span class="gesture-finger finger-one"></span><span class="gesture-finger finger-two"></span></div>
-<p class="eyebrow">03 / Find your view</p><h3>Pinch to zoom.<br>Find your view.</h3>
-<p>Pan across the plateau. Pinch to find your view. Follow a favorite Joe or step back and admire the civilization you’re building.</p>
-</article>
-</div>
-<div class="mobile-detail" data-reveal>
-<div class="mobile-detail-copy"><p class="eyebrow">Built around touch</p><h3>Less hunting.<br>More town planning.</h3><p>Readable panels, direct building choices and room for your fingers. Version 1.9 brings a more compact phone building catalogue, visible costs before confirmation, and nearby navigation while a tool is active.</p><p class="detail-note">iOS / iPadOS 17+ · A12 chip or newer<br>Offline play · Local saves · No ads or in-app purchases</p></div>
-<a class="device-shell detail-shell" href="images/mobile/iphone-inspect.webp" data-zoom data-caption="iPhone building inspector · September 2026 development capture; current interface may differ"><img src="images/mobile/iphone-inspect.webp" width="2622" height="1206" alt="September 2026 development capture of the iPhone building inspector showing production, upgrade costs and Assign Joe controls beside the town" loading="lazy"><span class="device-zoom" aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
-<section class="actual-town section-wrap" data-reveal aria-labelledby="actual-town-title">
-<div class="actual-town-copy">
-<p class="eyebrow">Meet the real Joe Town</p>
-<h2 id="actual-town-title">Tiny world.<br><em>Very real plans.</em></h2>
-<p>Here’s what you’ll play. Paint a road, build a workshop, and watch your Joes make themselves at home.</p>
-<a class="text-link" href="#how-it-works">Take a closer look <span aria-hidden="true">↓</span></a>
-</div>
-<div class="hero-picture">
-<div class="frame-top">
-<span>
-<i aria-hidden="true">
-</i> A day in Joe Town</span>
-<div class="day-controls" hidden role="group" aria-label="Town lighting">
-<button data-day="day" aria-pressed="true">Day</button>
-<button data-day="night" aria-pressed="false">Night</button>
-</div>
-</div>
-<a href="images/refresh/hero-day.webp" data-zoom class="hero-image-link">
-<img id="hero-image" src="images/refresh/hero-day.webp" width="2880" height="1800" alt="A bright Joe Town settlement with roads connecting its chicken civilization" loading="lazy">
-<span class="zoom-label">Look around ↗</span>
-</a>
-<p class="image-caption">Actual game capture · Version 1.6 <span>Yes, they all have names.</span>
-</p>
-</div>
-</section>
-<section id="how-it-works" class="parchment section-space">
-<div class="section-wrap">
-<div class="section-heading" data-reveal>
-<p class="eyebrow">01 / The good kind of busy</p>
-<h2>Lay the roads.<br>
-<em>They’ll take it from here.</em>
-</h2>
-<p>Every road is a supply line. Every building has a job. Make a few thoughtful choices, then watch your tiny civilization get on with it.</p>
-</div>
-<div class="gameplay-split">
-<a class="screenshot " href="images/refresh/town-ui.webp" data-zoom>
-<img src="images/refresh/town-ui.webp" alt="Joe Town’s real Mac interface showing its town, resources and building choices" width="2880" height="1800" loading="lazy">
-<span class="zoom-label">View full size ↗</span>
-</a>
-<div class="field-notes">
-<span class="note-number">A town you can read.</span>
-<h3>Small decisions.<br>Visible consequences.</h3>
-<p>A new route gets goods moving. A better workshop helps production. A watchtower makes the edge of town a little less inviting.</p>
-<p>You shape the town. Your Joes give it a life.</p>
-<a class="text-link" href="#ages">See how far they go <span aria-hidden="true">↓</span>
-</a>
-</div>
-</div>
-<div class="delivery motion-paused">
-<div class="delivery-heading">
-<div>
-<p class="eyebrow">Follow your lunch</p>
-<h3>Food takes the scenic route.</h3>
-</div>
-<button id="motion-toggle" class="quiet-button" aria-pressed="false" hidden>Pause deliveries</button>
-</div>
-<ol class="resource-chain">
-<li>
-<span class="resource-icon">
-<img src="images/refresh/corn.svg" alt="" width="64" height="64">
-</span>
-<strong>Corn</strong>
-<span>Corn Field</span>
-</li>
-<li>
-<span class="resource-icon">
-<img src="images/refresh/flour.svg" alt="" width="64" height="64">
-</span>
-<strong>Flour</strong>
-<span>Mill</span>
-</li>
-<li>
-<span class="resource-icon">
-<img src="images/refresh/bread.svg" alt="" width="64" height="64">
-</span>
-<strong>Bread</strong>
-<span>Bakery</span>
-</li>
-<li>
-<span class="resource-icon">
-<img src="images/refresh/food.svg" alt="" width="64" height="64">
-</span>
-<strong>Food</strong>
-<span>Market</span>
-</li>
-</ol>
-<p class="delivery-note">Grown, milled, baked, delivered. Actual goods travel along actual roads.</p>
-</div>
-</div>
-</section>
-<section id="ages" class="ages section-space section-wrap">
-<div class="section-heading" data-reveal>
-<p class="eyebrow">02 / Same flock. Bigger plans.</p>
-<h2>From sticks<br>
-<em>to starships.</em>
-</h2>
-<p>Ten ages change the shape of your town. Timber becomes stone, clockwork becomes crystal, and one day someone builds a spaceport.</p>
-</div>
-<div class="age-picker" aria-label="Choose an age">
-<a href="#age-camp" data-age-select="0">
-<span>01</span>Camp</a>
-<a href="#age-town" data-age-select="1">
-<span>02</span>Town</a>
-<a href="#age-citadel" data-age-select="2">
-<span>03</span>Citadel</a>
-<a href="#age-crown" data-age-select="3">
-<span>04</span>Crown</a>
-<a href="#age-kingdom" data-age-select="4">
-<span>05</span>Kingdom</a>
-<a href="#age-empire" data-age-select="5">
-<span>06</span>Empire</a>
-<a href="#age-ascendant" data-age-select="6">
-<span>07</span>Ascendant</a>
-<a href="#age-fusion" data-age-select="7">
-<span>08</span>Fusion</a>
-<a href="#age-orbital" data-age-select="8">
-<span>09</span>Orbital</a>
-<a href="#age-space" data-age-select="9">
-<span>10</span>Space</a>
-</div>
-<div class="age-panels">
-<article id="age-camp" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 01 of 10</p>
-<h3>Camp</h3>
-<p>A few roofs. A patch of road. Room for a civilization.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-camp.webp" data-zoom>
-<img src="images/refresh/age-camp.webp" width="2880" height="1800" alt="Camp Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-town" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 02 of 10</p>
-<h3>Town</h3>
-<p>More neighbors, more work, and the beginnings of a proper town.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-town.webp" data-zoom>
-<img src="images/refresh/age-town.webp" width="2880" height="1800" alt="Town Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-citadel" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 03 of 10</p>
-<h3>Citadel</h3>
-<p>Strong walls and watchtowers give your growing town an edge.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-citadel.webp" data-zoom>
-<img src="images/refresh/age-citadel.webp" width="2880" height="1800" alt="Citadel Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-crown" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 04 of 10</p>
-<h3>Crown</h3>
-<p>Banners rise above richer rooftops. Your flock is getting ambitious.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-crown.webp" data-zoom>
-<img src="images/refresh/age-crown.webp" width="2880" height="1800" alt="Crown Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-kingdom" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 05 of 10</p>
-<h3>Kingdom</h3>
-<p>Arches, granaries and a capital that feels like home.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-kingdom.webp" data-zoom>
-<img src="images/refresh/age-kingdom.webp" width="2880" height="1800" alt="Kingdom Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-empire" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 06 of 10</p>
-<h3>Empire</h3>
-<p>Steel and clockwork give familiar streets a different rhythm.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-empire.webp" data-zoom>
-<img src="images/refresh/age-empire.webp" width="2880" height="1800" alt="Empire Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-ascendant" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 07 of 10</p>
-<h3>Ascendant</h3>
-<p>Dark stone and radiant crystal reshape the skyline.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-ascendant.webp" data-zoom>
-<img src="images/refresh/age-ascendant.webp" width="2880" height="1800" alt="Ascendant Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-fusion" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 08 of 10</p>
-<h3>Fusion</h3>
-<p>A reactor lights the next chapter of your civilization.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-fusion.webp" data-zoom>
-<img src="images/refresh/age-fusion.webp" width="2880" height="1800" alt="Fusion Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-orbital" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 09 of 10</p>
-<h3>Orbital</h3>
-<p>Your town turns its attention to the sky.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-orbital.webp" data-zoom>
-<img src="images/refresh/age-orbital.webp" width="2880" height="1800" alt="Orbital Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-<article id="age-space" class="age-panel" data-reveal>
-<div class="age-story">
-<p class="eyebrow">Age 10 of 10</p>
-<h3>Space</h3>
-<p>A long way from the first campfire. Still chickens.</p>
-</div>
-<a class="screenshot" href="images/refresh/age-space.webp" data-zoom>
-<img src="images/refresh/age-space.webp" width="2880" height="1800" alt="Space Age town in Joe Town" loading="lazy">
-<span class="zoom-label">Explore this age ↗</span>
-</a>
-</article>
-</div>
-<p class="media-note">Actual game captures from version 1.6. Choose an age to explore.</p>
-</section>
-<section class="parchment section-space">
-<div class="section-wrap">
-<div class="character-heading" data-reveal>
-<p class="eyebrow">03 / A civilization with a face</p>
-<h2>Meet the people.<br>
-<em>Well. The poultry.</em>
-</h2>
-</div>
-<div class="people-layout">
-<div class="people-copy">
-<div class="joe-line" aria-hidden="true">
-<img src="images/joe-avatar-john.webp" width="256" height="256" alt="">
-<img src="images/joe-avatar-alex.webp" width="256" height="256" alt="">
-<img src="images/joe-avatar-matt.webp" width="256" height="256" alt="">
-</div>
-<h3>They’re Joes.<br>Not little resource counters.</h3>
-<p>Twelve named founders get things started. They take jobs, develop skills, make friends, and bring their problems to your throne room.</p>
-<p>Make room for personalities. The town will follow.</p>
-</div>
-<a class="screenshot " href="images/refresh/joes.webp" data-zoom>
-<img src="images/refresh/joes.webp" alt="The Manage Joes panel with named citizens and their individual details" width="2880" height="1800" loading="lazy">
-<span class="zoom-label">View full size ↗</span>
-</a>
-</div>
-<div class="world-layout">
-<a class="screenshot " href="images/refresh/world.webp" data-zoom>
-<img src="images/refresh/world.webp" alt="The explored world beyond Joe Town with neighboring civilizations" width="2880" height="1800" loading="lazy">
-<span class="zoom-label">View full size ↗</span>
-</a>
-<div>
-<p class="eyebrow">Beyond your little plateau</p>
-<h3>The neighbors<br>have opinions.</h3>
-<p>Send scouts into the unknown. Meet animal civilizations, make trade partners, pick allies, or find out what happens when diplomacy fails.</p>
-<p>Some decisions build bridges. Others call for a watchtower.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="questions" class="parchment section-space">
-<div class="section-wrap faq-layout">
-<div>
-<p class="eyebrow">Before you move in</p>
-<h2>A few<br>
-<em>practical things.</em>
-</h2>
-<a class="text-link" href="https://www.design-prism.com/contact">Something else? Get in touch ↗</a>
-</div>
-<div class="faq-list">
-<details>
-<summary>What kind of strategy game is Joe Town?</summary>
-<p>A native city-builder and simulation. Paint roads, tune production chains, make permanent technology choices, and keep an eye on the neighbors. Available for iPhone, iPad and Mac.</p>
-</details>
-<details>
-<summary>Is Joe Town available on iPhone and iPad?</summary>
-<p>Yes. Joe Town is available on iPhone, iPad and Mac with one App Store purchase. Each device keeps its own town.</p>
-</details>
-<details>
-<summary>Which iPhones and iPads are supported?</summary>
-<p>The mobile edition is designed for iOS 17 or iPadOS 17 and later, on devices with an A12 chip or newer. Play in landscape on iPhone; iPad supports portrait and landscape.</p>
-</details>
-<details>
-<summary>Is $9.99 the full game?</summary>
-<p>Yes. The US App Store price is $9.99 once for iPhone, iPad and Mac, including all ten ages, permanent technology choices, a branching guild system, named Joes, and local saves. There are no ads or in-app purchases. Pricing can vary by region.</p>
-</details>
-<details>
-<summary>Is Joe Town an idle game?</summary>
-<p>Joe Town combines hands-on town planning with an economy that keeps working. Town-defining choices wait for you, and bounded offline progress arrives as a report when you return.</p>
-</details>
-<details>
-<summary>Does it play offline?</summary>
-<p>Yes. Joe Town saves locally and runs with the internet off. Each device has its own town; saves do not automatically sync between devices.</p>
-</details>
-<details>
-<summary>Can I move my town to another device?</summary>
-<p>Yes. In Joe Town 1.9 or later, export a .joetown file and compare it on another iPhone, iPad or Mac before replacing that device’s town. A restore option is available. Each copy stays independent; this is manual transfer, not automatic sync.</p>
-</details>
-<details>
-<summary>Which Macs are supported?</summary>
-<p>Joe Town supports Macs running macOS 14 or later.</p>
-</details>
-<details>
-<summary>Is every town the same?</summary>
-<p>No. Worlds are seeded, founders arrive in a different order, and towns diverge through their Joes and choices.</p>
-</details>
-<details>
-<summary>Does Joe Town collect data?</summary>
-<p>The game collects no gameplay data and requires no account. This website uses Google Analytics for aggregate visits.</p>
-</details>
+<body data-light="sunlit">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-</div>
-</div>
-</section>
-<section class="closing section-space section-wrap">
-<img src="images/logo-mark.svg" width="78" height="78" alt="">
-<p class="eyebrow">One purchase. A town of your own.</p>
-<h2>Your flock<br>
-<em>is waiting.</em>
-</h2>
-<a class="button" href="https://apps.apple.com/app/id6790244910">Get Joe Town <span aria-hidden="true">↗</span>
-</a>
-<p>$9.99 US · iOS / iPadOS 17+ · macOS 14+</p>
-<p class="closing-note">Plays offline. Saves locally. No gameplay tracking.</p>
-<a class="closing-mobile text-link" href="#mobile">iPhone, iPad &amp; Mac · explore the mobile edition ↑</a>
-</section>
-</main>
-<footer class="footer section-wrap">
-<a href="/" class="brand">
-<img src="images/logo-mark.svg" width="28" height="28" alt="">Joe Town</a>
-<p>A little world by Design Prism.</p>
-<nav aria-label="Footer navigation">
-<a href="https://www.design-prism.com/contact">Support</a>
-<a href="privacy.html">Privacy</a>
-<a href="https://www.design-prism.com/">Design Prism ↗</a>
-</nav>
-</footer>
-<dialog id="lightbox" aria-labelledby="lightbox-caption">
-<div class="lightbox-toolbar">
-<p id="lightbox-caption">Game screenshot</p>
-<button id="lightbox-zoom" class="quiet-button" aria-pressed="false">Zoom in</button>
-<button id="lightbox-close" class="quiet-button">Close <span aria-hidden="true">×</span>
-</button>
-</div>
-<div class="lightbox-image-wrap">
-<img id="lightbox-image" alt="" width="2880" height="1800">
-</div>
-</dialog>
-<script src="js/main.js?v=20260930-mobile-r1" defer>
-</script>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Joe Town home">
+        <img src="images/logo-mark.svg" width="34" height="34" alt="" class="brand-mark">
+        <span class="brand-name">Joe Town</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#village">Village</a></li>
+          <li><a href="#raid">Raid</a></li>
+          <li><a href="#heroes">Heroes</a></li>
+          <li><a href="#modes">Modes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-gold btn-small header-cta" href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="header">
+        <img src="images/apple-mark.svg" width="14" height="17" alt="" class="apple-mark">Get Joe Town
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO ----------------------------------------------------------- -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true">
+        <span class="cloud cloud-a"></span><span class="cloud cloud-b"></span><span class="cloud cloud-c"></span>
+        <span class="stars"></span>
+      </div>
+      <div class="hero-copy wrap">
+        <p class="badge-new"><span class="badge-dot" aria-hidden="true"></span><span><strong>Joe Town 11</strong> · Living 3D Diorama<span class="badge-extra"> · in TestFlight now</span></span></p>
+        <h1 id="hero-title">Raise a kingdom<br><span class="h1-accent">of chickens.</span></h1>
+        <p class="hero-lede">Build a sunlit miniature village, design defenses that turn to face the fight, train a flock army and raid your way across sixty stages. All offline, on iPhone, iPad and Mac.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-large" href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="hero">
+            <img src="images/apple-mark.svg" width="16" height="19" alt="" class="apple-mark">
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a class="btn btn-ghost btn-large" href="#village">Tour the village <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-fine"><span>$9.99 once</span> · <span>iPhone, iPad &amp; Mac</span> · <span>No ads</span> · <span>No in-app purchases</span></p>
+      </div>
+
+      <div class="diorama wrap">
+        <div class="diorama-frame">
+          <picture class="diorama-shot is-active" data-light-shot="sunlit">
+            <img src="images/v11/shots/hero-sunlit-2000.webp" srcset="images/v11/shots/hero-sunlit-1100.webp 1100w, images/v11/shots/hero-sunlit-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="A Joe Town 11 village in morning sun: a dark crystal-crowned Throne Hall ringed by walls, a gold mine, a laboratory, a barracks campfire, and chickens at work on a green meadow." fetchpriority="high">
+          </picture>
+          <picture class="diorama-shot" data-light-shot="golden">
+            <img src="images/v11/shots/hero-golden-2000.webp" srcset="images/v11/shots/hero-golden-1100.webp 1100w, images/v11/shots/hero-golden-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="The same village at golden hour, with warmer light across the roofs." loading="lazy">
+          </picture>
+          <picture class="diorama-shot" data-light-shot="twilight">
+            <img src="images/v11/shots/hero-twilight-2000.webp" srcset="images/v11/shots/hero-twilight-1100.webp 1100w, images/v11/shots/hero-twilight-2000.webp 2000w" sizes="(min-width: 1200px) 1120px, 94vw" width="2000" height="1083" alt="The same village at lantern dusk, with cooler evening light." loading="lazy">
+          </picture>
+          <img class="popout popout-king" src="images/v11/art/unit_king_joe.webp" width="269" height="296" alt="">
+          <img class="popout popout-queen" src="images/v11/art/unit_queen_cluck.webp" width="239" height="294" alt="">
+          <img class="popout popout-gold" src="images/v11/art/icon_currency_gold.webp" width="239" height="245" alt="">
+          <img class="popout popout-gem" src="images/v11/art/icon_currency_gem.webp" width="223" height="248" alt="">
+          <p class="shot-tag">Real Joe Town 11 render · TestFlight build</p>
+        </div>
+        <div class="light-switch" role="radiogroup" aria-label="Village lighting">
+          <span class="light-switch-label" aria-hidden="true">Light</span>
+          <button type="button" role="radio" aria-checked="true" data-light="sunlit"><span class="ls-icon ls-sun" aria-hidden="true"></span>Sunlit Meadow</button>
+          <button type="button" role="radio" aria-checked="false" data-light="golden"><span class="ls-icon ls-golden" aria-hidden="true"></span>Golden Hour</button>
+          <button type="button" role="radio" aria-checked="false" data-light="twilight"><span class="ls-icon ls-moon" aria-hidden="true"></span>Lantern Dusk</button>
+        </div>
+        <button type="button" class="motion-toggle" aria-pressed="false" data-motion-toggle><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
+      </div>
+    </section>
+
+    <!-- STATUS STRIP -------------------------------------------------- -->
+    <section class="status" aria-label="Availability">
+      <div class="wrap status-inner">
+        <p class="status-item"><span class="status-dot is-live" aria-hidden="true"></span><strong>On the App Store now:</strong> Joe Town 1.9 for iPhone, iPad and Mac.</p>
+        <p class="status-item"><span class="status-dot is-test" aria-hidden="true"></span><strong>In TestFlight:</strong> Joe Town 11, the update on this page. It arrives in the same app, so you won’t buy it twice.</p>
+      </div>
+    </section>
+
+    <!-- VILLAGE -------------------------------------------------------- -->
+    <section class="section section-meadow" id="village" aria-labelledby="village-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><img src="images/v11/art/bldg_throne_t1.webp" width="252" height="256" alt="" class="kicker-icon">Your village</p>
+          <h2 id="village-title">From a timber hall to a crystal citadel.</h2>
+          <p class="section-lede">Everything grows around your Throne Hall. Place mines and presses, raise walls, start upgrades and watch your builders get to work. Ten Throne Hall levels change what you can build and how your village looks.</p>
+        </header>
+
+        <div class="growth" data-tabs>
+          <div class="growth-tabs" role="tablist" aria-label="Throne Hall level">
+            <button type="button" role="tab" id="tab-th1" aria-controls="panel-th1" aria-selected="true">
+              <img src="images/v11/art/bldg_throne_t1.webp" width="252" height="256" alt=""><span>Throne Hall 1<small>First morning</small></span>
+            </button>
+            <button type="button" role="tab" id="tab-th5" aria-controls="panel-th5" aria-selected="false" tabindex="-1">
+              <img src="images/v11/art/bldg_throne_t2.webp" width="265" height="275" alt=""><span>Throne Hall 5<small>Stone and walls</small></span>
+            </button>
+            <button type="button" role="tab" id="tab-th10" aria-controls="panel-th10" aria-selected="false" tabindex="-1">
+              <img src="images/v11/art/bldg_throne_t4.webp" width="282" height="300" alt=""><span>Throne Hall 10<small>Crystal crown</small></span>
+            </button>
+          </div>
+          <div class="growth-panels">
+            <figure class="growth-panel" role="tabpanel" id="panel-th1" aria-labelledby="tab-th1">
+              <img src="images/v11/shots/th1-1400.webp" srcset="images/v11/shots/th1-800.webp 800w, images/v11/shots/th1-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A starting village: a small timber-roofed Throne Hall, a gold mine, a vault and a barracks on open meadow." loading="lazy">
+              <figcaption>A cottage, a gold mine and a lot of meadow. Your first builder is already hammering.</figcaption>
+            </figure>
+            <figure class="growth-panel" role="tabpanel" id="panel-th5" aria-labelledby="tab-th5">
+              <img src="images/v11/shots/th5-1400.webp" srcset="images/v11/shots/th5-800.webp 800w, images/v11/shots/th5-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A mid-game village with a stone Throne Hall, gold walls, a laboratory and an army camp." loading="lazy">
+              <figcaption>Stone keeps, gold walls, a laboratory and room for a real army.</figcaption>
+            </figure>
+            <figure class="growth-panel" role="tabpanel" id="panel-th10" aria-labelledby="tab-th10">
+              <img src="images/v11/shots/th10-1400.webp" srcset="images/v11/shots/th10-800.webp 800w, images/v11/shots/th10-1400.webp 1400w" sizes="(min-width: 1100px) 720px, 92vw" width="1400" height="758" alt="A late-game village with a dark crystal-crowned Throne Hall, lava-glow walls and a brass laboratory." loading="lazy">
+              <figcaption>The crystal crown. At its top level the hall itself awakens as a defense.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="evolve">
+          <div class="evolve-copy">
+            <h3>Upgrades you can see from across the map.</h3>
+            <p>Twelve buildings get an all-new model at their higher tiers. Vaults and silos fill from empty to overflowing. New construction starts as a real dirt-and-timber site with stakes and a pulley crane.</p>
+            <p class="hint">Tap a building to see its upgrade.</p>
+          </div>
+          <ul class="evolve-grid" role="list">
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Gold Mine: show upgraded tier">
+              <span class="flip-art"><img src="images/v11/art/bldg_gold_mine.webp" width="286" height="253" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_gold_mine_t2.webp" width="290" height="263" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Gold Mine</span></button></li>
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Barracks: show upgraded tier">
+              <span class="flip-art"><img src="images/v11/art/bldg_barracks.webp" width="283" height="268" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_barracks_t2.webp" width="294" height="287" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Barracks</span></button></li>
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Archer Tower: show upgraded tier">
+              <span class="flip-art"><img src="images/v11/art/bldg_archer_tower.webp" width="192" height="289" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_archer_tower_t2.webp" width="231" height="277" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Archer Tower</span></button></li>
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Laboratory: show upgraded tier">
+              <span class="flip-art"><img src="images/v11/art/bldg_laboratory.webp" width="276" height="278" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_laboratory_t2.webp" width="279" height="307" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Laboratory</span></button></li>
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Gold Vault: show it full">
+              <span class="flip-art"><img src="images/v11/art/bldg_gold_vault_empty.webp" width="296" height="264" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_gold_vault_full.webp" width="295" height="269" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Gold Vault</span></button></li>
+            <li><button type="button" class="flip" aria-pressed="false" aria-label="Construction: show the finished Wizard Tower">
+              <span class="flip-art"><img src="images/v11/art/prop_site_foundation.webp" width="299" height="229" alt="" class="flip-a" loading="lazy"><img src="images/v11/art/bldg_wizard_tower.webp" width="204" height="274" alt="" class="flip-b" loading="lazy"></span>
+              <span class="flip-name">Building site</span></button></li>
+          </ul>
+        </div>
+
+        <div class="economy">
+          <div class="res"><img src="images/v11/art/icon_currency_gold.webp" width="239" height="245" alt="" loading="lazy"><span><strong>Gold</strong> from hoist-wheel mines</span></div>
+          <div class="res"><img src="images/v11/art/icon_currency_corn.webp" width="182" height="246" alt="" loading="lazy"><span><strong>Corn</strong> from humming presses</span></div>
+          <div class="res"><img src="images/v11/art/icon_currency_relic.webp" width="184" height="250" alt="" loading="lazy"><span><strong>Relics</strong> from deep drills</span></div>
+          <div class="res"><img src="images/v11/art/icon_currency_gem.webp" width="223" height="248" alt="" loading="lazy"><span><strong>Gems</strong> earned by playing, never sold</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEFENSE -------------------------------------------------------- -->
+    <section class="section section-stone" id="defense" aria-labelledby="defense-title">
+      <div class="wrap defense">
+        <div class="turret-stage" aria-hidden="true">
+          <div class="turret">
+            <img src="images/v11/art/base_cannon_plinth.webp" width="248" height="179" alt="" class="turret-base" loading="lazy">
+            <img src="images/v11/art/turret_cannon_se.webp" width="234" height="190" alt="" class="turret-head head-se" loading="lazy">
+            <img src="images/v11/art/turret_cannon_ne.webp" width="235" height="200" alt="" class="turret-head head-ne" loading="lazy">
+          </div>
+          <div class="turret-cast">
+            <img src="images/v11/art/bldg_mortar.webp" width="254" height="239" alt="" loading="lazy">
+            <img src="images/v11/art/bldg_sunbeam_tower.webp" width="167" height="286" alt="" loading="lazy">
+            <img src="images/v11/art/bldg_wizard_tower_t2.webp" width="213" height="277" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="defense-copy">
+          <p class="kicker kicker-light">Defense</p>
+          <h2 id="defense-title">Defenses that turn to face the fight.</h2>
+          <p class="section-lede">In Joe Town 11, turrets are built in two pieces. The stone plinth stays put while the barrel swivels to track its target, and only the barrel kicks when it fires.</p>
+          <ul class="ticks">
+            <li>Crews stand on archer and wizard parapets.</li>
+            <li>A crystal prism spins above every Sunbeam Tower.</li>
+            <li>Hidden traps burst out of trapdoors when raiders get close.</li>
+            <li>Design walls and funnels, then save layouts and share them as codes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAID ----------------------------------------------------------- -->
+    <section class="section section-dusk" id="raid" aria-labelledby="raid-title">
+      <div class="wrap">
+        <header class="section-head section-head-light">
+          <p class="kicker kicker-light"><img src="images/v11/art/unit_chonk_rooster.webp" width="270" height="293" alt="" class="kicker-icon">Raid</p>
+          <h2 id="raid-title">Sixty stages. Ten biomes. One very determined flock.</h2>
+          <p class="section-lede">Scout the base, pin your plan, then drop troops where you want them. Pause the battle, slow it to half speed, and watch the replay afterward to see where it went right.</p>
+        </header>
+
+        <div class="biomes" data-tabs>
+          <div class="biome-view">
+            <figure class="biome-panel" role="tabpanel" id="panel-b8" aria-labelledby="tab-b8">
+              <img src="images/v11/shots/battle-8-1600.webp" srcset="images/v11/shots/battle-8-900.webp 900w, images/v11/shots/battle-8-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="An early raid: Brawler Joes and Feather Archers march on a small walled base among autumn trees." loading="lazy">
+            </figure>
+            <figure class="biome-panel" role="tabpanel" id="panel-b22" aria-labelledby="tab-b22">
+              <img src="images/v11/shots/battle-22-1600.webp" srcset="images/v11/shots/battle-22-900.webp 900w, images/v11/shots/battle-22-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A raid on a meadow base with cannons, mortars and rocket launchers; damage numbers rise as troops break in." loading="lazy">
+            </figure>
+            <figure class="biome-panel" role="tabpanel" id="panel-b33" aria-labelledby="tab-b33">
+              <img src="images/v11/shots/battle-33-1600.webp" srcset="images/v11/shots/battle-33-900.webp 900w, images/v11/shots/battle-33-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A dense base ringed by stone and gold walls, under attack at its lower edge." loading="lazy">
+            </figure>
+            <figure class="biome-panel" role="tabpanel" id="panel-b45" aria-labelledby="tab-b45">
+              <img src="images/v11/shots/battle-45-1600.webp" srcset="images/v11/shots/battle-45-900.webp 900w, images/v11/shots/battle-45-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="King Joe and an Ember Drake lead a raid into a golden-plains fortress with violet and gold walls." loading="lazy">
+            </figure>
+            <figure class="biome-panel" role="tabpanel" id="panel-b58" aria-labelledby="tab-b58">
+              <img src="images/v11/shots/battle-58-1600.webp" srcset="images/v11/shots/battle-58-900.webp 900w, images/v11/shots/battle-58-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="938" alt="A late-campaign volcanic fortress glowing with lava vents and violet walls." loading="lazy">
+            </figure>
+          </div>
+          <div class="biome-tabs" role="tablist" aria-label="Campaign stage">
+            <button type="button" role="tab" id="tab-b8" aria-controls="panel-b8" aria-selected="true"><span class="stage-no">Stage 8</span>Autumn border</button>
+            <button type="button" role="tab" id="tab-b22" aria-controls="panel-b22" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 22</span>Open meadow</button>
+            <button type="button" role="tab" id="tab-b33" aria-controls="panel-b33" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 33</span>Walled hills</button>
+            <button type="button" role="tab" id="tab-b45" aria-controls="panel-b45" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 45</span>Golden plains</button>
+            <button type="button" role="tab" id="tab-b58" aria-controls="panel-b58" aria-selected="false" tabindex="-1"><span class="stage-no">Stage 58</span>Volcanic rim</button>
+          </div>
+        </div>
+
+        <div class="army">
+          <div class="army-head">
+            <h3>Fifteen troops. Nine spells. Three siege machines.</h3>
+            <p>Every unit is its own sculpted miniature, from the humble Brawler Joe to the fire-breathing Ember Drake.</p>
+          </div>
+          <ul class="roster" role="list">
+            <li><img src="images/v11/art/unit_brawler_joe.webp" width="285" height="288" alt="" loading="lazy"><span>Brawler Joe</span></li>
+            <li><img src="images/v11/art/unit_feather_archer.webp" width="276" height="292" alt="" loading="lazy"><span>Feather Archer</span></li>
+            <li><img src="images/v11/art/unit_chonk_rooster.webp" width="270" height="293" alt="" loading="lazy"><span>Chonk Rooster</span></li>
+            <li><img src="images/v11/art/unit_egg_bomber.webp" width="281" height="283" alt="" loading="lazy"><span>Egg Bomber</span></li>
+            <li><img src="images/v11/art/unit_pyro_hen.webp" width="266" height="286" alt="" loading="lazy"><span>Pyro Hen</span></li>
+            <li><img src="images/v11/art/unit_cluck_cleric.webp" width="292" height="271" alt="" loading="lazy"><span>Cluck Cleric</span></li>
+            <li><img src="images/v11/art/unit_rooster_balloon.webp" width="171" height="288" alt="" loading="lazy"><span>Rooster Balloon</span></li>
+            <li><img src="images/v11/art/unit_ember_drake.webp" width="301" height="254" alt="" loading="lazy"><span>Ember Drake</span></li>
+            <li><img src="images/v11/art/unit_ironclad_joe.webp" width="253" height="297" alt="" loading="lazy"><span>Ironclad Joe</span></li>
+            <li><img src="images/v11/art/unit_ram_rider.webp" width="203" height="290" alt="" loading="lazy"><span>Ram Rider</span></li>
+            <li><img src="images/v11/art/unit_shadow_bat.webp" width="289" height="198" alt="" loading="lazy"><span>Shadow Bat</span></li>
+            <li><img src="images/v11/art/unit_lava_owl.webp" width="302" height="262" alt="" loading="lazy"><span>Lava Owl</span></li>
+          </ul>
+          <div class="shelf">
+            <ul class="spells" role="list" aria-label="Spells">
+              <li><img src="images/v11/art/spell_lightning.webp" width="194" height="262" alt="" loading="lazy"><span>Lightning</span></li>
+              <li><img src="images/v11/art/spell_heal.webp" width="188" height="262" alt="" loading="lazy"><span>Healing</span></li>
+              <li><img src="images/v11/art/spell_rage.webp" width="171" height="263" alt="" loading="lazy"><span>Rage</span></li>
+              <li><img src="images/v11/art/spell_jump.webp" width="182" height="262" alt="" loading="lazy"><span>Jump</span></li>
+              <li><img src="images/v11/art/spell_freeze.webp" width="155" height="264" alt="" loading="lazy"><span>Freeze</span></li>
+              <li><img src="images/v11/art/spell_poison.webp" width="174" height="262" alt="" loading="lazy"><span>Poison</span></li>
+              <li><img src="images/v11/art/spell_earthquake.webp" width="188" height="261" alt="" loading="lazy"><span>Earthquake</span></li>
+              <li><img src="images/v11/art/spell_haste.webp" width="250" height="261" alt="" loading="lazy"><span>Haste</span></li>
+              <li><img src="images/v11/art/spell_skeleton.webp" width="159" height="261" alt="" loading="lazy"><span>Skeleton</span></li>
+            </ul>
+            <ul class="siege" role="list" aria-label="Siege machines">
+              <li><img src="images/v11/art/siege_timber_ram.webp" width="268" height="242" alt="" loading="lazy"><span>Timber Ram</span></li>
+              <li><img src="images/v11/art/siege_feather_blimp.webp" width="295" height="260" alt="" loading="lazy"><span>Feather Blimp</span></li>
+              <li><img src="images/v11/art/siege_acorn_slammer.webp" width="176" height="290" alt="" loading="lazy"><span>Acorn Slammer</span></li>
+            </ul>
+          </div>
+          <p class="army-foot">Drag a spell to aim it and watch its exact radius before you let go. Every spell has its own effect on the field, and the field keeps the scorch marks, cracks and frost.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEROES --------------------------------------------------------- -->
+    <section class="section section-royal" id="heroes" aria-labelledby="heroes-title">
+      <div class="wrap heroes">
+        <div class="heroes-copy">
+          <p class="kicker">Heroes</p>
+          <h2 id="heroes-title">Long live King Joe. And Queen Cluck. Mostly Queen Cluck.</h2>
+          <p class="section-lede">Three heroes lead your raids, level up between them and carry gear you forge yourself. Each has a sculpted wardrobe: three full 3D skins apiece, worn in your village, in battle and in the wardrobe.</p>
+          <div class="skin-switch" role="radiogroup" aria-label="Hero skin">
+            <button type="button" role="radio" aria-checked="true" data-skin="classic">Classic</button>
+            <button type="button" role="radio" aria-checked="false" data-skin="sunfire">Sunfire Royal</button>
+            <button type="button" role="radio" aria-checked="false" data-skin="frost">Frostborn</button>
+            <button type="button" role="radio" aria-checked="false" data-skin="shadow">Shadow Plume</button>
+          </div>
+        </div>
+        <div class="hero-stage" data-skin="classic">
+          <span class="pedestal" aria-hidden="true"></span>
+          <figure class="hero-fig">
+            <img src="images/v11/art/unit_king_joe.webp" width="269" height="296" alt="King Joe in his classic crown, cape and sword." data-skin-img="classic" class="is-active">
+            <img src="images/v11/art/hero_king_sunfire.webp" width="269" height="298" alt="King Joe in Sunfire Royal golden armor." data-skin-img="sunfire" loading="lazy">
+            <img src="images/v11/art/hero_king_frostborn.webp" width="272" height="296" alt="King Joe in Frostborn ice armor." data-skin-img="frost" loading="lazy">
+            <img src="images/v11/art/hero_king_shadow.webp" width="268" height="292" alt="King Joe in Shadow Plume dark armor." data-skin-img="shadow" loading="lazy">
+            <figcaption>King Joe</figcaption>
+          </figure>
+          <figure class="hero-fig">
+            <img src="images/v11/art/unit_queen_cluck.webp" width="239" height="294" alt="Queen Cluck with her crown and crossbow." data-skin-img="classic" class="is-active">
+            <img src="images/v11/art/hero_queen_sunfire.webp" width="278" height="295" alt="Queen Cluck in Sunfire Royal armor with a flaming crossbow." data-skin-img="sunfire" loading="lazy">
+            <img src="images/v11/art/hero_queen_frostborn.webp" width="280" height="282" alt="Queen Cluck in Frostborn armor with an ice crossbow." data-skin-img="frost" loading="lazy">
+            <img src="images/v11/art/hero_queen_shadow.webp" width="270" height="284" alt="Queen Cluck in a Shadow Plume hood with a violet crossbow." data-skin-img="shadow" loading="lazy">
+            <figcaption>Queen Cluck</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODES ---------------------------------------------------------- -->
+    <section class="section section-parchment" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><img src="images/v11/art/ui_kingdom_crest.webp" width="254" height="271" alt="" class="kicker-icon">Ways to play</p>
+          <h2 id="modes-title">More to do than any one chicken could manage.</h2>
+          <p class="section-lede">The campaign is the spine. Around it sit puzzles, endless defense, team wars and rivals who remember you.</p>
+        </header>
+        <ul class="modes" role="list">
+          <li class="mode mode-wide">
+            <img src="images/v11/art/prop_airship_dock.webp" width="259" height="274" alt="" class="mode-art" loading="lazy">
+            <h3>Campaign Trail</h3>
+            <p>Sixty illustrated stages wind across ten biomes, from cherry orchards to volcanic rims. Each chapter ends in a multi-phase boss fortress, and finishing one unlocks that biome as scenery for your own village.</p>
+          </li>
+          <li class="mode">
+            <img src="images/v11/art/portrait_chief_joe.webp" width="236" height="285" alt="" class="mode-art" loading="lazy">
+            <h3>Tactical Academy</h3>
+            <p>Eight handcrafted puzzle bases. Three hints each, best stars kept, and a solution replay when you want to see how it’s done.</p>
+          </li>
+          <li class="mode">
+            <img src="images/v11/art/bldg_throne_t4_giga.webp" width="262" height="282" alt="" class="mode-art" loading="lazy">
+            <h3>Endless Siege</h3>
+            <p>Hold your citadel through wave after wave. Pick one of three perks, repair and rearm between waves, and keep your three shields intact.</p>
+          </li>
+          <li class="mode">
+            <img src="images/v11/art/unit_ironclad_joe.webp" width="253" height="297" alt="" class="mode-art" loading="lazy">
+            <h3>Flock Wars</h3>
+            <p>Five-on-five flock wars fought against real defenses. Every star counts.</p>
+          </li>
+          <li class="mode">
+            <img src="images/v11/art/unit_lava_owl.webp" width="302" height="262" alt="" class="mode-art" loading="lazy">
+            <h3>Rival Nemeses</h3>
+            <p>Rivals study your favorite attackers, rebuild against them and come back for revenge, all the way to a boss showdown.</p>
+          </li>
+          <li class="mode">
+            <img src="images/v11/art/unit_master_otto.webp" width="242" height="294" alt="" class="mode-art" loading="lazy">
+            <h3>Sky Outpost</h3>
+            <p>Restore the airship dock to bring Master Otto aboard as your sixth builder.</p>
+          </li>
+          <li class="mode mode-legacy">
+            <img src="images/logo-mark.svg" width="1024" height="1024" alt="" class="mode-art mode-art-tile" loading="lazy">
+            <h3>The original Joe Town</h3>
+            <p>The road-building civilization game is still here. Lantern Roads and Classic Town stay one tap away in Settings → Game Modes, and earlier village saves carry forward.</p>
+          </li>
+        </ul>
+        <p class="modes-foot">Also inside: quests, a rotating Meadow Pass, 24 Deeds to earn, a weekly trader, a photo mode and a living Almanac of everything you’ve built.</p>
+      </div>
+    </section>
+
+    <!-- LIFE ----------------------------------------------------------- -->
+    <section class="section section-pond" id="life" aria-labelledby="life-title">
+      <div class="wrap life">
+        <div class="life-copy">
+          <p class="kicker">A living diorama</p>
+          <h2 id="life-title">Poke everything. Most of it pokes back.</h2>
+          <p class="section-lede">Tap the windmill, the rooster fountain or the lantern posts. Rustle the trees. Splash the koi pond. The baker, the farmer and the scholar all have something to say about it.</p>
+          <ul class="ticks">
+            <li>Weather follows your scenery: cherry petals, alpine snow, autumn leaves, marsh spores or volcanic embers.</li>
+            <li>Songbirds cross the sky and builders walk to their jobs.</li>
+            <li>A calm felt-piano soundtrack plays while you build, with a drum-led score for battle.</li>
+          </ul>
+        </div>
+        <div class="toybox" aria-hidden="true">
+          <img src="images/v11/art/prop_toy_windmill.webp" width="202" height="279" alt="" class="toy toy-mill" loading="lazy">
+          <img src="images/v11/art/prop_toy_fountain.webp" width="234" height="265" alt="" class="toy toy-fountain" loading="lazy">
+          <img src="images/v11/art/prop_toy_lantern_post.webp" width="182" height="285" alt="" class="toy toy-lantern" loading="lazy">
+          <img src="images/v11/art/prop_cherry_blossom.webp" width="249" height="284" alt="" class="toy toy-tree" loading="lazy">
+          <img src="images/v11/art/unit_villager_baker.webp" width="204" height="297" alt="" class="toy toy-baker" loading="lazy">
+          <img src="images/v11/art/unit_villager_farmer.webp" width="267" height="280" alt="" class="toy toy-farmer" loading="lazy">
+          <img src="images/v11/art/unit_villager_scholar.webp" width="240" height="294" alt="" class="toy toy-scholar" loading="lazy">
+          <img src="images/v11/art/unit_builder_joe.webp" width="244" height="287" alt="" class="toy toy-builder" loading="lazy">
+          <img src="images/v11/art/prop_bird_flock.webp" width="250" height="195" alt="" class="toy toy-birds" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORMS ------------------------------------------------------ -->
+    <section class="section section-meadow" id="platforms" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">iPhone · iPad · Mac</p>
+          <h2 id="platforms-title">Made for the device in your hands.</h2>
+        </header>
+        <ul class="platforms" role="list">
+          <li class="platform">
+            <span class="platform-glyph glyph-phone" aria-hidden="true"></span>
+            <h3>iPhone</h3>
+            <p>Two-thumb layout in landscape: collect with your right thumb, pause and slow battles with your left. Smooth 120Hz on ProMotion screens, Game Mode support and haptics you can feel.</p>
+          </li>
+          <li class="platform">
+            <span class="platform-glyph glyph-pad" aria-hidden="true"></span>
+            <h3>iPad</h3>
+            <p>Portrait or landscape, with room to see the whole base. Multi-finger troop drops, trackpad hover previews, hardware keyboard shortcuts and game controller support.</p>
+          </li>
+          <li class="platform">
+            <span class="platform-glyph glyph-mac" aria-hidden="true"></span>
+            <h3>Mac</h3>
+            <p>A native Mac app with menus, keyboard shortcuts, undo in the layout editor and a window that remembers where you left it. Apple silicon and Intel.</p>
+          </li>
+        </ul>
+        <ul class="promises" role="list">
+          <li><strong>Plays offline.</strong> Every mode runs on your device.</li>
+          <li><strong>No ads, no in-app purchases.</strong> Gems are earned, never sold.</li>
+          <li><strong>No gameplay tracking.</strong> Your village stays on your device.</li>
+          <li><strong>One purchase.</strong> iPhone, iPad and Mac together.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ ------------------------------------------------------------ -->
+    <section class="section section-parchment" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <header class="section-head">
+          <p class="kicker">Questions</p>
+          <h2 id="faq-title">Good questions, plainly answered.</h2>
+        </header>
+        <div class="faq">
+          <details open>
+            <summary>Is Joe Town 11 on the App Store today?</summary>
+            <p>Not yet. The App Store currently offers <strong>Joe Town 1.9</strong>. Joe Town 11, the Living 3D Diorama update shown on this page, is in TestFlight testing. It will arrive as an update to the same app, so you won’t need to buy it again.</p>
+          </details>
+          <details>
+            <summary>What kind of game is it?</summary>
+            <p>An offline base-building and raiding strategy game. Grow a village around your Throne Hall, design its defenses, train an army of chickens and raid your way along a sixty-stage campaign. Puzzles, endless defense, team wars and rivals keep it going after that.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>$9.99 once in the US App Store, covering iPhone, iPad and Mac. No ads and no in-app purchases. Prices vary by region.</p>
+          </details>
+          <details>
+            <summary>What happened to the road-building civilization game?</summary>
+            <p>It’s still in there. Lantern Roads and Classic Town are one tap away in Settings → Game Modes (and in the Mac app menu), and earlier saves carry forward.</p>
+          </details>
+          <details>
+            <summary>Do my towns sync between devices?</summary>
+            <p>Each device keeps its own town. Joe Town 1.9 can move a town as a <code>.joetown</code> file through AirDrop or Files and lets you compare both towns first. That is manual transfer, not automatic sync.</p>
+          </details>
+          <details>
+            <summary>Which devices are supported?</summary>
+            <p>iPhone and iPad with iOS or iPadOS 17 or later and an A12 chip or newer; iPhone plays in landscape. Mac with macOS 14 or later, on Apple silicon or Intel.</p>
+          </details>
+          <details>
+            <summary>Does it need the internet or an account?</summary>
+            <p>No. Everything runs offline and there’s no account to make. Game Center achievements and leaderboards are there if you want them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSE ---------------------------------------------------------- -->
+    <section class="closer" aria-labelledby="closer-title">
+      <div class="closer-bg" aria-hidden="true">
+        <img src="images/v11/shots/hero-golden-1100.webp" width="1100" height="595" alt="" loading="lazy">
+      </div>
+      <div class="wrap closer-inner">
+        <img src="images/v11/art/bldg_golden_rooster.webp" width="191" height="286" alt="" class="closer-rooster" loading="lazy">
+        <h2 id="closer-title">Your meadow is waiting.</h2>
+        <p>Joe Town is $9.99 once for iPhone, iPad and Mac. Get it today, and Joe Town 11 arrives as an update to the same app.</p>
+        <a class="btn btn-gold btn-large" href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="closer">
+          <img src="images/apple-mark.svg" width="16" height="19" alt="" class="apple-mark">
+          <span><small>Download on the</small>App Store</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <img src="images/logo-mark.svg" width="28" height="28" alt="" class="brand-mark">
+        <span class="brand-name">Joe Town</span>
+      </a>
+      <p class="footer-note">Made by <a href="https://www.design-prism.com/" target="_blank" rel="noopener">Design Prism</a>. Screens and art on this page are real Joe Town 11 renders from the TestFlight source; the App Store edition today is 1.9.</p>
+      <ul class="footer-links" role="list">
+        <li><a href="https://www.design-prism.com/contact" target="_blank" rel="noopener">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="https://apps.apple.com/app/id6790244910" target="_blank" rel="noopener" data-store-link="footer">App Store</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261209-v11" defer></script>
 </body>
 </html>
