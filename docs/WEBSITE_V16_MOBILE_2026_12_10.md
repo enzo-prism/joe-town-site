@@ -31,4 +31,11 @@ The page is 16,562 px tall on a 390 px phone, down from 19,776 px (about 4 scree
 
 ## Deploy receipts
 
-Pending the push.
+- Commit `6728eb3` pushed to `main` and `prod` (both were at `1b71158`) on 2026-12-10, about 18:55 UTC.
+- GitHub commit statuses: Vercel "Deployment has completed" (success) for both branch deployments:
+  - https://vercel.com/enzo-design-prisms-projects/joe-town-site/7gp8A8cUGLqnkcUQtKk49UWFaBi7
+  - https://vercel.com/enzo-design-prisms-projects/joe-town-site/CzYUXg57RxtU6nAVfmb6V83DusqR
+- GitHub Actions `validate`: success.
+- Live https://gojoetown.com at 19:03 UTC: `/`, `/press.html`, `/privacy.html`, `css/style.css?v=20261210-m1` and `js/main.js?v=20261210-m1` are byte-identical to the commit.
+- Against production: the phone interaction run passed in Chromium and WebKit at 390×844; the eras check passed at 375×667, 390×844 and 430×932; desktop, tablet (820 and 768), phone, reduced motion, no JavaScript, press and privacy showed no console or page errors, no overflow, every reveal fired, and the dock is absent at 768 px and without JavaScript.
+- As before, the Vercel connector has no access to the team, so READY comes from Vercel's GitHub statuses and the live bytes.
