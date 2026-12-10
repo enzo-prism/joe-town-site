@@ -13,7 +13,7 @@ git diff --check
 
 The validator checks every local reference (including `<source>`, `srcset` and inline `style="…url()"`), image aspect ratios and alt text, duplicate IDs, broken fragments, the single GA4 installation, qualified tracking language, that release claims appear only inside `rel:` markers and match `release.json`, stale v11 wording, banned third-party game terms, SHA-256 of every shipped image, clip and sound against `docs/V16_ASSET_PROVENANCE.json`, unreferenced files, that every sound cue exists, video attributes (decorative clips `muted playsinline preload="none"`, never `autoplay`), per-clip byte budgets, a 2.2 MB desktop first-view budget (fonts excluded), CSS asset targets and JavaScript syntax. GitHub Actions runs it on pull requests and main.
 
-Also check in a browser at 375×667, 390×844 and 1440×900: header and mobile menu, hero loop and walkers, the eras scroll (farm → city → orbit, tabs, fits the phone screen), postcards, flock costume switch and pecks, raid captions and replay, knock-down cards, the duel, figurines, the pond ripples, hero skins, sound toggle, trailer dialog, motion toggle (persists on reload), reduced motion and no JavaScript. `python3 -m http.server` handles video range requests poorly, so judge Safari video on the Vercel preview.
+Also check in a browser at 320×640, 375×667, 390×844, 430×932, 844×390 (landscape), 768×1024 and 1440×900, in Chromium and WebKit (iPhones run Safari): the phone dock (hidden by the hero buttons, the eras scene, the closing, the menu and the trailer), the menu sheet, the swipe rails and their dots, the eras swipe, header and mobile menu, hero loop and walkers, the eras scroll (farm → city → orbit, tabs, fits the phone screen), postcards, flock costume switch and pecks, raid captions and replay, knock-down cards, the duel, figurines, the pond ripples, hero skins, sound toggle, trailer dialog, motion toggle (persists on reload), reduced motion and no JavaScript. `python3 -m http.server` handles video range requests poorly, so judge Safari video on the Vercel preview.
 
 ## Page and assets
 
@@ -21,14 +21,14 @@ Also check in a browser at 375×667, 390×844 and 1440×900: header and mobile m
 - `press.html`: press kit (release status, fact sheet, what's new, trailer, screenshots, downloadable game art, app icon, contact). No analytics.
 - `privacy.html`: game vs website data. No analytics.
 - `css/style.css`: the toy-box design system, layouts, motion, no-JS fallbacks, sub-page styles.
-- `js/main.js`: progressive enhancement only: motion preference, sound beds and cues, header and nav, clip playback, raid captions, eras scroll morph, walkers, flock, knock-down, duel, marquees, figurines, hero skins, koi pond canvas, trailer dialog, reveals, GA4 events (`app_store_click`, `era_tab`, `flock_costume`, `flock_tap`, `hero_skin`, `knock_down`, `motion_toggle`, `pond_tap`, `raid_replay`, `result_sound`, `sound_toggle`, `trailer_open`).
+- `js/main.js`: progressive enhancement only: motion preference, sound beds and cues, header and nav, clip playback, raid captions, eras scroll morph, walkers, flock, knock-down, duel, marquees, figurines, hero skins, koi pond canvas, trailer dialog, reveals; on phones the dock, menu sheet, swipe rails, eras swipe and haptics. GA4 events: `app_store_click` (placements `header`, `hero`, `dock`, `closing`), `era_tab`, `flock_costume`, `flock_tap`, `hero_skin`, `knock_down`, `motion_toggle`, `pond_tap`, `rail_swipe`, `raid_replay`, `result_sound`, `sound_toggle`, `trailer_open`.
 - `images/v16/video/`: in-engine clips (AV1 WebM + H.264 MP4 + WebP poster; widths picked with `<source media>`), the 36 s trailer and its poster.
 - `images/v16/art/`: game sprites, walk strips (`motion_*`), duel poses, ruins and `fx_*` effect frames. `images/v16/shots/`: App Store screenshots for the device frames. `images/v16/og.jpg`: 1200×630 social card. `images/icons.svg`: UI icons.
 - `audio/`: the game's sound effects and two music excerpts, loaded only after a visitor turns sound on.
 - `release.json` + `scripts/launch_state.py`: release state and all release copy (not deployed).
 - `scripts/provenance.py`: rewrites `docs/V16_ASSET_PROVENANCE.json` after any asset change.
 - `scripts/footage/`: how the media is made: `VillageSnapshotQA-capture.patch` (QA-harness capture flags for the game repo), `cap.sh` (deterministic frames → master), `capture-v16.sh` (every shot), `enc.sh` and `encode-v16.sh` (masters → site clips), `trailer/` (cards, social card and trailer cut).
-- `docs/WEBSITE_V16_2026_12_10.md`: this release's record, checks and deploy receipts. `docs/archive/`: earlier design contracts, provenance and release records (historical). `art/`: the old v11 Blender hero source (historical, not deployed).
+- `docs/WEBSITE_V16_2026_12_10.md`: the v16 redesign's record, checks and deploy receipts. `docs/WEBSITE_V16_MOBILE_2026_12_10.md`: the phone pass that followed it. `docs/archive/`: earlier design contracts, provenance and release records (historical). `art/`: the old v11 Blender hero source (historical, not deployed).
 
 ## Product truth — December 10, 2026
 

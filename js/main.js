@@ -18,6 +18,9 @@
   function track(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
   }
+  // A light tap of haptics where the browser offers it (Android); silent elsewhere.
+  const buzz = pattern => { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) { /* ignore */ } };
+  const phone = window.matchMedia('(max-width: 760px)');
 
   /* Motion preference --------------------------------------------------- */
   let stored = null;
@@ -142,18 +145,36 @@
 
   /* Header, nav, store links ------------------------------------------- */
   const header = $('.site-header');
-  const onScrollHeader = () => header && header.classList.toggle('is-stuck', window.scrollY > 12);
+  const progress = $('.scroll-progress');
+  let headerTick = false;
+  const onScrollHeader = () => {
+    headerTick = false;
+    if (!header) return;
+    header.classList.toggle('is-stuck', window.scrollY > 12);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max) : 0})`;
+    }
+  };
   onScrollHeader();
-  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  window.addEventListener('scroll', () => { if (!headerTick) { headerTick = true; requestAnimationFrame(onScrollHeader); } }, { passive: true });
 
   const nav = $('.site-nav');
   const navToggle = $('.nav-toggle');
   if (nav && navToggle) {
-    const setOpen = open => { nav.classList.toggle('is-open', open); navToggle.setAttribute('aria-expanded', String(open)); };
+    const setOpen = open => {
+      if (open === nav.classList.contains('is-open')) return;
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      doc.classList.toggle('menu-open', open);
+      document.dispatchEvent(new CustomEvent('jt:menu', { detail: open }));
+      if (open) Sound.play('ui_click', 0.35);
+    };
     navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
     $$('.nav-links a', nav).forEach(a => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); navToggle.focus(); } });
-    document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener('click', e => { if (!nav.contains(e.target) || e.target.classList.contains('nav-scrim')) setOpen(false); });
+    window.addEventListener('resize', () => { if (!window.matchMedia('(max-width: 960px)').matches) setOpen(false); });
   }
   if (hasIO) {
     const links = new Map($$('.nav-links a').map(a => [a.getAttribute('href').slice(1), a]));
@@ -167,6 +188,29 @@
     links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   }
   $$('[data-store]').forEach(a => a.addEventListener('click', () => track('app_store_click', { link_url: a.href, placement: a.dataset.store })));
+
+  /* Dock: the store button under the thumb, out of the way of the page's own. */
+  (() => {
+    const dock = $('[data-dock]');
+    if (!dock || !hasIO) return;
+    const blockers = new Set();
+    let menuOpen = false;
+    let dialogOpen = false;
+    const paint = () => dock.classList.toggle('is-hidden', menuOpen || dialogOpen || blockers.size > 0);
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) blockers.add(e.target); else blockers.delete(e.target); });
+      paint();
+    }, { threshold: 0.15 });
+    $$('.hero-ctas, .closing, .site-footer').forEach(el => io.observe(el));
+    // The eras scene has its own controls at the bottom of the screen; step aside while it plays.
+    const scene = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) blockers.add(e.target); else blockers.delete(e.target); });
+      paint();
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    $$('#eras').forEach(el => scene.observe(el));
+    document.addEventListener('jt:menu', e => { menuOpen = e.detail; paint(); });
+    document.addEventListener('jt:dialog', e => { dialogOpen = e.detail; paint(); });
+  })();
 
   /* Footage: play only while on screen and while motion is on ---------- */
   const clips = $$('video.clip');
@@ -322,6 +366,17 @@
         setEra(i);
       }
     }));
+    // On touch screens a sideways swipe on the town moves between districts.
+    let sx = 0, sy = 0, st = 0;
+    board.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = performance.now(); }, { passive: true });
+    board.addEventListener('touchend', e => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4 || performance.now() - st > 700) return;
+      const next = clamp(Math.max(0, era) + (dx < 0 ? 1 : -1), 0, 2);
+      if (next !== era) { buzz(8); tabs[next].click(); }
+    }, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     onMotion(configure);
@@ -382,6 +437,7 @@
       let timer = 0;
       btn.addEventListener('click', () => {
         strip.classList.add('is-pecking');
+        buzz(8);
         clearTimeout(timer);
         timer = setTimeout(() => strip.classList.remove('is-pecking'), 720);
         Sound.play('chicken_cluck', 0.5);
@@ -440,6 +496,7 @@
       card.setAttribute('aria-pressed', String(down));
       if (sr) sr.textContent = down ? ', rebuild' : ', knock down';
       if (down) {
+        buzz([14, 40, 22]);
         Sound.play(Math.random() < 0.5 ? 'building_collapse' : 'wall_crumble', 0.5);
         if (motion) {
           card.classList.remove('is-shaking'); void card.offsetWidth; card.classList.add('is-shaking');
@@ -524,6 +581,7 @@
   /* Result figurines ---------------------------------------------------- */
   $$('.figurine').forEach(f => f.addEventListener('click', () => {
     f.classList.remove('is-cheer'); void f.offsetWidth; f.classList.add('is-cheer');
+    buzz(10);
     if (motion && f.dataset.sfx === 'result_rally') {
       const fw = document.createElement('span');
       fw.className = 'burst';
@@ -596,6 +654,7 @@
     let visible = false;
     let ready = false;
     let tapped = false;
+    const hint = $('[data-pond-hint]');
 
     const size = () => {
       const r = canvas.getBoundingClientRect();
@@ -725,7 +784,12 @@
         if (Math.hypot(dx, dy) < 0.75) { f.a = Math.atan2(dy, dx) + rand(-0.3, 0.3); f.boost = 0.55; }
       });
       Sound.play('drop_thud', 0.3);
-      if (!tapped) { tapped = true; track('pond_tap', {}); }
+      buzz(6);
+      if (!tapped) {
+        tapped = true;
+        track('pond_tap', {});
+        if (hint) { hint.classList.add('is-gone'); setTimeout(() => { hint.hidden = true; }, 450); }
+      }
       kick();
     });
 
@@ -750,20 +814,66 @@
     $$('[data-trailer]').forEach(link => link.addEventListener('click', e => {
       e.preventDefault();
       dialog.showModal();
+      document.dispatchEvent(new CustomEvent('jt:dialog', { detail: true }));
       if (video) { const p = video.play(); if (p) p.catch(() => {}); }
       track('trailer_open', {});
     }));
     const btn = $('[data-trailer-close]', dialog);
     if (btn) btn.addEventListener('click', close);
     dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
-    dialog.addEventListener('close', () => { if (video) video.pause(); });
+    dialog.addEventListener('close', () => {
+      if (video) video.pause();
+      document.dispatchEvent(new CustomEvent('jt:dialog', { detail: false }));
+    });
   })();
+
+  /* Swipe rails: dots that follow the swipe and jump on tap ----------- */
+  $$('[data-rail]').forEach((rail, n) => {
+    const items = Array.from(rail.children);
+    if (items.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'rail-dots';
+    dots.hidden = true;
+    const label = rail.getAttribute('aria-label') || 'Cards';
+    const padOf = () => parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+    const buttons = items.map((item, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `${label}: ${i + 1} of ${items.length}`);
+      b.addEventListener('click', () => rail.scrollTo({ left: item.offsetLeft - padOf(), behavior: motion ? 'smooth' : 'auto' }));
+      dots.appendChild(b);
+      return b;
+    });
+    rail.after(dots);
+    let current = -1;
+    const mark = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      dots.hidden = max < 4;
+      if (dots.hidden) { current = -1; return; }
+      // The card nearest the rail's left padding; the last card wins at the very end.
+      const pad = padOf();
+      let i = items.length - 1;
+      if (rail.scrollLeft < max - 4) {
+        let best = Infinity;
+        items.forEach((item, j) => { const d = Math.abs(item.offsetLeft - pad - rail.scrollLeft); if (d < best) { best = d; i = j; } });
+      }
+      if (i === current) return;
+      if (current >= 0) { Sound.play('ui_click', 0.18); track('rail_swipe', { rail: n, card: i }); }
+      current = i;
+      buttons.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    let tick = false;
+    rail.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; mark(); }); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  });
 
   /* Scroll reveal ------------------------------------------------------- */
   if (hasIO && motion) {
+    // Cards inside a phone swipe rail are already in place when they slide in.
     const targets = $$('main section:not(.hero):not(.eras) .section-head, .postcard, .hen, .knock-card, .duel, .roster-title, .figurine, .device, .promises li, .mode, .campaign, .update, .faq details, .hero-card, .pond-play');
     const groups = new Map();
-    targets.forEach(el => {
+    targets.filter(el => !(phone.matches && el.closest('[data-rail]'))).forEach(el => {
       const key = el.parentElement;
       const n = groups.get(key) || 0;
       groups.set(key, n + 1);
@@ -773,6 +883,6 @@
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    targets.forEach(el => io.observe(el));
+    $$('[data-reveal]').forEach(el => io.observe(el));
   }
 })();

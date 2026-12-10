@@ -47,7 +47,7 @@
   <link rel="preload" as="image" href="images/v16/video/hero-1600.poster.webp" media="(min-width: 1001px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/v16/video/hero-960.poster.webp" media="(min-width: 641px) and (max-width: 1000px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/v16/video/hero-p-720.poster.webp" media="(max-width: 640px)" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261210-v16">
+  <link rel="stylesheet" href="css/style.css?v=20261210-m1">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -151,22 +151,26 @@
           <span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
         </button>
         <ul id="nav-links" class="nav-links">
-          <li><a href="#eras">Town</a></li>
-          <li><a href="#flock">Flock</a></li>
-          <li><a href="#raid">Raid</a></li>
-          <li><a href="#pond">Pond</a></li>
-          <li><a href="#modes">Modes</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#eras"><img class="nav-ico" src="images/v16/art/bldg_corn_press.webp" alt="" width="325" height="247" loading="lazy"><span>Town</span></a></li>
+          <li><a href="#flock"><img class="nav-ico" src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" loading="lazy"><span>Flock</span></a></li>
+          <li><a href="#raid"><img class="nav-ico" src="images/v16/art/unit_brawler_joe.webp" alt="" width="325" height="298" loading="lazy"><span>Raid</span></a></li>
+          <li><a href="#pond"><img class="nav-ico" src="images/v16/art/water_lotus.webp" alt="" width="224" height="144" loading="lazy"><span>Pond</span></a></li>
+          <li class="nav-extra"><a href="#heroes"><img class="nav-ico" src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" loading="lazy"><span>Heroes</span></a></li>
+          <li><a href="#modes"><img class="nav-ico" src="images/v16/art/icon_magic_book.webp" alt="" width="325" height="319" loading="lazy"><span>Modes</span></a></li>
+          <li class="nav-extra"><a href="#updates"><img class="nav-ico" src="images/v16/art/icon_league_champion.webp" alt="" width="313" height="325" loading="lazy"><span>What’s new</span></a></li>
+          <li><a href="#faq"><img class="nav-ico" src="images/v16/art/icon_currency_star.webp" alt="" width="236" height="325" loading="lazy"><span>FAQ</span></a></li>
         </ul>
+        <span class="nav-scrim" aria-hidden="true"></span>
       </nav>
       <div class="header-actions">
         <button class="pill-btn sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
           <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-sound-off"></use></svg>
           <span class="sound-label">Sound off</span>
         </button>
-        <a class="btn btn-gold btn-small" href="https://apps.apple.com/app/id6790244910" data-store="header">Get Joe Town</a>
+        <a class="btn btn-gold btn-small header-get" href="https://apps.apple.com/app/id6790244910" data-store="header">Get Joe Town</a>
       </div>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
@@ -331,7 +335,7 @@
           <h2 id="working-title">Every district has somewhere to be.</h2>
           <p>The town finds room around your buildings for something moving. Edit Base clears it away so you can see every tile.</p>
         </header>
-        <div class="postcards">
+        <div class="postcards rail" data-rail aria-label="Footage from the three districts">
           <figure class="postcard tilt-l">
             <div class="board small-board">
               <img class="poster-img" src="images/v16/video/crew-720.poster.webp" alt="Two chickens carrying a timber beam across the farm." width="720" height="405" loading="lazy">
@@ -568,6 +572,7 @@
         <div class="pond-play">
           <canvas class="pond-canvas" width="780" height="322" data-pond aria-label="An interactive koi pond. Tap or click the water to make ripples." role="img"></canvas>
           <img class="pond-fallback" src="images/v16/art/water_pond.webp" alt="" width="480" height="198" aria-hidden="true">
+          <span class="pond-hint" aria-hidden="true" data-pond-hint><span class="pond-hint-ring"></span><span class="pond-hint-label">Tap the water</span></span>
           <img class="pond-reeds" src="images/v16/art/water_reeds.webp" alt="" width="178" height="224" aria-hidden="true">
         </div>
       </div>
@@ -625,7 +630,7 @@
             <li><img src="images/v16/art/biome_ironbeak_volcano.webp" alt="Volcanic rim" width="316" height="335" loading="lazy"></li>
           </ul>
         </div>
-        <ul class="mode-grid">
+        <ul class="mode-grid rail" data-rail aria-label="Game modes">
           <li class="mode"><img src="images/v16/art/icon_magic_book.webp" alt="" width="325" height="319" loading="lazy"><h3>Tactical Academy</h3><p>Eight puzzle bases, three hints each and a solution replay when you want to see how it’s done.</p></li>
           <li class="mode"><img src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" loading="lazy"><h3>Edit Base</h3><p>Move every building and wall, save layouts and share them as links.</p></li>
           <li class="mode"><img src="images/v16/art/portrait_chief_joe.webp" alt="" width="295" height="325" loading="lazy"><h3>Rivals</h3><p>Scout a rival town, raid it, then move on to the next. Rivals adapt to your favorite attacks.</p></li>
@@ -644,7 +649,7 @@
           <p class="eyebrow">iPhone · iPad · Mac</p>
           <h2 id="devices-title">One purchase. Every screen you own.</h2>
         </header>
-        <div class="device-row">
+        <div class="device-row rail" data-rail aria-label="Joe Town on iPad, Mac and iPhone">
           <figure class="device ipad">
             <div class="device-screen"><img src="images/v16/shots/ipad-city.webp" alt="Joe Town on iPad: the city district with the streetcar and the home tray." width="1500" height="1125" loading="lazy"></div>
             <figcaption><strong>iPad.</strong> Room for the whole base, with trackpad, keyboard and game controller support.</figcaption>
@@ -787,6 +792,18 @@
     </div>
   </footer>
 
+  <aside class="dock" aria-label="Get Joe Town" data-dock>
+    <img class="dock-icon" src="images/v16/app-icon-512.webp" alt="" width="44" height="44">
+    <p class="dock-text"><strong>Joe Town</strong><span>$9.99 once</span></p>
+    <a class="dock-play" href="images/v16/video/trailer-1280.mp4" data-trailer aria-label="Watch the trailer">
+      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg>
+    </a>
+    <a class="btn btn-gold dock-get" href="https://apps.apple.com/app/id6790244910" data-store="dock">
+      <svg class="icon apple" aria-hidden="true"><use href="images/icons.svg#i-apple"></use></svg>
+      <span>App Store</span>
+    </a>
+  </aside>
+
   <dialog class="trailer" aria-label="Joe Town trailer" data-trailer-dialog>
     <div class="trailer-frame">
       <video controls playsinline preload="none" poster="images/v16/video/trailer.poster.jpg" data-trailer-video>
@@ -796,8 +813,9 @@
         <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
       </button>
     </div>
+    <p class="trailer-hint">Turn your phone sideways to watch full screen.</p>
   </dialog>
 
-  <script src="js/main.js?v=20261210-v16" defer></script>
+  <script src="js/main.js?v=20261210-m1" defer></script>
 </body>
 </html>

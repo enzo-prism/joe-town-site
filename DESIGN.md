@@ -14,7 +14,7 @@ Joe Town 14–16 turned the game into a town of painted wooden miniatures that c
 
 ## Page order
 
-Header (nav, sound toggle, Get Joe Town) → hero (farm loop, walking flock, trailer) → release status → **eras** (sticky scroll morph farm → city → orbit with a diagonal wipe, sky to space; tabs jump) → working village postcards (timber crew, streetcar, shuttle) → **flock** (four workers walking on the game's four-pose strips, farm/orbit costume switch, tap to peck) → **raid** (stage 14 raid with timed captions and replay; knock-down toy with the 12 ruins; Brawler Joe vs Feather Archer duel loop; troop/spell/siege marquees) → practice (raid report, three result figurines with sounds, iPhone frame) → **pond** (canvas koi pond: tap for two ripples) → heroes and skins → modes (campaign islands + mode cards) → devices and promises → four-update timeline (14, 15, 15.2, 16) → FAQ → closing (space scene) → footer. Press kit and privacy are separate pages in the same system (`.sub-page`).
+Header (nav, sound toggle, Get Joe Town; on phones a bottom dock carries the store button) → hero (farm loop, walking flock, trailer) → release status → **eras** (sticky scroll morph farm → city → orbit with a diagonal wipe, sky to space; tabs jump) → working village postcards (timber crew, streetcar, shuttle) → **flock** (four workers walking on the game's four-pose strips, farm/orbit costume switch, tap to peck) → **raid** (stage 14 raid with timed captions and replay; knock-down toy with the 12 ruins; Brawler Joe vs Feather Archer duel loop; troop/spell/siege marquees) → practice (raid report, three result figurines with sounds, iPhone frame) → **pond** (canvas koi pond: tap for two ripples) → heroes and skins → modes (campaign islands + mode cards) → devices and promises → four-update timeline (14, 15, 15.2, 16) → FAQ → closing (space scene) → footer. Press kit and privacy are separate pages in the same system (`.sub-page`).
 
 ## Motion
 
@@ -31,8 +31,20 @@ Off by default, never autoplayed, not stored. The header toggle turns on the gam
 ## Interaction and accessibility
 
 - Costume switch and hero skins are ARIA radio groups (arrow keys). Knock-down cards are `aria-pressed` buttons. Era tabs scroll to their era. The trailer is a native `<dialog>` (close button, Escape, backdrop).
-- Mobile navigation (≤960 px) is a disclosure that closes on Escape and outside click. Visible focus, 44 px targets, decorative sprites have empty alt.
+- Navigation at ≤960 px is a sheet of eight picture tiles (the game's own sprites) over a dimmed page; it closes on Escape, outside tap, link tap or widening the window, and locks page scroll while open. Without JavaScript, narrow headers show only the brand and the store button. Visible focus, 44 px targets, decorative sprites have empty alt.
 - Sticky eras must fit phones from 667 px tall (iPhone SE) up; check it.
+
+## Phones (≤760 px)
+
+Designed for one thumb, from 320 px wide up, portrait and landscape:
+
+- **First screen is the game.** Below 640 px the hero runs chip → headline → square footage board → pitch → buttons (`.hero-copy` becomes `display: contents` and its children are ordered), so the living farm is on screen before any paragraph.
+- **The dock.** A floating bar at the bottom (app icon, price, trailer button, App Store button) replaces the header's store button. It respects the home-indicator safe area and steps aside whenever a store button is already in view (hero buttons, closing, footer), during the eras scene (its tabs live at the bottom of the screen), and while the menu or trailer is open. JS-only; without JavaScript the header keeps its button.
+- **Swipe rails.** Postcards, modes and devices are scroll-snap carousels with a peek of the next card and dots that follow the swipe and jump on tap (`[data-rail]`). Cards in a rail don't use scroll reveals. Promises become a 2×3 grid; the update timeline gets a dashed track from badge to badge.
+- **Gestures.** A sideways swipe on the eras board moves between districts. The raid shows one caption at a time under the footage instead of the full list. The pond bleeds nearly to the screen edges and shows a pulsing "Tap the water" hint until the first tap.
+- **Touch feedback.** Hover lifts only apply on hover-capable pointers (`@media (hover: hover)`), so nothing sticks after a tap; toys get `:active` presses instead, and short haptic taps where the browser supports `navigator.vibrate` (Android). No tap-highlight flashes, no double-tap zoom delay.
+- **Rhythm.** Section padding drops to about 64 px, and the header shows a thin scroll-progress line once it is stuck. The trailer on a portrait phone fills the width, puts its close button above the frame and suggests turning the phone sideways.
+- **Safe areas.** The gutter and header honor `env(safe-area-inset-*)` (landscape notch); the dock and footer honor the bottom inset. Landscape phones get a two-column sticky eras scene.
 
 ## Honesty rules
 
