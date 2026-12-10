@@ -33,3 +33,10 @@ The v11 redesign (`docs/WEBSITE_V11_2026_12_09.md`) gave the site the right stru
 - Browser at 1440 px and 375 px: hero clip plays (AV1), light switch swaps clips, parallax, raid tabs with captions and biome tint, map zoom/pan/hotspots and reset, cannon aim and fire, upgrade dust and fireworks, spell effects, skin poofs, coins, toys, sound toggle, press kit; no horizontal overflow, no broken images, no console errors.
 - Found and fixed during QA: the spell shelf's image rule shrank effect sprites to about 25 px; the first hero-skin change never played its poof; effect frames could animate before decoding; the trailer poster loaded eagerly on page load; the mobile header wrapped and the light switch overflowed at 375 px; the pause button overlapped the light switch between 761 and about 880 px; the page music and hero clips kept playing behind the trailer.
 - Local testing note: `python3 -m http.server` has a 5-connection backlog and resets connections when the page requests many images at once, which looks like broken images. Test with a threaded server with a larger `request_queue_size`, or on a Vercel preview. It also ignores HTTP range requests, so test Safari video on Vercel.
+
+## Deployment receipts (December 9, 2026, Pacific)
+
+- `223764d` pushed to `main` and mirrored to `prod`.
+- Vercel commit status: success (`https://vercel.com/enzo-design-prisms-projects/joe-town-site/4C6qLhQmNM2h1a4SEWtUv3kSKCCv`). Hosted CI "Site validation" passed (run `48471190037`).
+- Live check: all 185 files the three pages, the stylesheet and the script reference (footage, posters, map, sprites, effects, audio, trailer) returned from https://gojoetown.com/ byte-identical to source; `README.md`, `release.json`, `scripts/` and the removed `images/v11/shots/` return 404. Video answers range requests (HTTP 206), as Safari needs.
+- In a browser on production at 1440 px: hero, growth and raid clips play as AV1, captions run, no broken images, no console errors.
