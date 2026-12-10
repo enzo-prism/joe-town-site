@@ -1,6 +1,6 @@
-images/raw/
+/images/raw/
 .DS_Store
-output/
+/output/
 
 # Source-only design, release, and validation material.
 README.md
@@ -11,5 +11,5 @@ scripts/
 .github/
 .gitignore
 
-# Editable Blender production source; media exports are shipped.
-art/
+# Root-level editable Blender source (anchored so images/v11/art/ still ships).
+/art/

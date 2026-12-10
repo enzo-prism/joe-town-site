@@ -285,6 +285,38 @@ def main() -> int:
         if image.name not in sources:
             fail(errors, f"{rel}: deployed image is not referenced by the site")
 
+    # .vercelignore must never hide a file the site references.
+    ignore_file = ROOT / ".vercelignore"
+    if ignore_file.is_file():
+        patterns = [
+            line.strip() for line in ignore_file.read_text().splitlines()
+            if line.strip() and not line.startswith("#")
+        ]
+        referenced = set()
+        for path, parser in parsers.items():
+            for _, reference, _ in parser.references:
+                target = local_path(path, reference)
+                if target is not None and target.is_file():
+                    referenced.add(target.relative_to(ROOT).as_posix())
+        for css in CSS_FILES:
+            for match in css_url.finditer(css.read_text(encoding="utf-8")):
+                target = local_path(css, match.group(2))
+                if target is not None and target.is_file():
+                    referenced.add(target.relative_to(ROOT).as_posix())
+        for rel in sorted(referenced):
+            parts = rel.split("/")
+            for pattern in patterns:
+                anchored = pattern.startswith("/")
+                clean = pattern.strip("/")
+                if pattern.endswith("/"):
+                    dirs = parts[:-1]
+                    hit = ("/".join(dirs) + "/").startswith(clean + "/") if anchored else any(
+                        "/".join(dirs[i:i + clean.count("/") + 1]) == clean for i in range(len(dirs)))
+                else:
+                    hit = rel == clean if anchored or "/" in clean else parts[-1] == clean
+                if hit:
+                    fail(errors, f".vercelignore: {pattern!r} would drop referenced file {rel}")
+
     for path in JS_FILES:
         result = subprocess.run(
             ["node", "--check", str(path)],
