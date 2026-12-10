@@ -1,15 +1,15 @@
 {
   "generated": "2026-12-10",
   "game_repository": "enzo-prism/joe-town",
-  "game_source_commit": "803d992 (main; contains the Joe Town 16.0 source rev 12dac4a, TestFlight builds 79 iOS / 80 macOS)",
-  "app_store_public_version_at_capture": "1.9 (15.2 in App Review; 16.0 in TestFlight)",
+  "game_source_commit": "6d8501d (main; Joe Town 16.4, TestFlight builds 87 iOS / 88 macOS). The trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).",
+  "app_store_public_version_at_capture": "iPhone and iPad 1.9; Mac 15.2; 16.4 in TestFlight (2026-12-10)",
   "footage": {
     "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied. The patch only adds capture flags; no art, scene or gameplay code changes.",
     "harness_flags": "--qsize WxH, --th N (Throne Hall level), --clean (no selection ring), --noupgrade (no upgrade scaffolds), --same (one fixed village layout across levels), --nowalls, --plain (meadow without decorations), --warm S (simulate S seconds before recording), --battle --stage N --strong (fixed hero army) --presteps N, --cam 'x,y,zoom[;x,y,zoom]' (eased camera), --frames N --raw FIFO --scale S (offscreen SKRenderer frames streamed to ffmpeg).",
-    "commands": "scripts/footage/capture-v16.sh (masters) then scripts/footage/encode-v16.sh (site clips).",
+    "commands": "scripts/footage/capture-v164.sh (masters, including the three lighting stills and the stage 45 raid) then scripts/footage/encode-v164.sh (site clips and lighting stills, which runs encode-v16.sh). The trailer still comes from the 16.0 masters (scripts/footage/capture-v16.sh).",
     "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80. No retouching, no generated imagery."
   },
-  "sprites": "images/v16/art/<name>.webp is Sources/GameRenderer/Resources/VillageSprites/<name>.png at the game commit above, scaled to at most 480 px wide (Lanczos) and encoded as WebP with alpha, quality 86. motion_* files are the game's four-frame walk strips; fx_* are the game's effect frames. No retouching.",
+  "sprites": "images/v16/art/<name>.webp is Sources/GameRenderer/Resources/VillageSprites/<name>.png at the game commit above, scaled to at most 480 px wide (Lanczos) and encoded as WebP with alpha, quality 86. motion_* files are the game's four-frame strips (villagers: walk and peck; troops, heroes, outfits and siege machines: pass, stride, windup, strike), exported at full size by scripts/export_sprites.py; fx_* are the game's effect frames. No retouching.",
   "screenshots": "images/v16/shots/*.webp are the Joe Town 15.2 App Store screenshot set (in-game captures on iPhone, iPad and Mac), scaled with Lanczos and encoded as WebP quality 84.",
   "icon": "images/v16/app-icon-512.webp, images/icon*.png, images/apple-touch-icon.png, images/favicon-*.png and favicon.ico are the game's App Store icon (AppStore/iOS/Assets.xcassets/AppIcon.appiconset/icon_1024.png) scaled with Lanczos.",
   "social_card_and_trailer": "images/v16/og.jpg and the trailer cards are HTML compositions (scripts/footage/trailer/cards.template.html, rendered by Playwright) of the game's own era posters, sprites and icon with site typography (Nunito, OFL). trailer-1280.mp4 is cut by scripts/footage/trailer/build.py from the in-engine masters (Throne Hall 1 wide shot, eras 6/7/9, timber crew, streetcar, stage 14 raid, koi pond, shuttle) with the game's village and battle themes and the rally result sting. Not game UI; no generated imagery.",
@@ -241,813 +241,939 @@
       "path": "images/v16/art/biome_badger_timber.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_badger_timber.png",
-      "sha256": "02fdca7e8c4062bf9e9d0ec0ba235d90157409db864a43d42d4ac6683c38f330",
-      "bytes": 18642
+      "sha256": "9ce9e722b97a3f595021b78d93a4beecf2ddb93a535cc503de8ad3ce959b5e9a",
+      "bytes": 18944
     },
     {
       "path": "images/v16/art/biome_boar_steppe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_boar_steppe.png",
-      "sha256": "30f4893b060278aaefc7430fe3be352bb86297afc649e64146bf13977586209e",
-      "bytes": 16440
+      "sha256": "85ff8fdd5a57a8010db96d1c3976b3b91be6259f3a9e6127a82b35ce67c94ed9",
+      "bytes": 16642
     },
     {
       "path": "images/v16/art/biome_fox_glade.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_fox_glade.png",
-      "sha256": "7e0e778466f6c74e936cc8407348a32302a92e35dc1a78f6c75a2e3159cc9532",
-      "bytes": 19628
+      "sha256": "6286f0eaac449b7f7151fbb3067e3343a5cfcc755f2eaf4cf9e83e64df3c0276",
+      "bytes": 19748
     },
     {
       "path": "images/v16/art/biome_highhorn_alpine.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_highhorn_alpine.png",
-      "sha256": "3b94e415888eb31709992db3515845e9556f4ec90d11208e5ce796095bf145ae",
-      "bytes": 17202
+      "sha256": "2877a7486097f8b7d763e50a78d68803c781582d5389ac9b46888400b09d4a68",
+      "bytes": 17442
     },
     {
       "path": "images/v16/art/biome_honking_marsh.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_honking_marsh.png",
-      "sha256": "cb265f5b4cfef20d99b8e227c0f3e5111d3faf2de09e5dd32a8c83894179f8b6",
-      "bytes": 17960
+      "sha256": "bd1ba7575e2ddbfcaae856c71bc57659b17a1cc155bd230fd5a292f08a0ed470",
+      "bytes": 18652
     },
     {
       "path": "images/v16/art/biome_ironbeak_volcano.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_ironbeak_volcano.png",
-      "sha256": "ba13eab81cd939866b3126d3a094d4a421ca7a665a3c6d57cd7915c4f9e0920a",
-      "bytes": 18000
+      "sha256": "8d83fd7a5ae70a68bb79d3cf60aefbc7717115881fadec530146839b15e8483e",
+      "bytes": 18078
     },
     {
       "path": "images/v16/art/biome_owl_twilight.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_owl_twilight.png",
-      "sha256": "1318f6427f717e41b7b6cf6c7c8723e65670d28bece002e7e0774ebd8172ba9a",
-      "bytes": 18250
+      "sha256": "9b3050e8a28e17eef176eaca84bcc00eece4e73ef0f5f5c5e5758425138aa920",
+      "bytes": 18602
     },
     {
       "path": "images/v16/art/biome_pollinator_meadow.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_pollinator_meadow.png",
-      "sha256": "1b45ce197dec466e54ad7f56b06513924233b652a7d35fdec2f84e5d66c10b77",
-      "bytes": 20220
+      "sha256": "b884fada5be7a5aabc36002c9ff41a5188e7406ecddfa0c9f62d1c314d5aad99",
+      "bytes": 20616
     },
     {
       "path": "images/v16/art/biome_raven_crag.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_raven_crag.png",
-      "sha256": "a1c9831fee3b0b9f03f0331b510cc23f467ebb75f3e4455934da58525cc223c8",
-      "bytes": 13254
+      "sha256": "fb808bb6871cfe36b87c2b533b9d570a7c07a39075f2b65a12a4780e01fda787",
+      "bytes": 13388
     },
     {
       "path": "images/v16/art/biome_truffle_quarry.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/biome_truffle_quarry.png",
-      "sha256": "957d16aa545b794d261ad275668bcc373c053362999252c201cfa7a1969b53ed",
-      "bytes": 15254
+      "sha256": "b347a49c3ea574f0bfead726d77d650119a2b5915010814f5c118be03e6d14bf",
+      "bytes": 15530
     },
     {
       "path": "images/v16/art/bldg_archer_tower.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_archer_tower.png",
-      "sha256": "fd806855c8de81f53f72bd94a9bce9b19e49034b7d12bfbef1ef349f86e61264",
-      "bytes": 30630
+      "sha256": "3dbf0eca0d4fcda7df625d61a4355dd6f18bbbb09fcb85589fda90a79ea2ce6f",
+      "bytes": 31036
     },
     {
       "path": "images/v16/art/bldg_army_camp.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_army_camp.png",
-      "sha256": "a8590ca38a69f4970146e0e257b70c1ffb91da22cdce40bb9194acc5508d03af",
-      "bytes": 31108
+      "sha256": "fdbd2b3477d6b93412e6f39129e88039e2032e2f96025cd73b9018c1299aeefc",
+      "bytes": 31936
     },
     {
       "path": "images/v16/art/bldg_barracks.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_barracks.png",
-      "sha256": "11afc722eca77096f1649e91cca8d392528cbdfa6fdd6460f6d2f5183eee39d1",
-      "bytes": 31458
+      "sha256": "49f68e6a3d0386268301cc2969b998eea4735448c2ddd7ef99cffefc5f08e2af",
+      "bytes": 31798
     },
     {
       "path": "images/v16/art/bldg_builder_hut.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_builder_hut.png",
-      "sha256": "cca69abe7bf60086b7b01d8153ba1dcde1fc3dff3abf9bf23c469e40c6f25649",
-      "bytes": 28516
+      "sha256": "bafcd407a5960f8fb8dcf1f2b47169eac5712a92142a508b3374b531e85868cd",
+      "bytes": 29132
     },
     {
       "path": "images/v16/art/bldg_cannon.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_cannon.png",
-      "sha256": "27d9484eace0015fac53351f0acdfac08699e7e17e526d8a5077909072a1bc38",
-      "bytes": 24342
+      "sha256": "1a80fb1d4f5050dab2a496f8cbf6d5219cd2aa11278d4b3cabaa2cc1220340f1",
+      "bytes": 24848
     },
     {
       "path": "images/v16/art/bldg_corn_press.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_corn_press.png",
-      "sha256": "70b9165121be9899746f8660d7162f27c4f6739a96f4ed328779e62f1755eaa3",
-      "bytes": 27108
+      "sha256": "ea33f720a4fc95e3c14d51f86a68ee80a06947c533faa68bf9881166411ce090",
+      "bytes": 27778
     },
     {
       "path": "images/v16/art/bldg_corn_silo.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_corn_silo.png",
-      "sha256": "81c373dfba0c60495295c4b0fc341e6b594d987e42d47d777e64485f217b21d6",
-      "bytes": 35848
+      "sha256": "8ad6b532a555a9a727dd0b3843fe01a1bee44c5a427c4a3bb0e6de0ff22f31f3",
+      "bytes": 35986
     },
     {
       "path": "images/v16/art/bldg_gold_vault.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_gold_vault.png",
-      "sha256": "f3dddf186a19f2d5acc490f8a136441852ff126a7ae7728d3fd9c07a1b687e9d",
-      "bytes": 31634
+      "sha256": "ebed4e6c0b35719667ce36ec59814f9545667648f72bd63d436f79c378a77290",
+      "bytes": 32276
     },
     {
       "path": "images/v16/art/bldg_golden_rooster.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_golden_rooster.png",
-      "sha256": "9649a0edc5dd8a6be5c6f2cda4dbf09346b110245d11a33c9502a4aeedcab614",
-      "bytes": 29990
+      "sha256": "f7d96c7faa992b39740d9cf00379f36d85dfccd2b02df8242c8886fc43d1cfdb",
+      "bytes": 30756
     },
     {
       "path": "images/v16/art/bldg_laboratory.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_laboratory.png",
-      "sha256": "c3dcd827dc1621430e5dcf908dd67d1c01d1e8891f9bc2fe2660d6abbd17d411",
-      "bytes": 34760
+      "sha256": "7d888ffddf9050a2a485f50bf601bc1ad95e3bb2c5bfd6ca7d697c33395ef4b0",
+      "bytes": 35378
     },
     {
       "path": "images/v16/art/bldg_throne_t1.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_throne_t1.png",
-      "sha256": "15ff2901b4fbc73dc5d5b3c017c6a19ba835da6669f05182219bba0be95e151b",
-      "bytes": 23584
+      "sha256": "dd50e28a33217840357e7a1233aab7f4cc9ad4ae6141173934888a62787c0568",
+      "bytes": 24106
     },
     {
       "path": "images/v16/art/city_goldMine.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/city_goldMine.png",
-      "sha256": "5b022983304ff058ae1232f63d58e35ca8dc10df86595b861e3b72f8811cd049",
-      "bytes": 28400
+      "sha256": "776f9e9c5be66abbfa94616844b284d2e22193571dabc3cfdea38e8c6ae88e05",
+      "bytes": 28958
     },
     {
       "path": "images/v16/art/classic_bakery.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/classic_bakery.png",
-      "sha256": "5f091584f12c3759e0d0ab481afa3666df14a944709548a6c33c35238af429d4",
-      "bytes": 27616
+      "sha256": "7ee5617c45cb8f9e391efe7a176d7b747d018fd74f38ef3319f6ffcfc1cbafe4",
+      "bytes": 28228
     },
     {
       "path": "images/v16/art/detail_space_crew.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/detail_space_crew.png",
-      "sha256": "5b93af41f9ba20333ca874cfc738024d3e780591a84be4705013efa7206f2179",
-      "bytes": 38328
+      "sha256": "a2071df5c44369b50f5175a65fe60d1a55f5fb6fc28f9fa7a41d82e7f2a528c8",
+      "bytes": 39354
     },
     {
       "path": "images/v16/art/detail_tram.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/detail_tram.png",
-      "sha256": "5900de057775a753318fa2ed822b9d19a20433b3ea1f90f3bdb557ce41c5f7aa",
-      "bytes": 45734
+      "sha256": "4e2384e9fe7b3f47abe6aeb1b276828e37b00e66b4e7cebc62f594d008d5c1ef",
+      "bytes": 46752
     },
     {
       "path": "images/v16/art/district_shuttle.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/district_shuttle.png",
-      "sha256": "ad0406dc002c291d15aecccf1be0bf2b2120d0727cfcd1e36323ddb9314963f8",
-      "bytes": 26640
+      "sha256": "6cc0e4db1d7af25f9570d98a9a3089c94a356290e78938e219337b904abd4988",
+      "bytes": 27670
     },
     {
       "path": "images/v16/art/fx_boom_1.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_boom_1.png",
-      "sha256": "6895c3f0d3adf56d9a9f32f05c7f742ab1ae8a7c956855ff682cf95af941fc7c",
-      "bytes": 9230
+      "sha256": "810e3c86fb8fffc67dfc1784384b83c7bdff9644413420cea17044e67608b9c5",
+      "bytes": 11032
     },
     {
       "path": "images/v16/art/fx_dust_0.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_dust_0.png",
-      "sha256": "d879ef612a1738639a7b6041d8f92c7d4fff7237f552a2c443cf06a3d38deae3",
-      "bytes": 5592
+      "sha256": "8b598089d06748f91dfd363032256623979266f05ff0cba02221038389347f46",
+      "bytes": 6600
     },
     {
       "path": "images/v16/art/fx_dust_1.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_dust_1.png",
-      "sha256": "7b1b721f2e4f0959ea48377c6a828663c2fb0a066dafade536802bf46394e7bc",
-      "bytes": 8622
+      "sha256": "7750922b44ded2bdbcf944b501c40b73b9cd232d1b3f2c9a0abfa9d935280df3",
+      "bytes": 9910
     },
     {
       "path": "images/v16/art/fx_dust_2.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_dust_2.png",
-      "sha256": "455dafee7b631a1ca99ddbb3a8a71608db7c9220b7253d92373db8d135ebfb66",
-      "bytes": 3366
+      "sha256": "1277113c3d3349e5f94b8fcf89ff9d3dfbb38217999d2833c500ecabae784e26",
+      "bytes": 4076
     },
     {
       "path": "images/v16/art/fx_firework_0.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_firework_0.png",
-      "sha256": "7cb2c1a588f68d9373848d2572b06845bf83147d1307fc6277e44ccbf6c2165d",
-      "bytes": 20138
+      "sha256": "0dbd3eee6fb4f47804073295361f1304e67485e158be5db23f827f1b67b85cdc",
+      "bytes": 22274
     },
     {
       "path": "images/v16/art/fx_firework_1.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/fx_firework_1.png",
-      "sha256": "52c2624bf6aec7d817cda361a0b3f79307d10d53dcf6434908dc91e3cbba45a8",
-      "bytes": 16522
-    },
-    {
-      "path": "images/v16/art/hero_king_frostborn.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_king_frostborn.png",
-      "sha256": "7dc0bd4f6ed19ff3224de0e4f8a0dc45cfac57498ff81b31eddb86f0618623b3",
-      "bytes": 31370
-    },
-    {
-      "path": "images/v16/art/hero_king_shadow.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_king_shadow.png",
-      "sha256": "c055a1492c54fcf79f0cd01da8ffae58e4fd06fa7b325f3e09ae5de98a3691e0",
-      "bytes": 31058
-    },
-    {
-      "path": "images/v16/art/hero_king_sunfire.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_king_sunfire.png",
-      "sha256": "e0811347181ba299499f76fa3890149d9fbedbd812c21399d9eff757430d75ff",
-      "bytes": 29960
-    },
-    {
-      "path": "images/v16/art/hero_queen_frostborn.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_queen_frostborn.png",
-      "sha256": "675d72d072f409d6adfa4b681a9ba6e19bf7b91777ef904e1b8c56fa2bc754b8",
-      "bytes": 33412
-    },
-    {
-      "path": "images/v16/art/hero_queen_shadow.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_queen_shadow.png",
-      "sha256": "48d82f7537297ce2459c48b5e9da0c26115b3186800552a151701546d025bf07",
-      "bytes": 33068
-    },
-    {
-      "path": "images/v16/art/hero_queen_sunfire.webp",
-      "kind": "game-sprite",
-      "source": "VillageSprites/hero_queen_sunfire.png",
-      "sha256": "ca80d7d9e67cc085752db5d540cd9b1438c7549a273e851a03594d4973209d67",
-      "bytes": 32954
+      "sha256": "8f2f4ee25ee7d7c31743aa9ee877c485959cbfddd177bb1839f2adc00b5252ed",
+      "bytes": 18540
     },
     {
       "path": "images/v16/art/icon_currency_corn.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_corn.png",
-      "sha256": "bfc8f6d793a320260a83994e2adde6cad2cd13f5a05acb6fdd24f2c0c635b85b",
-      "bytes": 20106
+      "sha256": "d57da4b2abf75bed2ab79bfe2f59b8d404216bc4ce374c41f80633d9ae962a56",
+      "bytes": 20596
     },
     {
       "path": "images/v16/art/icon_currency_gem.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_gem.png",
-      "sha256": "9ce47103dcb81f2a58bd29bc245f44c89e246c3850446edb0ecc85f8cf62119e",
-      "bytes": 21908
+      "sha256": "69cbd09ced1b17515262f833b0c8b9027efee8e90bb71cdccfde149ea167ce29",
+      "bytes": 22378
     },
     {
       "path": "images/v16/art/icon_currency_gold.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_gold.png",
-      "sha256": "cb873bb0a0f68b23ca587e816f8f7902ba08705611abef37f06d43ee47f2ed82",
-      "bytes": 25290
+      "sha256": "9f8b5a82e154d2d82e8b55f8515e3763dc8763bd87c05bd30b9da27e441b9df3",
+      "bytes": 25998
     },
     {
       "path": "images/v16/art/icon_currency_relic.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_relic.png",
-      "sha256": "d106fb411efe451e9bea1552d24d6069b98f46dd83a12449852cc36f75aa0697",
-      "bytes": 26478
+      "sha256": "d215c83c8c61268a8dea52273cb3a402394d6f52547ce8434785165fdc86ba90",
+      "bytes": 26758
     },
     {
       "path": "images/v16/art/icon_currency_star.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_star.png",
-      "sha256": "1864f08b125c8a82c567145dc8fc94efe6c4cbd26cff33af33d90c47e0e1ade2",
-      "bytes": 26612
+      "sha256": "700961714d8139ddf2da6ca5db06d34b0107855cf4a24ce8bb5b8658cc0b27c6",
+      "bytes": 27378
     },
     {
       "path": "images/v16/art/icon_currency_trophy.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_trophy.png",
-      "sha256": "443d2491832139994c9305d74dd75270eae2bb0fe8b424efaa3566f007be9993",
-      "bytes": 24938
+      "sha256": "a80086bf569f9f302fcab18048a276d8a29c4f446ec49d119a968a48b4f12a07",
+      "bytes": 25388
     },
     {
       "path": "images/v16/art/icon_league_champion.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_league_champion.png",
-      "sha256": "2d74f76f5f381264788c00949a0d32166038c274939cc5b91e43f748fc4e5167",
-      "bytes": 29884
+      "sha256": "e9eb1265ac7f7f336f84db7b70e67da4b52362f10e5b123565338d0572a2f2bc",
+      "bytes": 30504
     },
     {
       "path": "images/v16/art/icon_magic_book.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_magic_book.png",
-      "sha256": "680dce43c1b33f1d229046444d10be7c18ce5ebc77e4c2dde1ac9032b0ba1444",
-      "bytes": 33286
+      "sha256": "2a79a375c9691dd7ae771b585998b904fea65ade8f115da1b447099c0665a6f9",
+      "bytes": 33874
     },
     {
       "path": "images/v16/art/icon_perk_iron_fortress.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_perk_iron_fortress.png",
-      "sha256": "73d58c0ada625553af5d71ae1109f240bfe258594c6ba50b5ec7aff7c0a2b299",
-      "bytes": 14130
+      "sha256": "e71ddf408edbe6d40368176a3df12307c2cece2c0d93ccfd62503ef4c977cd54",
+      "bytes": 14228
+    },
+    {
+      "path": "images/v16/art/motion_acorn_slammer.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_acorn_slammer.png",
+      "sha256": "ab6857a2f0bf76148ae8d8db7d0ef39a468abc207830747dbbaa943b09b83eec",
+      "bytes": 47226
     },
     {
       "path": "images/v16/art/motion_archer_pass.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_archer_pass.png",
-      "sha256": "7aaf46422a687a062e16d57cca5f18be996ed9ab4041bdc7287f2d04d8d69edc",
-      "bytes": 16754
+      "sha256": "3baf261e97431f12ada223c6402098f27161701ebc1516015ac8fd7420d12eb9",
+      "bytes": 17110
     },
     {
       "path": "images/v16/art/motion_archer_ready.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_archer_ready.png",
-      "sha256": "b3b4e50a564582a10a33f4388757b7506311b9f6d387c5d90911feefe11770aa",
-      "bytes": 18064
+      "sha256": "8308ddb4e0b3c57b7733db5691e3505683c527cf1a0fee2c57b664718e53e002",
+      "bytes": 18228
     },
     {
       "path": "images/v16/art/motion_archer_stride.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_archer_stride.png",
-      "sha256": "79784b3af0b1c9550bbc3272c3fb43d1520ef7e516c7f4ace25f1d85fef04587",
-      "bytes": 17564
+      "sha256": "5397ef7132173336bc09234da57844bc33eec0bf4cd0b9c104b788cec272792a",
+      "bytes": 18152
     },
     {
       "path": "images/v16/art/motion_archer_strike.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_archer_strike.png",
-      "sha256": "992fa05ddb5790a6f9280a0d45c27b5adb7b66e4c19932f4c4852bf9f4f76dc5",
-      "bytes": 18614
+      "sha256": "b3054487b6e065b93e9608e0e16541b11785de28da8423b0d4b98e16a8d079ff",
+      "bytes": 19294
     },
     {
       "path": "images/v16/art/motion_baker.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_baker.png",
-      "sha256": "b229f29745151c8ffcd4141df41c2893e1149654979d375db498913b22545df3",
-      "bytes": 54200
+      "sha256": "a425e68dcad74a3acba025d48d44c344910a2222b0732d568f3d2cfc5738a218",
+      "bytes": 33216
+    },
+    {
+      "path": "images/v16/art/motion_bandit_chick.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_bandit_chick.png",
+      "sha256": "d09f27b59bd8fb24c1693184c19fb065ad8c5a3a15b286e62e717fd649e5ec41",
+      "bytes": 41198
+    },
+    {
+      "path": "images/v16/art/motion_boulder_boar.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_boulder_boar.png",
+      "sha256": "51dad09680e8aea746ff4b7cfed58f4fae814a64ace2e874304d6c8f6d5c8587",
+      "bytes": 46554
     },
     {
       "path": "images/v16/art/motion_brawler_pass.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_brawler_pass.png",
-      "sha256": "419aee24a1cfccca2780958381c0604728d454c8e1421e3b5ba033cda82e2850",
-      "bytes": 13252
+      "sha256": "709d4d6da29dd11a9dc6f0c14387cfa79fdda00696c81f53ad03b1fa45ba4549",
+      "bytes": 13692
     },
     {
       "path": "images/v16/art/motion_brawler_ready.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_brawler_ready.png",
-      "sha256": "9dc91601aa7256cb2eee5902277dd103a2aa14ec162f4dce82f683842df4a587",
-      "bytes": 11680
+      "sha256": "8a71cdc913f4e822dc063be9afea947e362ccaa152dc606e2091c716332cc2bd",
+      "bytes": 11884
     },
     {
       "path": "images/v16/art/motion_brawler_stride.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_brawler_stride.png",
-      "sha256": "7fb5059a26947aa47728234bffb7a71c23d0030a7d2d41f873d7193bed30e2ca",
-      "bytes": 14498
+      "sha256": "8aecc68476e28d4ec7666514c242972b017af52b6ec863d050388a04229921a8",
+      "bytes": 14774
     },
     {
       "path": "images/v16/art/motion_brawler_strike.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_brawler_strike.png",
-      "sha256": "852e0d0346e72869321acc143c57590c3365abd373c57e43df64ff1c72dcf47f",
-      "bytes": 14216
+      "sha256": "137e30eb6e1916907540721e60387a6c2039e5107161676577b7075b1ded6069",
+      "bytes": 14646
     },
     {
       "path": "images/v16/art/motion_chick.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_chick.png",
-      "sha256": "436c4d54520d3398e9dac039e5999ba71491f9cecd7d30692dfbe0246650471e",
-      "bytes": 47176
+      "sha256": "7f1fbff11ed4262fb6f793f5708081d7f045f47e7adc70269341d219df1728a6",
+      "bytes": 48010
+    },
+    {
+      "path": "images/v16/art/motion_chonk_rooster.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_chonk_rooster.png",
+      "sha256": "5a1e4f129618ddb1a0c70e585a2d1fe496b6cd481de0ee945004d039eb2f330f",
+      "bytes": 39482
+    },
+    {
+      "path": "images/v16/art/motion_cluck_cleric.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_cluck_cleric.png",
+      "sha256": "1bb5b4025821adbace0e7d8ef25978c5d3646d3b07193745d7553f14b3dbf01e",
+      "bytes": 32934
+    },
+    {
+      "path": "images/v16/art/motion_egg_bomber.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_egg_bomber.png",
+      "sha256": "5f51fa564d74fa74b8bdf60468eeab45b8f7d4a9b6c311e60e5dbc862d0eaae0",
+      "bytes": 29842
+    },
+    {
+      "path": "images/v16/art/motion_ember_drake.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_ember_drake.png",
+      "sha256": "1f4b6c5a6d31de3b02c7f298103aee62f2a81d2dba13f61dc04dd34c2de1295f",
+      "bytes": 29162
     },
     {
       "path": "images/v16/art/motion_farmer.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_farmer.png",
-      "sha256": "c276eab9a6b29a2a21bef0b9cf4adf219ee212fe3640e299fbee6f42126c8823",
-      "bytes": 59074
+      "sha256": "1ef2ab0af0e839735a8d7eca1ead7d3520feef01ade4a43d3383ff93c8aa8668",
+      "bytes": 32994
+    },
+    {
+      "path": "images/v16/art/motion_feather_blimp.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_feather_blimp.png",
+      "sha256": "6d18cbb4451e0cf0b1cdbee4d8a3a4aa14a470d87d87eb1978da45d22ed98fa6",
+      "bytes": 41496
+    },
+    {
+      "path": "images/v16/art/motion_ironclad_joe.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_ironclad_joe.png",
+      "sha256": "6d6729f0e04782f3faefb772a8c003c4cd7f6950b20cf02b19254599c2b770df",
+      "bytes": 46340
+    },
+    {
+      "path": "images/v16/art/motion_king_frostborn.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_king_frostborn.png",
+      "sha256": "9a57b4efa05ea91eed2628498f0fb7a21a5abe801379f52a7c79db54901bd042",
+      "bytes": 35370
+    },
+    {
+      "path": "images/v16/art/motion_king_joe.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_king_joe.png",
+      "sha256": "025dd82bf4d351291b919eddc2084a9b25f6f9932c843d23157ee54288c79392",
+      "bytes": 41058
+    },
+    {
+      "path": "images/v16/art/motion_king_shadow.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_king_shadow.png",
+      "sha256": "e9e54e7b0ec19e078b0c92bbdba13f1418bcea5828aec21f4795840c01c9587f",
+      "bytes": 39718
+    },
+    {
+      "path": "images/v16/art/motion_king_sunfire.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_king_sunfire.png",
+      "sha256": "65c677877a06d7868cccd06ceccced149f890b385fa860407188528fd053cf93",
+      "bytes": 33280
+    },
+    {
+      "path": "images/v16/art/motion_lava_owl.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_lava_owl.png",
+      "sha256": "419cc32ea10aa00d643117de7a8d5db776996455012ad9bdb93b8a86d147b793",
+      "bytes": 41648
     },
     {
       "path": "images/v16/art/motion_orbit_baker.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_orbit_baker.png",
-      "sha256": "1f56c129de95e08390db7eb3a49bd0b80c6e805ca38c424ad22c7639df8df87c",
-      "bytes": 51442
+      "sha256": "38257641dd2a64909dfe4b11b8b539b9c2a0fcf5411d941a4611bff661af01d5",
+      "bytes": 53110
     },
     {
       "path": "images/v16/art/motion_orbit_chick.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_orbit_chick.png",
-      "sha256": "eeb6699094d1fc01fc437cc49ba3358014da58b56eb3005d3daee4c74b3ee17a",
-      "bytes": 50752
+      "sha256": "d5d1a28d41b86090715b7bd5fc93d8a4d354925089a7cac00d7e332dcc5a146e",
+      "bytes": 51234
     },
     {
       "path": "images/v16/art/motion_orbit_farmer.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_orbit_farmer.png",
-      "sha256": "46d771767e8035d64769337d3ceccb70d82874b1445680fb5a1dbf46064b9c02",
-      "bytes": 52752
+      "sha256": "7d2cc4b6667b357c97b00852e0dce5c96a7fde50951b6d7b1afddd7ca431e86c",
+      "bytes": 54292
     },
     {
       "path": "images/v16/art/motion_orbit_scholar.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_orbit_scholar.png",
-      "sha256": "d79e09421ac8afcdd0e4c734a5ea81a6aaf487a337746205bb9991ea7d775e2c",
-      "bytes": 49838
+      "sha256": "8ad5280b0bbc7b8af65d96a06b01846612898f531857efa0b2fe9b1d07cc5461",
+      "bytes": 51254
+    },
+    {
+      "path": "images/v16/art/motion_pyro_hen.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_pyro_hen.png",
+      "sha256": "a5b91d29d0e32577bc250441c9c40039d23cefebac20f90e041df04cc9ee2a0f",
+      "bytes": 35012
+    },
+    {
+      "path": "images/v16/art/motion_queen_cluck.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_queen_cluck.png",
+      "sha256": "5bf3b4df53ab5bda30d7a76a23bf36cf8910fdb6f5b04b458d6683c21f2ad7b9",
+      "bytes": 42766
+    },
+    {
+      "path": "images/v16/art/motion_queen_frostborn.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_queen_frostborn.png",
+      "sha256": "9095d0f6b634ace10907fa2e3f4b4c4aa37163041440630b6f2db6c2552b1bf8",
+      "bytes": 47674
+    },
+    {
+      "path": "images/v16/art/motion_queen_shadow.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_queen_shadow.png",
+      "sha256": "e88db53b462303b081a863d59b7dbb7bc99d4cce666a20586c24ef879b4a286d",
+      "bytes": 47826
+    },
+    {
+      "path": "images/v16/art/motion_queen_sunfire.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_queen_sunfire.png",
+      "sha256": "454afb78a71fbfe345bb9d622bfdfa6a8b779674500f3fc833859b8bb19741b3",
+      "bytes": 46628
+    },
+    {
+      "path": "images/v16/art/motion_ram_rider.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_ram_rider.png",
+      "sha256": "c25d42d04ae7f0e4999c6804e3dac1effac3e46c12834e4b7cc7e35318a595d0",
+      "bytes": 43694
+    },
+    {
+      "path": "images/v16/art/motion_rooster_balloon.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_rooster_balloon.png",
+      "sha256": "8de039aea4c6397285447b86fdd6ad5a9f84167dd7fa84951ca0df24eeecbbdf",
+      "bytes": 37890
     },
     {
       "path": "images/v16/art/motion_scholar.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_scholar.png",
-      "sha256": "85122236ed14ec69cfa335346414513885d42e2f48592c3165e5a9099c0f8443",
-      "bytes": 58398
+      "sha256": "49e3e60575946023b03fbb1988d476dbd06ddf64f2d9fee1d6a8216d190a6e7e",
+      "bytes": 34336
+    },
+    {
+      "path": "images/v16/art/motion_shadow_bat.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_shadow_bat.png",
+      "sha256": "6920d369bb37b54345b4b9eaad9b2cb95fe0163e251c7fedaf24d8ae93e4dd5b",
+      "bytes": 27056
+    },
+    {
+      "path": "images/v16/art/motion_timber_ram.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_timber_ram.png",
+      "sha256": "8312092c883d919c835ba9511b29b108569107ef40ed05b5d7780f8650f5e978",
+      "bytes": 39112
+    },
+    {
+      "path": "images/v16/art/motion_valkyrie_hen.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_valkyrie_hen.png",
+      "sha256": "03b9010ba5bf52d4558e1e1edb1e95ab9a3456f94b757954bad316b0ff0aa7b5",
+      "bytes": 42802
     },
     {
       "path": "images/v16/art/orbit_goldVault.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/orbit_goldVault.png",
-      "sha256": "caad94ef84b6e377105133552bc937d79d25f0d56a75c5f52a8cb52ae4d13e37",
-      "bytes": 25482
+      "sha256": "5f9ccc8196798be72d161ab6bfa7bb2fd2e2e802c711268049de117146a507c4",
+      "bytes": 25962
     },
     {
       "path": "images/v16/art/portrait_chief_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/portrait_chief_joe.png",
-      "sha256": "2b6739d30aa69fc3e73f843b7b53764e382b57f4223d55ee77a4cc123ba59f06",
-      "bytes": 18756
+      "sha256": "e39f84fa383d85ca8c5123b72928ccec211aa51f61a4062c6e4b93ec40cb9da0",
+      "bytes": 19430
     },
     {
       "path": "images/v16/art/prop_airship_dock.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/prop_airship_dock.png",
-      "sha256": "de19600b021150645ecdce38543b18ffb50961fd9405c9e00e0ef1ee87b61b16",
-      "bytes": 35626
+      "sha256": "e44939b47e82dc569353d17393cf2e510ee5a91ceeb998db9a94dcc172e7426a",
+      "bytes": 37088
     },
     {
       "path": "images/v16/art/prop_butterfly.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/prop_butterfly.png",
-      "sha256": "e6ed0d7a0d99ba6c84f10a94c60f9fd1c45f0edc3d9f598df7033b7b750e0b22",
-      "bytes": 12272
+      "sha256": "8e375db2284f415b57591a2d200b281a1e7f520dd5f08dde98107088390ebe73",
+      "bytes": 12524
     },
     {
       "path": "images/v16/art/prop_honeybee.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/prop_honeybee.png",
-      "sha256": "058e14dfca72336014c9491a9415051659a47fe6a08d4493fde9ce56c662ec3c",
-      "bytes": 9830
+      "sha256": "a57e32b956df34cb9ecd9e6012db8a65a8c1e36fd43f96631332267338691311",
+      "bytes": 9924
     },
     {
       "path": "images/v16/art/result_guard.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/result_guard.png",
-      "sha256": "a03657bbebbfd3497359c4df3687cdd40cf035619796682fffe37464f9f0753c",
-      "bytes": 49960
+      "sha256": "72c0f306e7f44e8635a460ab989a97110eadc3cfdc7ba7f8f023bc9161129bad",
+      "bytes": 50686
     },
     {
       "path": "images/v16/art/result_rally.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/result_rally.png",
-      "sha256": "68cd92a3934710fc5bf1587b373b013a1adbd7c1411e13e1f531d481e3ba63ac",
-      "bytes": 49202
+      "sha256": "6135df44cb1d7ee4d897003f5dc29c26da534531ad7fc57dede260a2fad041c6",
+      "bytes": 50408
     },
     {
       "path": "images/v16/art/result_regroup.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/result_regroup.png",
-      "sha256": "3e11881151ae1284c5a981cb9c1ddec675c6e212764f2d46558575b6dae8554a",
-      "bytes": 49456
+      "sha256": "e63db0a7c2ed8e41e4077ff149af240564389ba2ff32c6f46e8a6e24e803c573",
+      "bytes": 50310
     },
     {
       "path": "images/v16/art/ruin_artillery.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_artillery.png",
-      "sha256": "8c532bf01eabc1b32ca08eab624e2ad94094d4d630d1bd7ff6340ff21e525a74",
-      "bytes": 43766
+      "sha256": "bc5210e5a800cceb4159099ea5f22645c36f13179d94987652c06e2b6a4d4a71",
+      "bytes": 44556
     },
     {
       "path": "images/v16/art/ruin_camp.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_camp.png",
-      "sha256": "c3f21f1b98f561a4de86aef3660106dbe1aeb3112303b3e264802d40c635a021",
-      "bytes": 39054
+      "sha256": "466634ebe68d6878c501501f3fc53fc67b7757a03b43e23b10cb928328b411d3",
+      "bytes": 39960
     },
     {
       "path": "images/v16/art/ruin_city.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_city.png",
-      "sha256": "7997aa6daac0746f3800e79569f2a9a3434438e3d112db93bcd95b263212f544",
-      "bytes": 38028
+      "sha256": "4b2ef3ede28adb6617789ab8e13b792d1255ea7b76853c3e54c6f0747d674d54",
+      "bytes": 38750
     },
     {
       "path": "images/v16/art/ruin_grain.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_grain.png",
-      "sha256": "d838ac3877f394db2a3c1f7ae35a07f39a0b9b0c67180dc0aac6cc5ee6ebe941",
-      "bytes": 37772
+      "sha256": "746e3c8477a4dffea4a9d894f94397a868e9b449db84cef1ef3209a6916b2edb",
+      "bytes": 39108
     },
     {
       "path": "images/v16/art/ruin_hall.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_hall.png",
-      "sha256": "2689d51cd8116b0c77756dc034f793bc34b3363d0360a955ed2011736275783a",
-      "bytes": 54850
+      "sha256": "ce1a5113766166008a7e352b06044174fc54ecbf236833a401c6fd21a9865e08",
+      "bytes": 55892
     },
     {
       "path": "images/v16/art/ruin_lab.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_lab.png",
-      "sha256": "8f0d3fbdb9068ad5e44804f37413128451d9825f3166d28c38452e7a671315f6",
-      "bytes": 39152
+      "sha256": "f652b028a449894159c91dca86ca6eebf176df10c974b3f23970a72a231d9800",
+      "bytes": 39670
     },
     {
       "path": "images/v16/art/ruin_mill.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_mill.png",
-      "sha256": "9ddd3425cc23bd4eab0db6e6786ee2c94f2582625d885196e3d2244916916942",
-      "bytes": 51460
+      "sha256": "91fec453295018cea83da02a7a6aefcce0b04fdd6d35d109a848c0f52755ca34",
+      "bytes": 52446
     },
     {
       "path": "images/v16/art/ruin_orbit.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_orbit.png",
-      "sha256": "d652a5a0b9ccd25b84a1844ac4fe84f1e72e0a85ae34674d0e2490e37091529f",
-      "bytes": 53668
+      "sha256": "5f7df3edca478be3e22443ff8f6a9d9d551ba2f7815b3667bdc8b2da74a2dce3",
+      "bytes": 54158
     },
     {
       "path": "images/v16/art/ruin_tower.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_tower.png",
-      "sha256": "d50d3ef898ec604dec3962908f987f034c1e5e271eab87453da55e82faf82b09",
-      "bytes": 37096
+      "sha256": "c2ff9829f1b0ae9a7a48ebcb1e1396e52ff8254127110cb7707497e65be239ee",
+      "bytes": 37774
     },
     {
       "path": "images/v16/art/ruin_workshop.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/ruin_workshop.png",
-      "sha256": "78df6f8c54457f0bb28803e040b339a2bff18bb5eb5adcff881459d31f642fe0",
-      "bytes": 39560
+      "sha256": "376b223882cd537541475b6b8b986cf73a568792b7704c0346cf59ba0e9d4678",
+      "bytes": 40192
     },
     {
       "path": "images/v16/art/siege_acorn_slammer.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/siege_acorn_slammer.png",
-      "sha256": "d5cb9b5517863e864029542b260353404b6ea9a673e375924142576443bc49f2",
-      "bytes": 33064
+      "sha256": "97ad739fc1faff4dde7d8ff1ba428770913038cb7d45b5667dce4f6b73aefe75",
+      "bytes": 31372
     },
     {
       "path": "images/v16/art/siege_feather_blimp.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/siege_feather_blimp.png",
-      "sha256": "94791665c34df8abf2fb4f4bfdb799e3dd8202509308f8ba8379271506c817a4",
-      "bytes": 26262
+      "sha256": "686b592600783b1fb90c34052434ed748dfaa81542b84ca0583024e7beb9a67c",
+      "bytes": 23966
     },
     {
       "path": "images/v16/art/siege_timber_ram.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/siege_timber_ram.png",
-      "sha256": "3bbae194a8d8306e32604a7d3f4d444960b40e557e0944e769226ae3c39aabba",
-      "bytes": 23246
+      "sha256": "c8de576aca7f4d078749c21febe95192667f061fb580b0337f53d9d61c83fc52",
+      "bytes": 21320
     },
     {
       "path": "images/v16/art/spell_earthquake.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_earthquake.png",
-      "sha256": "9db65abc650e53e4dab7bc7b3d6926b97ca2a73b3e198b822ea4c4f38ed5a6f9",
-      "bytes": 26194
+      "sha256": "2129146c80b361ac95ccd20a835219aef3aebe6653cd86633731c85962f34878",
+      "bytes": 26858
     },
     {
       "path": "images/v16/art/spell_freeze.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_freeze.png",
-      "sha256": "2b4c39428e0dd771d41f8e79d20c0b9bc6cb82f8a8374e33cde8cb3e734cd85b",
-      "bytes": 22526
+      "sha256": "23a1e537cc805b20492ded02685cc75206993e6786d304d87e106ba2b7823b1b",
+      "bytes": 23008
     },
     {
       "path": "images/v16/art/spell_haste.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_haste.png",
-      "sha256": "9aedfa83235c24105e4cb75f42b32e0bc792001c4f586a97f3b5f8a54b0c1e35",
-      "bytes": 23580
+      "sha256": "a247cc619d8b1017c3d7ff16fb15031d8c20d9795a4d0ff0a4169f1d87f09847",
+      "bytes": 23908
     },
     {
       "path": "images/v16/art/spell_heal.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_heal.png",
-      "sha256": "8bc5307fd971cede646bdee7e545dd4eb2ad61905c75c00590b1a86b6866168b",
-      "bytes": 22724
+      "sha256": "e9fb36dbf835d71a777f46ff308b29e9030607649537c9dda9e3809ce5316c77",
+      "bytes": 23070
     },
     {
       "path": "images/v16/art/spell_jump.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_jump.png",
-      "sha256": "cafb3b50c1fdc15f39f80a850c3ebd130a9792ce4cd25cd7108e38b5e1cc2e8b",
-      "bytes": 24730
+      "sha256": "415c7289a5ddaea46c09a59d107d477a2a886327c8cc8b7567d67f737f02657f",
+      "bytes": 25364
     },
     {
       "path": "images/v16/art/spell_lightning.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_lightning.png",
-      "sha256": "005a077b1bb2363f13d6e12b8d4287223d131cc9f3dcfb6144d869df7001f57f",
-      "bytes": 22276
+      "sha256": "0499aa775d297a54c62269780ee379fcd5720afd1272f67afd1e6f55fc7d52d1",
+      "bytes": 23028
     },
     {
       "path": "images/v16/art/spell_poison.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_poison.png",
-      "sha256": "299e4646de7011b7350cd4bc1c21b7961d5b2e12617923df01e8079b172eeb03",
-      "bytes": 24506
+      "sha256": "f3abfcf38e91124d02fa33a1775931182f1dfa2d7f892bd265a70e436ef37eb4",
+      "bytes": 25044
     },
     {
       "path": "images/v16/art/spell_rage.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_rage.png",
-      "sha256": "4957d43626a3dc24c793e3cf7bd08ee925da545891fc0aa57e5e4d081d2f113d",
-      "bytes": 24486
+      "sha256": "f6135ac68603d1600c907002422a3e5cd446769a98beefceca5d1c46eb949665",
+      "bytes": 25216
     },
     {
       "path": "images/v16/art/spell_skeleton.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/spell_skeleton.png",
-      "sha256": "0aac74a8a4bc61debc5c57dd1b28a20f7b4a77e426c3e7515ad4ae39f2c19338",
-      "bytes": 20326
+      "sha256": "08e7748da9343378cef9e2c1f29f4d3e5aec0e9f30c25d8948b1b1fde302bdf9",
+      "bytes": 20702
     },
     {
       "path": "images/v16/art/unit_bandit_chick.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_bandit_chick.png",
-      "sha256": "03b739ca099dedf9b0d230e7932f448e65c0ed207b678cea277edc2a2118762e",
-      "bytes": 25648
+      "sha256": "89ddffa04e6bc1e15694b1db9207afde865438124abdbfa6e30c54d7d749f1e7",
+      "bytes": 25216
     },
     {
       "path": "images/v16/art/unit_blueprint_chick.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_blueprint_chick.png",
-      "sha256": "a0d4aadeb30b64ecec3e2d661f2f9d903792b23cd9ebb8fe73ca3b027ad02d5c",
-      "bytes": 20392
+      "sha256": "4a90e1a7c6263eaa0dda3d6e0ab4b69e8316605c841b51f3aa41c51c5d664afd",
+      "bytes": 18524
     },
     {
       "path": "images/v16/art/unit_boulder_boar.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_boulder_boar.png",
-      "sha256": "f75e4f1bc84b917979877fed337b36007f72414556f5e8053a8850386fd583c2",
-      "bytes": 27318
+      "sha256": "04f7af99260a83719845f677941ade34ef9a1d4d9cc573e74c59aa112c720f92",
+      "bytes": 25076
     },
     {
       "path": "images/v16/art/unit_brawler_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_brawler_joe.png",
-      "sha256": "7cdd8c89ba41fcada86b50b8981d3c3819de13b08b50788bf972d5dc32ec3865",
-      "bytes": 29978
+      "sha256": "c6c10cb9f04ae81c6af35596a1f5c707235f6ff5486959910958abbc36688cab",
+      "bytes": 27204
     },
     {
       "path": "images/v16/art/unit_builder_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_builder_joe.png",
-      "sha256": "1dcdb7bdc4c0b77168316be2926f105129a6e3d14122d6469a031aa319a0fdc2",
-      "bytes": 19704
+      "sha256": "0f200534e7b53fc67398d2c32eb9de300e8e137a1130278e4aeca81b752a2fbf",
+      "bytes": 17878
     },
     {
       "path": "images/v16/art/unit_chonk_rooster.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_chonk_rooster.png",
-      "sha256": "b889045ca45b6d9bd46a13d839fa0c3b8b5901b2d75e4b755782bd6b76c34928",
-      "bytes": 29414
+      "sha256": "273f5ba8565cf352ddfab9ec903049301295c89397b7a64871fe15c45962f2c3",
+      "bytes": 26554
     },
     {
       "path": "images/v16/art/unit_cluck_cleric.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_cluck_cleric.png",
-      "sha256": "8b5dee561f5829c96f368fc4411d0ec171ced35dd879b667646d3be805a9ee2e",
-      "bytes": 28394
+      "sha256": "0e09caee22a6622221df4a9b7eb82f207b86aef3154213bb1209a4b658f36841",
+      "bytes": 20210
     },
     {
       "path": "images/v16/art/unit_egg_bomber.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_egg_bomber.png",
-      "sha256": "25be8082610cfd8e0f4ef6369b5db944b8079c48d40981134a81e9c30898f7ea",
-      "bytes": 25306
+      "sha256": "204324110c1112fdfd43723b498ecf8cb9006458b091b9557e1063a2e7fcba3b",
+      "bytes": 25830
     },
     {
       "path": "images/v16/art/unit_ember_drake.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_ember_drake.png",
-      "sha256": "b1839272ff66d743ead44c38398b47ff646c410653c577ce73db6df94dcacfe5",
-      "bytes": 28734
+      "sha256": "45655db4f53b1b20fce2199b3ce20a006870b76b525d407af028525acf75c058",
+      "bytes": 25782
     },
     {
       "path": "images/v16/art/unit_feather_archer.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_feather_archer.png",
-      "sha256": "a90f88f7fce8858f34805462fab1c6e9ba4ba3853d5b49618b02b760a26cfba9",
-      "bytes": 37746
+      "sha256": "852df241a18bfda098381b5fdf2de2a5f4f0e91531e8779b32976673af68d325",
+      "bytes": 34740
     },
     {
       "path": "images/v16/art/unit_ironclad_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_ironclad_joe.png",
-      "sha256": "828c7ce4cd1c9dc1a8393d7f8eab1b650914765db2c44c0444221d740fb6098e",
-      "bytes": 32368
+      "sha256": "d00ca0278e0b7c21542194f5d19218a1d8acc11e37855c4c62c97f055473c1be",
+      "bytes": 30654
     },
     {
       "path": "images/v16/art/unit_king_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_king_joe.png",
-      "sha256": "2a9c0041d5321f49bbb0d8397eda66f3f88a03ad338d3537cdee35e00c7f1898",
-      "bytes": 31834
+      "sha256": "24b6534ab6579a728549737de74411bdc5fd0ccf87dab132f63d3c1f03560f77",
+      "bytes": 31278
     },
     {
       "path": "images/v16/art/unit_lava_owl.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_lava_owl.png",
-      "sha256": "200dc47fb736a89552feb0be9eeded27270be26b105dbe34d2ffbe6a9fce02dd",
-      "bytes": 24862
+      "sha256": "a7b4cfea9a8f787b67eeddc9e5a040b58a05e5960a928f9a93d9b7751a257adb",
+      "bytes": 22746
     },
     {
       "path": "images/v16/art/unit_master_otto.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_master_otto.png",
-      "sha256": "29cec3e8ec9263ce8fab0b8f836f116873cf4345c3f90445d35d61f2c7455a9d",
-      "bytes": 26662
+      "sha256": "27d8b5ef9fe3fd4570b61312fe86fe8a792207eb0e903b35e25c8ec37754aec1",
+      "bytes": 24862
     },
     {
       "path": "images/v16/art/unit_pyro_hen.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_pyro_hen.png",
-      "sha256": "b4af0ecf996c32d3c5efde78fd6807e4921937db3f8a86da6eecd0e1eabcc6a2",
-      "bytes": 32150
+      "sha256": "40afd7a4b3cec4a8561972d89171d0259a6a4eb94c7178d0fb920a9ba35987ab",
+      "bytes": 31202
     },
     {
       "path": "images/v16/art/unit_queen_cluck.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_queen_cluck.png",
-      "sha256": "576f827919e7bd414295e7581d5ad25673ea4b80bf6654a05233e2d1fe0ad32b",
-      "bytes": 30256
+      "sha256": "6771583f3ca1967ba40360242d4dee57af151b4e2391d60c4394c02c4d8d05df",
+      "bytes": 29242
     },
     {
       "path": "images/v16/art/unit_ram_rider.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_ram_rider.png",
-      "sha256": "5b698d185fdf92348aa01f190ef81b379e26c54cb79c86875284075e8ff8bf1c",
-      "bytes": 31540
+      "sha256": "b7d389ae096007b1e14df685816554ee9902be903429b0e557a47c45b8493170",
+      "bytes": 30298
     },
     {
       "path": "images/v16/art/unit_rooster_balloon.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_rooster_balloon.png",
-      "sha256": "5babde5c35cdfcbd14d9e91353d5a31073baf7631c18d379878441b4b4a68f10",
-      "bytes": 28906
+      "sha256": "15a28b1eea75b599a8827f41c1f32d01e5bbe4271ff4950927df9544c26a006e",
+      "bytes": 27138
     },
     {
       "path": "images/v16/art/unit_shadow_bat.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/unit_shadow_bat.png",
-      "sha256": "7a338b026f44aae238ad596da3e2ca35daf84f5c4bdbe24a8a207e11f6779d94",
-      "bytes": 18764
+      "sha256": "7f5a392acf701420466a915b15ae235878acaf6efb2762bfcd5ecca4a5e1f84d",
+      "bytes": 17050
     },
     {
       "path": "images/v16/art/water_koi.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/water_koi.png",
-      "sha256": "9bf1d053a459450a0e357dd8c6cdefa84eb9cf137f41801de5551d9c4562edd9",
-      "bytes": 8770
+      "sha256": "e57cfce725f96fd667f2416ac5caeeb8e39ba55eaaf6ff0ffa9f95f937751a77",
+      "bytes": 9174
     },
     {
       "path": "images/v16/art/water_lotus.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/water_lotus.png",
-      "sha256": "edffac1445ff74f36acd0ce6cb177bcef4cea9591fe0fc7fc7975e5aed735165",
-      "bytes": 12596
+      "sha256": "64d64b173127601afbb0a83e31c7287d70c104c1fc2335c19b269faeb49b3de8",
+      "bytes": 12822
     },
     {
       "path": "images/v16/art/water_pond.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/water_pond.png",
-      "sha256": "ee13a58e057ae9629cdf35fddd426285929195f56a71043a430bbc0c636c3ffe",
-      "bytes": 22866
+      "sha256": "163fff71bd001a6102aba39e30198a78eb62a13d951da80ae59ff40b767fd508",
+      "bytes": 23178
     },
     {
       "path": "images/v16/art/water_reeds.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/water_reeds.png",
-      "sha256": "4e865b98ebefda43ff2f5ef53f2a27c0e4c3ff7ce64b8af0840c40f62b064979",
-      "bytes": 16080
+      "sha256": "f676d523c8914de941db52f66288f807627cbfb72716ce747f8ef846d5ebaf83",
+      "bytes": 16550
     },
     {
       "path": "images/v16/og.jpg",
@@ -1087,359 +1213,464 @@
     {
       "path": "images/v16/video/crew-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master crew (scripts/footage/capture-v16.sh)",
-      "sha256": "b1e8f00ff485489180fcb8b6bee807052d72b2d9a946775541975b64d159297c",
-      "bytes": 268916
+      "source": "master crew (scripts/footage/capture-v164.sh)",
+      "sha256": "b398b904fa6fb651cf72341ad53a8391b2bba95f3fc13fbc46969cf8faa239c6",
+      "bytes": 202957
     },
     {
       "path": "images/v16/video/crew-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master crew (scripts/footage/capture-v16.sh)",
-      "sha256": "5ad170199b119184400cb5e30df07d7043720dc2e57e2a68d060c2bfc07a3daf",
-      "bytes": 339444
+      "source": "master crew (scripts/footage/capture-v164.sh)",
+      "sha256": "5a3bbfa50d5ae490e00fe86e0adc340c5056c505a8bb6c8d58b6ed3e08e0e592",
+      "bytes": 237829
     },
     {
       "path": "images/v16/video/crew-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master crew (scripts/footage/capture-v16.sh)",
-      "sha256": "3b0091590e098d500d4286de9e4d402b003cc126c65676a0532fec8e2a35958b",
-      "bytes": 42320
+      "source": "master crew (scripts/footage/capture-v164.sh)",
+      "sha256": "ad2aa287a3384c1e774ccfa4a7c39c92adc2751a7f74fdac846664d17d4dbfd8",
+      "bytes": 42602
     },
     {
       "path": "images/v16/video/era-6-1600.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "a8ba3a9a97e4ce8f33ec9c7d42078bcd8069a87eba70ba9eb812548a9f8b822b",
-      "bytes": 842389
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "c499d432479fcc6c0560dbf425b3007c0c507fd59400bee0ddfff6a1bcb02b00",
+      "bytes": 897095
     },
     {
       "path": "images/v16/video/era-6-1600.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "06ff95a8220d100e70300aef5d47bf8d4b048103eebe96b8942572b906c45043",
-      "bytes": 1009845
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "2c02d9c4bc0aa8dbfeb30d13901e380b09a55b6119620b07ea2deb93bcb04c96",
+      "bytes": 1030585
     },
     {
       "path": "images/v16/video/era-6-1600.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "5b9ec62c39901a1a2b61946abb6e97890221bb40c3c7db54a65e56b2c80a6fcb",
-      "bytes": 141834
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "9953e711b846642cdf9ce9500848298c24d90ba99de773d4665bda680ca78fda",
+      "bytes": 146578
     },
     {
       "path": "images/v16/video/era-6-960.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "d5e5cc4dca063cdf0329b69ead6c0a38acc1c5d10026c687c4de2470823921d0",
-      "bytes": 395725
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "0b4781c8e7c0d3accc105a69dcd84957f9d3eec940c4cd33d347847e927d9b14",
+      "bytes": 417174
     },
     {
       "path": "images/v16/video/era-6-960.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "30687e7c02e9f9c446ee0a04505de746932e537e9f8afac1e0b5722d56aca774",
-      "bytes": 463746
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "813e423deaceef8e9c5cb1a453701b704ddcd145aa764cf6405decdd38eac8a2",
+      "bytes": 467263
     },
     {
       "path": "images/v16/video/era-6-960.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-6 (scripts/footage/capture-v16.sh)",
-      "sha256": "b5b4aa0d0699d45aba01d24529608344e68bfc51afce5d564ed5f925dd21f0af",
-      "bytes": 71394
+      "source": "master era-6 (scripts/footage/capture-v164.sh)",
+      "sha256": "dcd9836038e0aa4568433cfb6dd241ff4466b1037b583302c2feef816ed43b48",
+      "bytes": 72978
     },
     {
       "path": "images/v16/video/era-6-p-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-6-p (scripts/footage/capture-v16.sh)",
-      "sha256": "5c8250c60db6e368b800a75fe69faeac63032854aa8fc5ef9991528a1a594827",
-      "bytes": 490709
+      "source": "master era-6-p (scripts/footage/capture-v164.sh)",
+      "sha256": "ba0609ec3248861a2563369c6736b964a6dd2882a16802b8b1831fe8a9d924e0",
+      "bytes": 514377
     },
     {
       "path": "images/v16/video/era-6-p-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-6-p (scripts/footage/capture-v16.sh)",
-      "sha256": "fec9b8d847be1a03ef7c3c9cc73c39028a657362650658716cfae529419eab7d",
-      "bytes": 563719
+      "source": "master era-6-p (scripts/footage/capture-v164.sh)",
+      "sha256": "d98101f6664b57465621e48ca0c2e9e32da69cae13b7a4b53235e5e042957345",
+      "bytes": 566482
     },
     {
       "path": "images/v16/video/era-6-p-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-6-p (scripts/footage/capture-v16.sh)",
-      "sha256": "1d6174fec8517c0f8eb69dbe174ee7b6cf74b0e8b83fda8d2b86fe66f28cc32d",
-      "bytes": 87902
+      "source": "master era-6-p (scripts/footage/capture-v164.sh)",
+      "sha256": "995325fdd7b7c41d716646ff7bef28ad3fe20791201f393a6be014133b5191c4",
+      "bytes": 88714
     },
     {
       "path": "images/v16/video/era-7-1600.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "b33d7c291406d5a5cd37398a70acc5bc9d86898335a96f48034b9d928cd81d79",
-      "bytes": 1114119
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "c9239a9fc4fc30451a53df761215e774162ce2d14f132b4cf5b0c9e8c455bbf2",
+      "bytes": 1132961
     },
     {
       "path": "images/v16/video/era-7-1600.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "fef8ca580a8de18857c1b7ec16a087fcc5fc15a810b0947454e3338be9bc75f8",
-      "bytes": 1294019
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "6dc53e48d908cc6a3667d4b4def79b6cb4d5711823becc551415ec6259a850b4",
+      "bytes": 1300279
     },
     {
       "path": "images/v16/video/era-7-1600.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "8a88e2e2c6d803d4acb65d9375c2442f96b7c70873da28cdb0605649c293f1d7",
-      "bytes": 174190
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "25904966fe997ec070b962337058e6abfb71970e35c62434369dca48b2aaaad1",
+      "bytes": 176706
     },
     {
       "path": "images/v16/video/era-7-960.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "3ceb96a0b468f045242ba16e4ce402b676d96d3cfa8a9ebd76a44fac289ad133",
-      "bytes": 484689
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "41966fd6b0c1fbda95749c9a480741e96fd86678e1a55aa4cdee08ed352601cc",
+      "bytes": 496314
     },
     {
       "path": "images/v16/video/era-7-960.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "13afb744270656869489de3186da4a9ad603360e9fcf9b7edf7b7d327afc75a9",
-      "bytes": 563574
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "8a5237cd197fc4b4678321ed1c2c985a3dddcf21d5bb3c0eca0c3e53e9738678",
+      "bytes": 564045
     },
     {
       "path": "images/v16/video/era-7-960.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-7 (scripts/footage/capture-v16.sh)",
-      "sha256": "b8bda3a4e6ab0a1af605b7f9d8afb617176a84eeefab8d7c8520ddeb3b496f2c",
-      "bytes": 80154
+      "source": "master era-7 (scripts/footage/capture-v164.sh)",
+      "sha256": "f137647cd486112b7477f14a5ec1574a278d7abc386c1c5ddad8b216d252063a",
+      "bytes": 81304
     },
     {
       "path": "images/v16/video/era-7-p-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-7-p (scripts/footage/capture-v16.sh)",
-      "sha256": "685564e99524658f76d78e46c60f7960ff87c383ae8fe053e29ad8e0d7d87ece",
-      "bytes": 578458
+      "source": "master era-7-p (scripts/footage/capture-v164.sh)",
+      "sha256": "41523b27f245b42c575f26063b72016464667d634cc41c18caa1764bff81c60b",
+      "bytes": 611668
     },
     {
       "path": "images/v16/video/era-7-p-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-7-p (scripts/footage/capture-v16.sh)",
-      "sha256": "5a3a6c3a7557118389fe3fcf8313d7de46b371a0fd4ee50babff6521d701a2ce",
-      "bytes": 700394
+      "source": "master era-7-p (scripts/footage/capture-v164.sh)",
+      "sha256": "8d4a601f93a511c9737af55e129aedac60d3d0497c1ea076cec5cc7c71ec8be5",
+      "bytes": 724759
     },
     {
       "path": "images/v16/video/era-7-p-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-7-p (scripts/footage/capture-v16.sh)",
-      "sha256": "83812fe097e68341fef571d20683d0384b153fec3a2f7c97bfb3cf1898df8a9d",
-      "bytes": 100010
+      "source": "master era-7-p (scripts/footage/capture-v164.sh)",
+      "sha256": "e06660897d3173ea36cbae52c9f8d7fb7b5558102ed53dfde0b918d02bbe4fa1",
+      "bytes": 100520
     },
     {
       "path": "images/v16/video/era-9-1600.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "fe69590997090d7ad78b6173b2cfb0aede34e19e25f311880d311e876ecba4a0",
-      "bytes": 986053
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "56cdfbd1514e051f84515e4994d8eaec8234792b8888f6e1e6882b476cb6c117",
+      "bytes": 1043789
     },
     {
       "path": "images/v16/video/era-9-1600.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "b77eca32e12d38eaedb85bf2703823e04069515355a2826d0035c7ab29f6ccb6",
-      "bytes": 1241349
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "f684288047c24d8737426ce8d9bfbf8fb16df0cd8336b8bed019692686f959ed",
+      "bytes": 1261148
     },
     {
       "path": "images/v16/video/era-9-1600.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "48c7b98bf9e60cc93d88cbc77b839926ab860fa7bfa59041a1279cc5a671650b",
-      "bytes": 170476
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "7734e60e87a611966f90e27c27dab6a5bf015da85f77f8caa29558f70e0ac5fc",
+      "bytes": 172826
     },
     {
       "path": "images/v16/video/era-9-960.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "4e691ed6aa07124c5124fd549ff66e0febc05a2e688f6b2d529129cb58a9f7e3",
-      "bytes": 491898
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "7d7414209a3a5404c35d6fcf1b75ebee62b4793726c754acd1614946007eb2fc",
+      "bytes": 519773
     },
     {
       "path": "images/v16/video/era-9-960.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "fbb690892d7d11c7d6aaa278e55c3cd8e02b1456c6c6673d4be02bac43d203c0",
-      "bytes": 596157
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "506c159f46848579147bcc3f39131193ef1904edb020ee3b0266fb5fc005e2a6",
+      "bytes": 602454
     },
     {
       "path": "images/v16/video/era-9-960.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-9 (scripts/footage/capture-v16.sh)",
-      "sha256": "5b45f269208fd03667eff13b51b0826280e44ca68ad18ded154e42de85ea4066",
-      "bytes": 87054
+      "source": "master era-9 (scripts/footage/capture-v164.sh)",
+      "sha256": "f83cd4e00d0561cf0e8446986c699b49dd7d04e406521d1179745f11d075db4d",
+      "bytes": 88050
     },
     {
       "path": "images/v16/video/era-9-p-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master era-9-p (scripts/footage/capture-v16.sh)",
-      "sha256": "694a7b05bfdfffd8cba9b622cb4d99e5c68519a8f4601c70a8621ed6b66434ad",
-      "bytes": 587457
+      "source": "master era-9-p (scripts/footage/capture-v164.sh)",
+      "sha256": "5a5eeb4a3a43b3e5b6df6053c5fe681b213310adeddbe3e8efceba561d7dd2be",
+      "bytes": 571613
     },
     {
       "path": "images/v16/video/era-9-p-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master era-9-p (scripts/footage/capture-v16.sh)",
-      "sha256": "3394babf88bddcdbcc94e6efd8a6274f6493a07d68c67d9f2bd8159aa72891c6",
-      "bytes": 761322
+      "source": "master era-9-p (scripts/footage/capture-v164.sh)",
+      "sha256": "c2066d7514c957926fb1cc196a5b5005010f31b1121e69febd2f8378bf4383ff",
+      "bytes": 710994
     },
     {
       "path": "images/v16/video/era-9-p-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master era-9-p (scripts/footage/capture-v16.sh)",
-      "sha256": "44dff7d09e4748ed4046ec0a27e0677a33ebbe839f45aa54a0ac5489ec21d852",
-      "bytes": 96786
+      "source": "master era-9-p (scripts/footage/capture-v164.sh)",
+      "sha256": "65dc247ff1087ff69a22999c918882ed6137d96a4d1605c613c150d95cfaa7f9",
+      "bytes": 97768
     },
     {
       "path": "images/v16/video/hero-1600.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "3914bd33d02002d533dc36c2e22f6b71cb5b05052c4cf6da72d1eb8e2306646f",
-      "bytes": 1189698
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "be17bac82b91ca9cd8b906ac92424c1f54de5fe9fb963a0d2512e66c5a5c19e4",
+      "bytes": 1217751
     },
     {
       "path": "images/v16/video/hero-1600.mp4",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "3012563b71852785e5f5d79a6e218c3f47aa2d90e51248303d52cbe8083cf496",
-      "bytes": 2392602
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "6e382245d7a9a187a43be59b0e0d6e846293b0894815ff7ca3fa353b8df4b6e8",
+      "bytes": 2451532
     },
     {
       "path": "images/v16/video/hero-1600.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "e7f9659292f9406ecc03852a53e7aeaffd4dad2f04110f715b0fe513d61005b4",
-      "bytes": 134758
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "3d557480cc85e5f77133c413c6dc3aea15aa70eb9c165755dd7f24b4ac1406e0",
+      "bytes": 130914
     },
     {
       "path": "images/v16/video/hero-960.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "a07c8521a33036c00e3f0f4aa50de4ffd3203f7c03fdc9eae33b409bb483a94a",
-      "bytes": 605966
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "444c9f21621cde06fc0213dda427e773a470072b2bffd1087c9a04f7dc62840d",
+      "bytes": 611413
     },
     {
       "path": "images/v16/video/hero-960.mp4",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "3ccd62f52bfc88a1861a9188b038f485658d4ab7c09f36240dd3bea1dedc7ea0",
-      "bytes": 1585283
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "c97fe0dd2fe2a0062ac771e5c7dde6a9e8244b9d83ad3173f0dd824d7d1128aa",
+      "bytes": 1639145
     },
     {
       "path": "images/v16/video/hero-960.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master hero (scripts/footage/capture-v16.sh)",
-      "sha256": "0dede910fa02c7d39cf40cc44df1b85d65583ccbadf41b462a4d1692b891ddae",
-      "bytes": 69124
+      "source": "master hero (scripts/footage/capture-v164.sh)",
+      "sha256": "5e85aeaafda10e4026449fdce6ffd8b11a46a19cce60ce7a8d31ec273c68e4a6",
+      "bytes": 71236
     },
     {
       "path": "images/v16/video/hero-p-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master hero-p (scripts/footage/capture-v16.sh)",
-      "sha256": "5d0e86193bec331e4701ae3748c238e2119deff6ceec63fd6ccaa0107c813161",
-      "bytes": 693600
+      "source": "master hero-p (scripts/footage/capture-v164.sh)",
+      "sha256": "0ac32720e29720445922aa8be4c1b98899c1f75a0dcc8a3ef60588361d7fd27b",
+      "bytes": 677076
     },
     {
       "path": "images/v16/video/hero-p-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master hero-p (scripts/footage/capture-v16.sh)",
-      "sha256": "e44c7cc38abee64307473634919b3b09d9c49d089cbf8bafdfea15ece3f91c2a",
-      "bytes": 1760411
+      "source": "master hero-p (scripts/footage/capture-v164.sh)",
+      "sha256": "78e546bdfd35af8768dde31b25d7b840764a2b82d4664f285596a47e29d07e20",
+      "bytes": 1794900
     },
     {
       "path": "images/v16/video/hero-p-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master hero-p (scripts/footage/capture-v16.sh)",
-      "sha256": "f13213a65473ebcf7324cef4fb4c7b16253a4653770cc7f82bc924bba56fab0c",
-      "bytes": 84942
+      "source": "master hero-p (scripts/footage/capture-v164.sh)",
+      "sha256": "8400dd3c51f9630440c8bdbd59efb5a1bee1d96c7e34a41ade2df7a3b97f6e28",
+      "bytes": 87812
     },
     {
       "path": "images/v16/video/pond-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master pond (scripts/footage/capture-v16.sh)",
-      "sha256": "6148ce5744f7f4d4c2347104e74c99edc3cffffb5e6cd2f36b969da2bf70ca93",
-      "bytes": 122518
+      "source": "master pond (scripts/footage/capture-v164.sh)",
+      "sha256": "37f61ebeeb805e6ef89818052032dee46a0c7084a2a18a912a0bd436b0630751",
+      "bytes": 117342
     },
     {
       "path": "images/v16/video/pond-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master pond (scripts/footage/capture-v16.sh)",
-      "sha256": "33a0bde5d1509f4d562c8bd7dd179f7207bec4b6a79fe3d3a1558bdfc11bd34b",
-      "bytes": 149062
+      "source": "master pond (scripts/footage/capture-v164.sh)",
+      "sha256": "13ea9b628c245b4827b812a17e815e4762e198176554bcda20d9ba1fe8d61d85",
+      "bytes": 131831
     },
     {
       "path": "images/v16/video/pond-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master pond (scripts/footage/capture-v16.sh)",
-      "sha256": "96ad6aff22908d07e1dbdb7871104180c4e24fa3ef35bcc19367db42e9b5d01d",
-      "bytes": 23260
+      "source": "master pond (scripts/footage/capture-v164.sh)",
+      "sha256": "64c08feae0403788154ca3fa0af64b8dbeb36fcb94ddc91fd7c988372e7ccd14",
+      "bytes": 24504
     },
     {
       "path": "images/v16/video/raid14s-1280.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "6aacad8ec8fe52165c12ca96a6a1add6ff99e3597aae87d1d57ab51ad2691db7",
-      "bytes": 1287518
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "d45ef790fa345ea2fd09113e6b65c99fb7db03a003bb948be57eb4df2c8385ab",
+      "bytes": 1538258
     },
     {
       "path": "images/v16/video/raid14s-1280.mp4",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "faf028f3f308afa1da8a36d9051f469dc85058651cd4cca5bd29d378bcdb6b67",
-      "bytes": 2341395
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "eaa4c98d065ea72fbddbb0c4f46283b6655d99da0e642a048c3c7ef8ea6a155f",
+      "bytes": 2151622
     },
     {
       "path": "images/v16/video/raid14s-1280.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "e348d0571a8749fed2a403aa34873997e9cf70cae6446cbdbe8ff49c317c912f",
-      "bytes": 74598
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "a0aceb9e6fd07e94c6276dde2e3e6a21e0678679e09385bf443f36a33b84cecd",
+      "bytes": 74686
     },
     {
       "path": "images/v16/video/raid14s-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "8302ff8619ed96c09732e92e8a35148745a6ba06035f9e2719935ee81a4b57b0",
-      "bytes": 687888
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "f8ddf4c3d8410dbd37654d20aaa311e204bdb649bd458b69523b011e6ca34513",
+      "bytes": 775253
     },
     {
       "path": "images/v16/video/raid14s-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "c46624c5ff2d398ccc1900ef358fcb8de596f7d0d1ff3fa7838b2e010c633358",
-      "bytes": 1167589
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "cbc88995d42798e3221f76bbba364f30d20771171937c28f5ea30283af7fdf30",
+      "bytes": 1062041
     },
     {
       "path": "images/v16/video/raid14s-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master raid14s (scripts/footage/capture-v16.sh)",
-      "sha256": "ede04b688b94299fa34af6e54989e46e86fa74221567e955fb1491093ba11e25",
-      "bytes": 38938
+      "source": "master raid14s (scripts/footage/capture-v164.sh)",
+      "sha256": "25bbf79592565a0d1b8a35d9d39c99db18753909ae3622332a94d1cae4489cdd",
+      "bytes": 37936
+    },
+    {
+      "path": "images/v16/video/raid45-1280.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "e512e7029a25f0bea5ac81cdbb7507456d433a22dfc15aa05e91b3cafaa0cc39",
+      "bytes": 1679798
+    },
+    {
+      "path": "images/v16/video/raid45-1280.mp4",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "3461627e4890b9a6031ca51327b1112487a216de2a8d7e5251781520511be643",
+      "bytes": 2207266
+    },
+    {
+      "path": "images/v16/video/raid45-1280.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "4f9839f444cd2006e07833d2c240f6a9a07bc80488926535753542e0deaa573e",
+      "bytes": 108576
+    },
+    {
+      "path": "images/v16/video/raid45-720.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "83950e410135182f57d5d81c88a1f3ac30f5498de75d7d2ea3d0397b55d453c0",
+      "bytes": 829820
+    },
+    {
+      "path": "images/v16/video/raid45-720.mp4",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "1f143fbc8097615013bb7fb0f551f1eb096de46dfbfe4c444975fbde9cf96c84",
+      "bytes": 883178
+    },
+    {
+      "path": "images/v16/video/raid45-720.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master raid45 (scripts/footage/capture-v164.sh)",
+      "sha256": "a0cf4373407e9153952170a5d017bbadb0ad01b76e773b96b1acbcfc87d58996",
+      "bytes": 48000
     },
     {
       "path": "images/v16/video/shuttle-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master shuttle (scripts/footage/capture-v16.sh)",
-      "sha256": "6e5a2e516fa784c73bcf2ba5f6aa076e5946dda7c760b283975eac6a00a8e0a5",
-      "bytes": 300406
+      "source": "master shuttle (scripts/footage/capture-v164.sh)",
+      "sha256": "17d4bc3344191405073151aa2049a31f26cbad9accc026a6f1c830826644f56a",
+      "bytes": 320764
     },
     {
       "path": "images/v16/video/shuttle-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master shuttle (scripts/footage/capture-v16.sh)",
-      "sha256": "9b3a31cc45f95fdb47b14487da875b53ea5d1aff0dccb017538b752d06cd2a87",
-      "bytes": 367036
+      "source": "master shuttle (scripts/footage/capture-v164.sh)",
+      "sha256": "5292ce8e1b99dcc2a36a07f5c237c8236de2d225585f56e6d50bde57973ee54b",
+      "bytes": 390448
     },
     {
       "path": "images/v16/video/shuttle-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master shuttle (scripts/footage/capture-v16.sh)",
-      "sha256": "28fe0ea666de95cf128bfb79663c0b7577fe1417daea722b0b9f66b4233869d1",
-      "bytes": 44184
+      "source": "master shuttle (scripts/footage/capture-v164.sh)",
+      "sha256": "1dab3aebfdb7934fddbbfb5aeb37a8580522ce97d940a78afb7514fe422a7db4",
+      "bytes": 44330
+    },
+    {
+      "path": "images/v16/video/tod-golden-1600.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-golden (scripts/footage/capture-v164.sh)",
+      "sha256": "e88a461c2fd858ec9c9e93d074d683e0715c7c2cbf2149024e7e352062431f9a",
+      "bytes": 137214
+    },
+    {
+      "path": "images/v16/video/tod-golden-960.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-golden (scripts/footage/capture-v164.sh)",
+      "sha256": "ecf7c9bf34a4dc7de0a2840ceabe2ac2e8caceb3d5a6ad53039b6e26b7c52d90",
+      "bytes": 66232
+    },
+    {
+      "path": "images/v16/video/tod-golden-p-720.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-golden-p (scripts/footage/capture-v164.sh)",
+      "sha256": "4c6f4f1a7234fe675a34135047ad914aecba6415226eb946e3b7ab25b26088ea",
+      "bytes": 75734
+    },
+    {
+      "path": "images/v16/video/tod-sun-1600.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-sun (scripts/footage/capture-v164.sh)",
+      "sha256": "693163829f3bea3e4a7e7591e0ac32f7065dd8161da446205d4caff235dfa6a7",
+      "bytes": 208512
+    },
+    {
+      "path": "images/v16/video/tod-sun-960.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-sun (scripts/footage/capture-v164.sh)",
+      "sha256": "dd3d1e5e126410c91bbccbcb5f06476350159c065aa00829ddeec0ffe74fd347",
+      "bytes": 101518
+    },
+    {
+      "path": "images/v16/video/tod-sun-p-720.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-sun-p (scripts/footage/capture-v164.sh)",
+      "sha256": "126990e608dae9b1f2a2f6831c6e75ad9e25a8448d753ced9fbbab93556b9f3a",
+      "bytes": 115244
+    },
+    {
+      "path": "images/v16/video/tod-twilight-1600.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-twilight (scripts/footage/capture-v164.sh)",
+      "sha256": "8dd82bfff6cd80357c36a7ef54573b77e046174881be78fe866a75037b09f7e8",
+      "bytes": 121018
+    },
+    {
+      "path": "images/v16/video/tod-twilight-960.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-twilight (scripts/footage/capture-v164.sh)",
+      "sha256": "824129645f5ce58f5e03b2d38f04df56e975c2dfc976f036997bed7b2d09cf82",
+      "bytes": 59756
+    },
+    {
+      "path": "images/v16/video/tod-twilight-p-720.webp",
+      "kind": "in-engine-still",
+      "source": "frame 45 of master tod-twilight-p (scripts/footage/capture-v164.sh)",
+      "sha256": "6518636eb996bfeb5a893bcfac0639fa8d84e36277b530f89e09ab23d71a0484",
+      "bytes": 66738
     },
     {
       "path": "images/v16/video/trailer-1280.mp4",
@@ -1458,23 +1689,23 @@
     {
       "path": "images/v16/video/tram-720.av1.webm",
       "kind": "in-engine-footage",
-      "source": "master tram (scripts/footage/capture-v16.sh)",
-      "sha256": "17bd0e9ae225326a1e37ac730501de9dfaf42ab3ec1aec6b33b279ec449f85df",
-      "bytes": 321461
+      "source": "master tram (scripts/footage/capture-v164.sh)",
+      "sha256": "4499ae99db013f29a1b0652457befa85933079dbb5a6cf7966c72303617163f4",
+      "bytes": 316214
     },
     {
       "path": "images/v16/video/tram-720.mp4",
       "kind": "in-engine-footage",
-      "source": "master tram (scripts/footage/capture-v16.sh)",
-      "sha256": "3a77c255335fee438df34fb58dca06f932072b38e1059a0a1f0c6a6ff46ae69c",
-      "bytes": 365020
+      "source": "master tram (scripts/footage/capture-v164.sh)",
+      "sha256": "5188026862b0fbc0437c18363e76f2e977336c4e8d00ed36dc89691c58b11e4f",
+      "bytes": 363926
     },
     {
       "path": "images/v16/video/tram-720.poster.webp",
       "kind": "in-engine-footage",
-      "source": "master tram (scripts/footage/capture-v16.sh)",
-      "sha256": "48a4e6165ade7068a946e537ede65ca7f87b1a36233f4efc182cf6b043023bc2",
-      "bytes": 49644
+      "source": "master tram (scripts/footage/capture-v164.sh)",
+      "sha256": "3321d2b3bcbc8850d7aae85e73dda266097b60595a527f47c9b3cc266b1c4984",
+      "bytes": 49516
     }
   ]
 }

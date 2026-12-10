@@ -528,38 +528,137 @@
     });
   });
 
-  /* Duel: the game's combat poses on a loop --------------------------- */
+  /* Raid switch: an early and a late campaign raid --------------------- */
   (() => {
-    const stage = $('.duel-fighters');
-    if (!stage) return;
-    const fighters = $$('.fighter', stage).map(el => ({ el, poses: el.dataset.poses.split(/\s+/) }));
-    fighters.forEach(f => f.poses.forEach(p => { const img = new Image(); img.src = art(p); }));
-    const impact = document.createElement('span');
-    impact.className = 'impact';
-    stage.appendChild(impact);
-    // pass, stride, ready (hold), strike (hold) — the archer answers half a beat later.
-    const beats = [240, 240, 560, 460];
-    let visible = false;
-    let timer = 0;
-    let step = 0;
-    const set = (f, i) => { f.el.style.backgroundImage = `url(${art(f.poses[i])})`; };
-    const tick = () => {
-      timer = 0;
-      if (!visible || !motion) return;
-      const b = step % 4;
-      set(fighters[0], b);
-      set(fighters[1], (b + 2) % 4);
-      if (b === 3 || b === 1) {
-        impact.classList.remove('is-on'); void impact.offsetWidth; impact.classList.add('is-on');
-        Sound.play(b === 3 ? 'melee_hit' : 'arrow_twang', 0.22);
-      }
-      step++;
-      timer = setTimeout(tick, beats[b]);
+    const buttons = $$('[data-raid]');
+    if (!buttons.length) return;
+    const choose = (btn, focus) => {
+      const key = btn.dataset.raid;
+      buttons.forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+      if (focus) btn.focus();
+      $$('[data-raid-panel]').forEach(panel => {
+        const on = panel.dataset.raidPanel === key;
+        const video = $('video', panel);
+        if (!on) { panel.hidden = true; if (video && !video.paused) video.pause(); return; }
+        if (!panel.hidden) return;
+        panel.hidden = false;
+        panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in');
+        if (video) {
+          delete video.dataset.ended;
+          try { video.currentTime = 0; } catch (_) { /* not loaded yet */ }
+          const replay = $('[data-replay]', panel);
+          if (replay) replay.hidden = motion;
+          onScreen.add(video);
+          sync(video);
+        }
+      });
+      $$('[data-caption-track]').forEach(t => { t.hidden = t.dataset.captionTrack !== key; });
+      Sound.play('war_horn', 0.35);
+      track('raid_switch', { raid: key });
     };
-    const run = () => { if (!timer && visible && motion) tick(); };
-    if (hasIO) new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(stage);
-    onMotion(on => { if (!on) { fighters.forEach(f => set(f, 2)); } run(); });
-    if (!motion) fighters.forEach(f => set(f, 2));
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => { if (btn.getAttribute('aria-checked') !== 'true') choose(btn); });
+      btn.addEventListener('keydown', e => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        e.preventDefault();
+        choose(buttons[(i + 1) % buttons.length], true);
+      });
+    });
+  })();
+
+  /* Army: every troop, hero and siege machine on its four game poses --- */
+  (() => {
+    const root = $('[data-army]');
+    if (!root) return;
+    const unit = $('[data-army-unit]', root);
+    const arena = $('[data-army-arena]', root);
+    const strikeBtn = $('[data-army-strike]', root);
+    const impact = $('.impact', arena);
+    const nameOut = $('[data-army-name]', root);
+    const roleOut = $('[data-army-role]', root);
+    const chipsOut = $('[data-army-chips]', root);
+    const options = $$('.army-pick button', root);
+    let current = null;
+    let poseTimer = 0;
+    let striking = false;
+    let visible = false;
+    let touched = false;
+    let autoTimer = 0;
+    let poseStep = 0;
+    const preload = src => { const img = new Image(); img.src = src; };
+    // Strips: one image, four cells. Posed units (Brawler Joe, Feather Archer): four images.
+    const frame = i => {
+      if (!current) return;
+      if (current.poses) unit.style.backgroundImage = `url(${art(current.poses[i])})`;
+      else unit.style.backgroundPosition = `${[0, 33.333, 66.667, 100][i]}% 0`;
+    };
+    const march = () => {
+      clearTimeout(poseTimer);
+      poseTimer = 0;
+      if (!current || striking) return;
+      if (!current.poses) { unit.style.backgroundPosition = ''; unit.classList.toggle('is-marching', motion); return; }
+      frame(motion ? poseStep++ % 2 : 0);
+      if (motion) poseTimer = setTimeout(march, 450);
+    };
+    const strike = (auto) => {
+      if (!current || striking) return;
+      striking = true;
+      clearTimeout(poseTimer);
+      unit.classList.remove('is-marching');
+      frame(2);
+      setTimeout(() => {
+        frame(3);
+        impact.classList.remove('is-on'); void impact.offsetWidth; impact.classList.add('is-on');
+        Sound.play(current.sfx, auto ? 0.22 : 0.5, !auto);
+        if (!auto) buzz(12);
+        setTimeout(() => { striking = false; march(); }, 460);
+      }, motion ? 260 : 120);
+      if (!auto) track('army_strike', { unit: current.name });
+    };
+    const choose = (btn, focus, quiet) => {
+      options.forEach(o => { const on = o === btn; o.classList.toggle('is-active', on); o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
+      if (focus) btn.focus();
+      const poses = btn.dataset.poses ? btn.dataset.poses.split(/\s+/) : null;
+      current = { poses, strip: btn.dataset.strip, sfx: btn.dataset.sfx, name: $('span', btn).textContent };
+      if (poses) poses.forEach(p => preload(art(p)));
+      unit.classList.toggle('is-poses', Boolean(poses));
+      unit.style.backgroundPosition = '';
+      unit.style.backgroundImage = `url(${art(poses ? poses[0] : current.strip)})`;
+      unit.classList.remove('is-swap'); void unit.offsetWidth;
+      if (motion && !quiet) unit.classList.add('is-swap');
+      nameOut.textContent = current.name;
+      roleOut.textContent = btn.dataset.role;
+      chipsOut.textContent = btn.dataset.chips;
+      strikeBtn.setAttribute('aria-label', `Strike with ${current.name}`);
+      striking = false;
+      poseStep = 0;
+      march();
+      if (!quiet) { Sound.play('ui_click', 0.25); track('army_pick', { unit: current.name }); }
+    };
+    options.forEach((btn, i) => {
+      btn.addEventListener('click', () => { touched = true; choose(btn); });
+      btn.addEventListener('keydown', e => {
+        const cols = getComputedStyle(btn.parentElement.parentElement).gridTemplateColumns.split(' ').length || 1;
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        touched = true;
+        choose(options[(i + step + options.length) % options.length], true);
+      });
+    });
+    strikeBtn.addEventListener('click', e => { e.stopPropagation(); touched = true; strike(false); });
+    arena.addEventListener('click', () => { touched = true; strike(false); });
+    choose(options.find(o => o.getAttribute('aria-checked') === 'true') || options[0], false, true);
+    // While the stage is on screen and nobody has touched it, it shows off a strike now and then.
+    const auto = () => {
+      clearTimeout(autoTimer);
+      autoTimer = 0;
+      if (!visible || !motion || touched || document.hidden) return;
+      autoTimer = setTimeout(() => { strike(true); auto(); }, 2600);
+    };
+    if (hasIO) new IntersectionObserver(es => { visible = es[0].isIntersecting; auto(); }, { threshold: 0.5 }).observe(arena);
+    onMotion(() => { march(); auto(); });
+    document.addEventListener('visibilitychange', auto);
   })();
 
   /* Roster marquees ----------------------------------------------------- */
@@ -593,28 +692,34 @@
     track('result_sound', { result: f.dataset.sfx });
   }));
 
-  /* Hero outfits -------------------------------------------------------- */
+  /* Heroes: four outfits, each with its own march and ability pose ----- */
   (() => {
     const options = $$('[data-skin]');
-    const imgs = $$('[data-skin-img]');
+    const pedestals = $$('.pedestal[data-hero]');
     if (!options.length) return;
-    const names = { classic: 'classic', sunfire: 'Sunfire', frostborn: 'Frostborn', shadow: 'Shadow' };
-    const heroes = { king: 'King Joe', queen: 'Queen Cluck' };
+    const skinNames = {
+      classic: 'Classic Royal: everyone starts with it.',
+      sunfire: 'Sunfire Champion: gold plate and a flame-red plume.',
+      frostborn: 'Alpine Frostborn: ice-blue armor from the high passes.',
+      shadow: 'Midnight Shadow: dark plate for raids after sundown.',
+    };
+    const out = $('[data-skin-name]');
     const choose = (btn, focus) => {
       const skin = btn.dataset.skin;
       options.forEach(o => { const on = o === btn; o.classList.toggle('is-active', on); o.setAttribute('aria-checked', String(on)); o.tabIndex = on ? 0 : -1; });
       if (focus) btn.focus();
-      imgs.forEach((img, i) => {
-        const src = img.dataset[skin];
-        if (!src || img.getAttribute('src') === src) return;
+      if (out) out.textContent = skinNames[skin] || '';
+      pedestals.forEach((ped, i) => {
+        const img = $('[data-skin-img]', ped);
+        const src = art(ped.dataset[skin]);
+        if (!img || img.getAttribute('src') === src) return;
         img.classList.add('is-swap');
         const pre = new Image();
         pre.src = src;
         const swap = () => setTimeout(() => {
           img.src = src;
-          img.alt = skin === 'classic' ? img.alt.replace(/ in the \w+ outfit\./, ' in the classic outfit.') : `${heroes[img.dataset.skinImg]} in the ${names[skin]} outfit.`;
           img.classList.remove('is-swap');
-          const poof = img.parentElement && $('.poof', img.parentElement);
+          const poof = $('.poof', ped);
           if (poof && motion) { poof.classList.remove('is-on'); void poof.offsetWidth; poof.classList.add('is-on'); }
         }, 160 + i * 70);
         if (pre.complete) swap(); else { pre.onload = swap; pre.onerror = swap; }
@@ -630,6 +735,87 @@
         choose(options[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length], true);
       });
     });
+    // Tap a hero: windup, then the strike pose with its ability name.
+    pedestals.forEach(ped => ped.addEventListener('click', () => {
+      if (ped.classList.contains('is-striking') || ped.classList.contains('is-hit')) return;
+      ped.classList.add('is-striking');
+      buzz(14);
+      setTimeout(() => {
+        ped.classList.remove('is-striking');
+        ped.classList.add('is-hit');
+        Sound.play(ped.dataset.hero === 'queen' ? 'arrow_twang' : 'hero_ability', 0.55, true);
+        if (motion) {
+          const fx = document.createElement('span');
+          fx.className = 'burst';
+          fx.style.backgroundImage = `url(${art('fx_boom_1')})`;
+          ped.appendChild(fx);
+          setTimeout(() => fx.remove(), 720);
+        }
+        setTimeout(() => ped.classList.remove('is-hit'), 1100);
+      }, motion ? 260 : 80);
+      track('hero_ability', { hero: ped.dataset.hero });
+    }));
+  })();
+
+  /* Hours: one city in three lights ------------------------------------ */
+  (() => {
+    const section = $('#hours');
+    if (!section) return;
+    const range = $('[data-hour-range]', section);
+    const buttons = $$('[data-hour]', section).filter(b => b.tagName === 'BUTTON');
+    const names = ['Sunlit Meadow', 'Golden Hour', 'Lantern Dusk'];
+    let value = 0;
+    let touched = false;
+    let visible = false;
+    let raf = 0;
+    let hold = 0;
+    const paint = v => {
+      value = clamp(v, 0, 2);
+      section.style.setProperty('--hour', value.toFixed(3));
+      section.classList.toggle('is-night', value > 1.5);
+      range.value = String(Math.round(value * 100));
+      const near = Math.round(value);
+      range.setAttribute('aria-valuetext', names[near]);
+      buttons.forEach((b, i) => { const on = i === near; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+    };
+    const glide = (to, ms, done) => {
+      cancelAnimationFrame(raf);
+      const from = value;
+      if (!motion || ms <= 0) { paint(to); if (done) done(); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const t = clamp((now - t0) / ms);
+        paint(from + (to - from) * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2));
+        if (t < 1) raf = requestAnimationFrame(step); else if (done) done();
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const stopAuto = () => { touched = true; clearTimeout(hold); hold = 0; cancelAnimationFrame(raf); };
+    // Until the visitor takes over, the day plays itself: noon, golden hour, lantern dusk, noon.
+    const auto = () => {
+      clearTimeout(hold);
+      hold = 0;
+      if (touched || !visible || !motion || document.hidden) return;
+      hold = setTimeout(() => {
+        const next = (Math.round(value) + 1) % 3;
+        glide(next, next === 0 ? 1600 : 2200, auto);
+      }, 1800);
+    };
+    range.addEventListener('input', () => { stopAuto(); paint(Number(range.value) / 100); });
+    range.addEventListener('change', () => track('hour_slide', { hour: names[Math.round(value)] }));
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => { stopAuto(); glide(i, 900); Sound.play('ui_click', 0.25); track('hour_pick', { hour: names[i] }); });
+      btn.addEventListener('keydown', e => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        e.preventDefault();
+        const j = (i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) + 3) % 3;
+        stopAuto(); glide(j, 700); buttons[j].focus();
+      });
+    });
+    paint(0);
+    if (hasIO) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) auto(); else { clearTimeout(hold); hold = 0; } }, { threshold: 0.45 }).observe($('.hours-board', section));
+    onMotion(auto);
+    document.addEventListener('visibilitychange', auto);
   })();
 
   /* Koi pond: the game's pond, koi and lily art, drawn live ------------ */
@@ -871,7 +1057,7 @@
   /* Scroll reveal ------------------------------------------------------- */
   if (hasIO && motion) {
     // Cards inside a phone swipe rail are already in place when they slide in.
-    const targets = $$('main section:not(.hero):not(.eras) .section-head, .postcard, .hen, .knock-card, .duel, .roster-title, .figurine, .device, .promises li, .mode, .campaign, .update, .faq details, .hero-card, .pond-play');
+    const targets = $$('main section:not(.hero):not(.eras) .section-head, .postcard, .hen, .knock-card, .army, .roster-title, .hours-view, .figurine, .device, .promises li, .mode, .campaign, .update, .faq details, .hero-card, .pond-play');
     const groups = new Map();
     targets.filter(el => !(phone.matches && el.closest('[data-rail]'))).forEach(el => {
       const key = el.parentElement;

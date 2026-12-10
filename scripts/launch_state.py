@@ -9,13 +9,18 @@ marker comments, for example
 and the text for each marker comes from COPY below, for one of three states:
 
     review   The App Store sells the old 1.9; 15.2 is waiting for App Review;
-             16.0 is in testing. (The site as of 2026-12-10.)
+             16.0 is in testing. (The site until the afternoon of 2026-12-10.)
+    mac      The Mac App Store sells the new look ({mac}, 15.2); on iPhone and
+             iPad the App Store still sells {store} (1.9); {testing} is in testing.
+             (From 2026-12-10: Apple approved 15.2 for Mac; the iOS 15.2
+             submission was withdrawn in favor of a later version.)
     live     The App Store sells the new look (15.x); 16.0 is still in testing.
     current  The App Store sells 16.0 or later: everything on the page is live.
 
 Usage
     python3 scripts/launch_state.py                 # check: the pages match release.json
-    python3 scripts/launch_state.py --apply --state live --store 15.2
+    python3 scripts/launch_state.py --apply --state mac --store 1.9 --mac 15.2 --testing 16.4
+    python3 scripts/launch_state.py --apply --state live --store 16.4
     python3 scripts/launch_state.py --apply --state current --store 16.0
 
 --apply rewrites every marker block in index.html and press.html, the
@@ -47,7 +52,7 @@ def state_p(cls: str, text: str) -> str:
 
 
 NEW_LOOK = "with the miniature villages, raid reports and free practice"
-V16 = "adds the walking flock, breakable buildings and the koi pond"
+V16 = "adds the walking flock, a fully animated army, breakable buildings and the koi pond"
 
 COPY: dict[str, dict[str, str]] = {
     "review": {
@@ -58,6 +63,10 @@ COPY: dict[str, dict[str, str]] = {
         "new16": "New in {testing} · in testing",
         "new16b": "New in {testing} · in testing",
         "new16c": "New in {testing} · in testing",
+        "new16d": "New in {testing} · in testing",
+        "new16e": "New in {testing} · in testing",
+        "new16f": "New in {testing} · in testing",
+        "state164": state_p("is-test", "In testing"),
         "state14": state_p("", "Ships in {review}"),
         "state15": state_p("", "Ships in {review}"),
         "state152": state_p("is-review", "In App Review"),
@@ -71,6 +80,31 @@ COPY: dict[str, dict[str, str]] = {
         "Joe Town {testing}, shown in this kit, is in testing. Both arrive as free updates to the same app.",
         "press-facts": "On the App Store: Joe Town {store}. In App Review: {review}. In testing: {testing}.",
     },
+    "mac": {
+        "hero-chip": "New look · Joe Town {mac} is on the Mac App Store",
+        "status": li("live", "On the Mac App Store:", f"Joe Town {{mac}}, {NEW_LOOK}.")
+        + li("review", "On iPhone and iPad:", "Joe Town {store}, the original pixel-art town, for now. The new look reaches them as a free update.")
+        + li("test", "In testing:", f"Joe Town {{testing}} {V16}."),
+        "new16": "New in {testing} · in testing",
+        "new16b": "New in {testing} · in testing",
+        "new16c": "New in {testing} · in testing",
+        "new16d": "New in {testing} · in testing",
+        "new16e": "New in {testing} · in testing",
+        "new16f": "New in {testing} · in testing",
+        "state14": state_p("", "On the Mac App Store"),
+        "state15": state_p("", "On the Mac App Store"),
+        "state152": state_p("", "On the Mac App Store"),
+        "state16": state_p("is-test", "In testing"),
+        "state164": state_p("is-test", "In testing"),
+        "faq": f"<p>On Mac, yes. The Mac App Store sells <strong>Joe Town {{mac}}</strong>, {NEW_LOOK}. "
+        "On iPhone and iPad the App Store still sells <strong>Joe Town {store}</strong>, the original pixel-art town, and the new look reaches them as a free update. "
+        f"<strong>Joe Town {{testing}}</strong>, which {V16}, is in testing. Every update arrives in the same app at no charge.</p>",
+        "cta": "$9.99 once for iPhone, iPad and Mac. Every update arrives in the same app at no charge.",
+        "footer": "Mac App Store: Joe Town {mac} · iPhone and iPad: {store} · In testing: {testing}",
+        "press-status": f"<strong>Release status.</strong> The Mac App Store sells Joe Town {{mac}}, {NEW_LOOK}. On iPhone and iPad the App Store sells Joe Town {{store}}, the original pixel-art town. "
+        "Joe Town {testing}, shown in this kit, is in testing. Every update arrives free in the same app.",
+        "press-facts": "Mac App Store: Joe Town {mac}. iPhone and iPad: {store}. In testing: {testing}.",
+    },
     "live": {
         "hero-chip": "New look · Joe Town {store} is on the App Store",
         "status": li("live", "On the App Store today:", f"Joe Town {{store}}, {NEW_LOOK}.")
@@ -79,6 +113,10 @@ COPY: dict[str, dict[str, str]] = {
         "new16": "New in {testing} · in testing",
         "new16b": "New in {testing} · in testing",
         "new16c": "New in {testing} · in testing",
+        "new16d": "New in {testing} · in testing",
+        "new16e": "New in {testing} · in testing",
+        "new16f": "New in {testing} · in testing",
+        "state164": state_p("is-test", "In testing"),
         "state14": state_p("", "On the App Store"),
         "state15": state_p("", "On the App Store"),
         "state152": state_p("", "On the App Store"),
@@ -96,9 +134,13 @@ COPY: dict[str, dict[str, str]] = {
         "status": li("live", "On the App Store today:", f"Joe Town {{store}}, which {V16}.")
         + li("live", "Already own Joe Town?", "It’s a free update to the same app.")
         + li("live", "New to Joe Town?", "One purchase covers iPhone, iPad and Mac."),
-        "new16": "New in 16.0",
-        "new16b": "New in 16.0",
-        "new16c": "New in 16.0",
+        "new16": "New in 16",
+        "new16b": "New in 16",
+        "new16c": "New in 16",
+        "new16d": "New in 16",
+        "new16e": "New in 16",
+        "new16f": "New in 16",
+        "state164": state_p("", "On the App Store"),
         "state14": state_p("", "On the App Store"),
         "state15": state_p("", "On the App Store"),
         "state152": state_p("", "On the App Store"),
@@ -119,7 +161,8 @@ def load_release() -> dict:
 
 def expected(release: dict) -> dict[str, str]:
     table = COPY[release["state"]]
-    values = {"store": release["app_store_version"], "review": release.get("in_review", ""), "testing": release.get("in_testing", "")}
+    values = {"store": release["app_store_version"], "review": release.get("in_review", ""), "testing": release.get("in_testing", ""),
+              "mac": release.get("mac_store_version", "")}
     return {k: v.format(**values) for k, v in table.items()}
 
 
@@ -167,7 +210,8 @@ def main() -> int:
     parser.add_argument("--state", choices=sorted(COPY), help="release state to apply")
     parser.add_argument("--store", help="the version the App Store sells, e.g. 15.2")
     parser.add_argument("--review", help="version in App Review (state review)")
-    parser.add_argument("--testing", help="version in testing (states review, live)")
+    parser.add_argument("--testing", help="version in testing (states review, mac, live)")
+    parser.add_argument("--mac", help="the version the Mac App Store sells (state mac)")
     args = parser.parse_args()
 
     if not args.apply:
@@ -187,8 +231,12 @@ def main() -> int:
         release["in_review"] = args.review
     if args.testing is not None:
         release["in_testing"] = args.testing
+    if args.mac is not None:
+        release["mac_store_version"] = args.mac
     if release["state"] != "review":
         release.pop("in_review", None)
+    if release["state"] != "mac":
+        release.pop("mac_store_version", None)
     want = expected(release)
     seen: set[str] = set()
     for page in PAGES:

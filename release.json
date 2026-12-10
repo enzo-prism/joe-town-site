@@ -1,6 +1,6 @@
 {
-  "state": "review",
+  "state": "mac",
   "app_store_version": "1.9",
-  "in_review": "15.2",
-  "in_testing": "16.0"
+  "in_testing": "16.4",
+  "mac_store_version": "15.2"
 }
