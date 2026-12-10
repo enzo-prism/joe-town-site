@@ -1,6 +1,8 @@
+diff --git a/Sources/GameQA/VillageSnapshotQA.swift b/Sources/GameQA/VillageSnapshotQA.swift
+index 865c811..a8ec994 100644
 --- a/Sources/GameQA/VillageSnapshotQA.swift
 +++ b/Sources/GameQA/VillageSnapshotQA.swift
-@@ -6,6 +6,7 @@
+@@ -6,6 +6,7 @@ import GamePersistence
  import GameRenderer
  import SpriteKit
  import SwiftUI
@@ -8,7 +10,7 @@
  
  /// Non-shipping offscreen visual QA snapshot generator for Joe Town 3.0 Village & Live Battle.
  /// Linked ONLY by `CavernCrownApp` (SwiftPM dev tool) — never by shipping App Store targets.
-@@ -42,6 +43,7 @@
+@@ -42,6 +43,7 @@ public enum VillageSnapshotQA {
          if isGolden {
              engine.state.daylightTheme = .goldenDusk
          }
@@ -16,9 +18,35 @@
  
          if thLevel > 1 {
              // Showcase upgraded village at requested TH level
-@@ -100,36 +102,53 @@
+@@ -54,13 +56,14 @@ public enum VillageSnapshotQA {
+                 (.airFlak, 14, 19), (.laboratory, 9, 17), (.flockHall, 23, 18),
+                 (.goldVault, 11, 18), (.cornSilo, 23, 14)
+             ]
+-            if thLevel >= 9 {
++            if thLevel >= 9 && !arguments.contains("--same") {
+                 extras += [
+                     (.xbow, 13, 14), (.sunbeamTower, 21, 17),
+                     (.kingJoeAltar, 10, 13), (.queenCluckAltar, 23, 11),
+                     (.relicTank, 10, 21), (.goldenRoosterStatue, 17, 23)
+                 ]
+             }
++            if arguments.contains("--plain") { extras = [] }
+             for (kind, x, y) in extras {
+                 if engine.canOccupy(footprint: kind.footprint, at: VillageTile(x: x, y: y), ignoringBuildingID: nil) {
+                     engine.state.buildings.append(VillageBuilding(
+@@ -72,6 +75,7 @@ public enum VillageSnapshotQA {
+                     engine.state.nextBuildingID += 1
                  }
              }
++            if !arguments.contains("--plain") && !arguments.contains("--nowalls") {
+             // Add a neat connected wall ring around the core so 16-bitmask walls are visually tested!
+             for x in 12...23 {
+                 for y in [12, 22] {
+@@ -99,37 +103,55 @@ public enum VillageSnapshotQA {
+                     }
+                 }
+             }
++            }
              // Start an active upgrade so Builder Joe + scaffolding + countdown show in the still!
 -            if let cIdx = engine.state.buildings.firstIndex(where: { $0.kind == .cannon }) {
 +            if !arguments.contains("--noupgrade"), let cIdx = engine.state.buildings.firstIndex(where: { $0.kind == .cannon }) {
@@ -85,7 +113,7 @@
              } else {
                  _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 4.5, y: 15.5))
                  _ = sim.submit(.deployTroop(tick: 0, kind: .chonkRooster, x: 4.5, y: 18.5))
-@@ -140,7 +159,8 @@
+@@ -140,7 +162,8 @@ public enum VillageSnapshotQA {
                  _ = sim.submit(.deployTroop(tick: 0, kind: .featherArcher, x: 3.5, y: 17.5))
                  _ = sim.submit(.deployTroop(tick: 0, kind: .featherArcher, x: 3.5, y: 20.0))
              }
@@ -95,7 +123,7 @@
              controller.activeBattleSim = sim
              let bScene = BattleScene(size: size, controller: controller)
              skView.presentScene(bScene)
-@@ -149,13 +169,41 @@
+@@ -149,13 +172,41 @@ public enum VillageSnapshotQA {
          } else {
              let vScene = VillageScene(size: size, controller: controller)
              skView.presentScene(vScene)
@@ -138,7 +166,7 @@
          // Render SKScene directly to PNG via SKView.texture(from:)
          guard let tex = skView.texture(from: skView.scene!) else {
              fputs("village-snapshot: failed to render texture\n", stderr)
-@@ -176,5 +224,67 @@
+@@ -176,5 +227,67 @@ public enum VillageSnapshotQA {
          try? FileManager.default.removeItem(at: tempDir)
          exit(0)
      }

@@ -1,43 +1,46 @@
 # Joe Town marketing site
 
-Dependency-free static website for Joe Town at https://gojoetown.com/. The December 2026 redesign is built around Joe Town 11 ("Living 3D Diorama"): a sunlit storybook page that shows the real 3D-miniature village moving. In-engine footage loops in three lighting moods, raids play with timed captions, a full-size kingdom map can be explored, and the game's own sprites, effects and (opt-in) sound make the page playable. Everything is captured from the game source; nothing is AI-generated.
+Dependency-free static website for Joe Town at https://gojoetown.com/. The December 10, 2026 redesign is current to **Joe Town 16.0**: the wooden-miniature town that grows from a timber farm into a streetcar city and an orbital station, the working village, the walking flock, breakable buildings and the koi pond. The page shows real in-engine footage and lets visitors play with the game's own sprites, effects and (opt-in) sounds. Nothing is AI-generated. Design rules are in `DESIGN.md`.
 
 ## Develop and validate
 
 ```sh
 python3 -m http.server 8137
 python3 scripts/validate_site.py
-python3 scripts/launch_state.py   # checks the prebuilt launch-day copy still applies
+python3 scripts/launch_state.py      # release copy matches release.json
 git diff --check
 ```
 
-The validator checks local references (including `<source>`, `data-poster` and `data-art`), image dimensions and alt text, duplicate IDs, broken fragments, the single GA4 installation, qualified tracking language, release-status honesty driven by `release.json` on all three pages, the launch-day swap still applying, banned third-party game terms, v11 and audio hashes against `docs/V11_ASSET_PROVENANCE.json`, unreferenced deployed files, that every sound cue exists, video attributes (decorative clips `muted playsinline preload="none"`, never `autoplay`), per-clip byte budgets, a 1.5 MB first-view budget (fonts excluded), CSS asset targets and JavaScript syntax (`node --check`). GitHub Actions runs it on pull requests and main.
+The validator checks every local reference (including `<source>`, `srcset` and inline `style="…url()"`), image aspect ratios and alt text, duplicate IDs, broken fragments, the single GA4 installation, qualified tracking language, that release claims appear only inside `rel:` markers and match `release.json`, stale v11 wording, banned third-party game terms, SHA-256 of every shipped image, clip and sound against `docs/V16_ASSET_PROVENANCE.json`, unreferenced files, that every sound cue exists, video attributes (decorative clips `muted playsinline preload="none"`, never `autoplay`), per-clip byte budgets, a 2.2 MB desktop first-view budget (fonts excluded), CSS asset targets and JavaScript syntax. GitHub Actions runs it on pull requests and main.
 
-Also check in a browser at about 375–390 px and 1440 px: navigation disclosure, hero video and light switch, parallax, growth/raid tabs and battle captions, the kingdom map (drag, pinch, zoom buttons, keyboard, hotspots), the cannon (aim and fire), upgrade flips, spell hover effects, hero skins, the sound toggle, the trailer dialog, the motion toggle, reduced motion and the no-JavaScript fallback. `python3 -m http.server` does not answer HTTP range requests, so test Safari video against the Vercel preview.
+Also check in a browser at 375×667, 390×844 and 1440×900: header and mobile menu, hero loop and walkers, the eras scroll (farm → city → orbit, tabs, fits the phone screen), postcards, flock costume switch and pecks, raid captions and replay, knock-down cards, the duel, figurines, the pond ripples, hero skins, sound toggle, trailer dialog, motion toggle (persists on reload), reduced motion and no JavaScript. `python3 -m http.server` handles video range requests poorly, so judge Safari video on the Vercel preview.
 
 ## Page and assets
 
-- `index.html`: hero (in-engine video loop in three lighting moods, pointer parallax, trailer button), release status strip, village growth clips (Throne Hall 1/5/10), upgrade flips with dust and fireworks, the explorable kingdom map, the aiming cannon, raid theater (five battle clips with timed captions, biome-tinted backdrop, replay), troops/spells/siege with spell effects, heroes and skins, modes, village life, platforms, FAQ, closing CTA, trailer dialog, VideoGame + FAQPage structured data.
-- `press.html`: press kit (fact sheet, trailer, screenshots, logo and icon, contact). No analytics.
-- `css/style.css`: the storybook design system (see `DESIGN.md`), responsive layouts, motion layer, section edges, scroll-driven reveals, no-JS fallbacks, privacy and press styles.
-- `js/main.js`: progressive enhancement only — clip playback (on screen, wanted and allowed only), captions, parallax, map pan/zoom/hotspots, cannon aim and fire, effect sprites, coin bursts, opt-in sound, trailer dialog, accessible radio groups and tabs, one page-level motion preference, GA4 events (`app_store_click`, `light_switch`, `hero_skin`, `upgrade_preview`, `sound_toggle`, `cannon_fire`, `map_zoom`, `map_spot`, `trailer_open`).
-- `images/v11/video/`: in-engine footage. Each clip is AV1 WebM plus H.264 MP4 at two widths with a WebP poster (the first frame); the page picks a width with `<source media>`. The trailer lives here too.
-- `images/v11/map/`: the full kingdom render at 2000 and 4000 px. `images/v11/art/`: trimmed game sprites, including the `fx_*`/`vfx_*` effect frames. `images/icons.svg`: the site's UI icon sprite.
-- `audio/`: the game's own sound effects and two music excerpts, loaded only after a visitor turns sound on.
-- `images/v11/og.jpg`: 1200×630 editorial social card.
-- `release.json` + `scripts/launch_state.py`: the release state the validator enforces, and the prebuilt launch-day copy swap (`--apply --version 11.0`). Not deployed.
-- `scripts/footage/`: how the footage is made — `VillageSnapshotQA-capture.patch` (QA-harness-only capture flags for the game repo), `cap.sh` (deterministic frames → master) and `enc.sh` (master → site clips and posters).
-- `docs/V11_ASSET_PROVENANCE.json`: source commit, lighting-fix note, capture commands, encodes, audio provenance and SHA-256 of every v11 and audio asset.
-- `docs/WEBSITE_V11_2026_12_09.md` and `docs/WEBSITE_V12_MOTION_2026_12_09.md`: release records and checks.
-- `docs/archive/`: earlier design contracts, provenance and release records (historical, not current truth).
-- `art/`: the earlier Blender hero source (historical; not deployed and no longer used by the page).
+- `index.html`: the page (sections listed in `DESIGN.md`), trailer dialog, VideoGame + FAQPage structured data, release markers.
+- `press.html`: press kit (release status, fact sheet, what's new, trailer, screenshots, downloadable game art, app icon, contact). No analytics.
+- `privacy.html`: game vs website data. No analytics.
+- `css/style.css`: the toy-box design system, layouts, motion, no-JS fallbacks, sub-page styles.
+- `js/main.js`: progressive enhancement only: motion preference, sound beds and cues, header and nav, clip playback, raid captions, eras scroll morph, walkers, flock, knock-down, duel, marquees, figurines, hero skins, koi pond canvas, trailer dialog, reveals, GA4 events (`app_store_click`, `era_tab`, `flock_costume`, `flock_tap`, `hero_skin`, `knock_down`, `motion_toggle`, `pond_tap`, `raid_replay`, `result_sound`, `sound_toggle`, `trailer_open`).
+- `images/v16/video/`: in-engine clips (AV1 WebM + H.264 MP4 + WebP poster; widths picked with `<source media>`), the 36 s trailer and its poster.
+- `images/v16/art/`: game sprites, walk strips (`motion_*`), duel poses, ruins and `fx_*` effect frames. `images/v16/shots/`: App Store screenshots for the device frames. `images/v16/og.jpg`: 1200×630 social card. `images/icons.svg`: UI icons.
+- `audio/`: the game's sound effects and two music excerpts, loaded only after a visitor turns sound on.
+- `release.json` + `scripts/launch_state.py`: release state and all release copy (not deployed).
+- `scripts/provenance.py`: rewrites `docs/V16_ASSET_PROVENANCE.json` after any asset change.
+- `scripts/footage/`: how the media is made: `VillageSnapshotQA-capture.patch` (QA-harness capture flags for the game repo), `cap.sh` (deterministic frames → master), `capture-v16.sh` (every shot), `enc.sh` and `encode-v16.sh` (masters → site clips), `trailer/` (cards, social card and trailer cut).
+- `docs/WEBSITE_V16_2026_12_10.md`: this release's record, checks and deploy receipts. `docs/archive/`: earlier design contracts, provenance and release records (historical). `art/`: the old v11 Blender hero source (historical, not deployed).
 
-## Product truth — December 9, 2026
+## Product truth — December 10, 2026
 
-- **App Store today: Joe Town 1.9** (iOS and macOS READY_FOR_SALE, $9.99 US, one purchase for iPhone, iPad and Mac, iOS/iPadOS 17+, macOS 14+). Structured data stays at `softwareVersion` 1.9.
-- **Joe Town 11 is in TestFlight** (iOS build 65, macOS build 66, game commit `6d77777`). No 11.0 App Store version exists yet. The page says so in the hero badge, status strip, FAQ and footer, and the press kit says so too. When Apple shows 11 as Ready for Sale, run `python3 scripts/launch_state.py --apply --version <version>`, validate, and ship: it rewrites every release sentence and `softwareVersion` together and flips `release.json`.
-- The game has no ads, no in-app purchases, no accounts and no gameplay tracking; it plays offline. Optional Game Center goes through Apple. Towns move between devices by manual `.joetown` transfer, not automatic sync.
-- Joe Town uses familiar base-building genre mechanics. The site deliberately uses only Joe Town's own names (Throne Hall, King Joe, Queen Cluck, Corn, Relics…); the validator rejects other games' names and trademarks.
+- **App Store today: Joe Town 1.9** ($9.99 US once, one purchase for iPhone, iPad and Mac; iOS/iPadOS 17+, macOS 14+). Structured data `softwareVersion` is 1.9.
+- **Joe Town 15.2** (iOS build 77, macOS build 78) is in App Review with automatic release. It ships the wooden-miniature towns (14.0), the working village (15.0) and raid reports with free Practice this raid (15.1/15.2).
+- **Joe Town 16.0** (TestFlight builds 79/80, game rev `12dac4a`) adds flock walk strips and orbit costumes, combat poses, building damage with 12 ruins, and the koi pond. The site tags those features "New in 16.0 · in testing".
+- Release flips are one command each, only after Apple shows the version Ready for Sale:
+  - 15.2 live: `python3 scripts/launch_state.py --apply --state live --store 15.2`
+  - 16.x live: `python3 scripts/launch_state.py --apply --state current --store 16.0`
+  then `python3 scripts/validate_site.py`, commit, push main and prod.
+- The game has no ads, no in-app purchases, no accounts and no gameplay tracking; core play works offline. Optional Game Center goes through Apple. Towns move between devices by manual `.joetown` transfer, not automatic sync.
+- Only Joe Town's own names (Throne Hall, King Joe, Queen Cluck, Brawler Joe, Feather Archer…); the validator rejects other games' names and trademarks.
 
 ## Production
 

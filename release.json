@@ -1,5 +1,6 @@
 {
-  "joe_town_11": "testflight",
+  "state": "review",
   "app_store_version": "1.9",
-  "note": "Flip with scripts/launch_state.py once Joe Town 11 is READY_FOR_SALE on the App Store. The validator reads this file."
+  "in_review": "15.2",
+  "in_testing": "16.0"
 }

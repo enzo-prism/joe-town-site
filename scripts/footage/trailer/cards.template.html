@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900;1000&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:transparent;font-family:Nunito,sans-serif;color:#2a1d12}
+.card{position:relative;width:1280px;height:720px;overflow:hidden;margin-bottom:10px}
+.cap{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:16px;padding:16px 30px 18px 20px;border-radius:999px;background:rgba(255,250,240,.96);box-shadow:0 5px 0 rgba(141,90,43,.45),0 20px 40px -12px rgba(0,0,0,.45);font-weight:1000;font-size:44px;letter-spacing:-.02em;line-height:1}
+.cap img{height:58px;width:auto}
+.cap .tag{font-size:18px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8d5a2b;display:block;margin-bottom:6px}
+.cap.dark{background:rgba(34,26,47,.92);color:#fff6e6;box-shadow:0 5px 0 #120d18,0 20px 40px -12px rgba(0,0,0,.6)}
+.cap.dark .tag{color:#ffc93c}
+.scrim{position:absolute;inset:0;background:radial-gradient(90% 90% at 30% 50%,rgba(255,246,230,.94),rgba(255,246,230,.75) 45%,rgba(255,246,230,0) 75%)}
+.title{position:absolute;left:90px;top:150px}
+.title .row{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.title .row img{width:110px;height:110px;border-radius:26px;box-shadow:0 6px 0 rgba(94,58,28,.35)}
+.title .row b{font-size:64px;font-weight:1000;letter-spacing:-.03em}
+.title h1{font-size:118px;line-height:.9;letter-spacing:-.045em;font-weight:1000}
+.title h1 em{font-style:normal;color:#e8604c;text-shadow:0 6px 0 #b63f2f}
+.badge{position:absolute;right:40px;top:36px;padding:9px 18px;border-radius:999px;background:rgba(42,29,18,.78);color:#fff6e6;font-weight:900;font-size:20px}
+.end{background:radial-gradient(80% 70% at 50% 0%,rgba(43,54,132,.9),rgba(15,21,51,.96) 70%);color:#fff6e6;text-align:center}
+.end .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.end img.icon{width:150px;height:150px;border-radius:34px;margin-bottom:26px;box-shadow:0 8px 0 rgba(0,0,0,.3),0 30px 60px -10px rgba(255,201,60,.4)}
+.end h2{font-size:96px;font-weight:1000;letter-spacing:-.045em;line-height:1}
+.end p{font-size:32px;font-weight:900;margin-top:16px}
+.end .fine{font-size:22px;font-weight:800;opacity:.7;margin-top:30px}
+.end .chip{display:inline-block;margin-top:26px;padding:14px 30px;border-radius:20px;background:linear-gradient(180deg,#ffe18a,#ffc93c 46%);color:#2a1d12;font-size:30px;font-weight:1000;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 6px 0 #d9931c}
+.walk{position:absolute;bottom:30px;width:130px;height:130px;background-size:400% 100%;background-repeat:no-repeat}
+/* OG */
+.og{width:1200px;height:630px;background:linear-gradient(180deg,#8fd3ff 0%,#cdeeff 55%,#fff6e6 100%)}
+.og .copy{position:absolute;left:64px;top:54px;width:560px}
+.og .copy .row{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.og .copy .row img{width:84px;height:84px;border-radius:20px;box-shadow:0 5px 0 rgba(94,58,28,.3)}
+.og .copy .row b{font-size:46px;font-weight:1000;letter-spacing:-.03em}
+.og h1{font-size:88px;line-height:.9;letter-spacing:-.045em;font-weight:1000}
+.og h1 em{font-style:normal;color:#e8604c;text-shadow:0 5px 0 #b63f2f}
+.og .sub{margin-top:20px;font-size:26px;font-weight:900;color:#5b4633}
+.og .bd{position:absolute;width:470px;height:264px;border-radius:22px;border:7px solid #fffaf0;box-shadow:0 0 0 2px rgba(141,90,43,.25),0 9px 0 #c98a4b,0 30px 40px -20px rgba(42,29,18,.6);background-size:cover;background-position:center}
+.og .b1{left:620px;top:40px;rotate:-4deg}
+.og .b2{left:690px;top:200px;rotate:3deg}
+.og .b3{left:640px;top:360px;rotate:-2deg}
+.og .sp{position:absolute;bottom:6px;width:132px;height:132px;background-size:400% 100%;filter:drop-shadow(0 10px 8px rgba(42,29,18,.35))}
+.og .king{position:absolute;left:1010px;top:400px;width:180px;filter:drop-shadow(0 12px 10px rgba(42,29,18,.4))}
+</style></head><body>
+<div class="card" id="cap-farm"><div class="cap"><div><span class="tag">Throne Hall 1–6</span>Start with a timber farm.</div></div><span class="badge">In-engine · Joe Town 16 (in testing)</span></div>
+<div class="card" id="cap-city"><div class="cap"><div><span class="tag">Throne Hall 7–8</span>Grow a streetcar city.</div></div></div>
+<div class="card" id="cap-orbit"><div class="cap"><div><span class="tag">Throne Hall 9+</span>Reach orbit.</div></div></div>
+<div class="card" id="cap-crew"><div class="cap"><img src="SITE/images/v16/art/detail_timber_crew.webp"><div><span class="tag">The working village</span>Everyone has somewhere to be.</div></div></div>
+<div class="card" id="cap-tram"><div class="cap"><img src="SITE/images/v16/art/detail_tram.webp"><div>The streetcar runs its rails.</div></div></div>
+<div class="card" id="cap-raid1"><div class="cap dark"><img src="SITE/images/v16/art/unit_king_joe.webp"><div><span class="tag">Raid</span>Scout a rival. Send in the flock.</div></div></div>
+<div class="card" id="cap-raid2"><div class="cap dark"><img src="SITE/images/v16/art/ruin_mill.webp"><div><span class="tag">New in 16.0</span>Everything breaks the way it was built.</div></div></div>
+<div class="card" id="cap-pond"><div class="cap"><img src="SITE/images/v16/art/water_koi.webp"><div><span class="tag">New in 16.0</span>Koi in the pond. Tap the water.</div></div></div>
+<div class="card" id="cap-shuttle"><div class="cap"><img src="SITE/images/v16/art/district_shuttle.webp"><div>Take your flock to orbit.</div></div></div>
+<div class="card" id="title"><div class="scrim"></div><div class="title"><div class="row"><img src="SITE/images/v16/app-icon-512.webp"><b>Joe Town</b></div><h1>From watermill<br>to <em>orbit</em>.</h1></div><span class="badge">In-engine · Joe Town 16 (in testing)</span></div>
+<div class="card end" id="end"><div class="in"><img class="icon" src="SITE/images/v16/app-icon-512.webp"><h2>Joe Town</h2><p>iPhone · iPad · Mac</p><span class="chip">$9.99 once · No ads · No in-app purchases</span><p class="fine">gojoetown.com</p></div>
+<span class="walk" style="left:120px;background-image:url(SITE/images/v16/art/motion_orbit_baker.webp)"></span>
+<span class="walk" style="left:260px;background-image:url(SITE/images/v16/art/motion_orbit_chick.webp);background-position:33.33% 0"></span>
+<span class="walk" style="right:250px;transform:scaleX(-1);background-image:url(SITE/images/v16/art/motion_orbit_farmer.webp);background-position:66.66% 0"></span>
+<span class="walk" style="right:110px;transform:scaleX(-1);background-image:url(SITE/images/v16/art/motion_orbit_scholar.webp)"></span></div>
+<div class="card og" id="og">
+<div class="bd b1" style="background-image:url(SITE/images/v16/video/era-6-960.poster.webp)"></div>
+<div class="bd b2" style="background-image:url(SITE/images/v16/video/era-7-960.poster.webp)"></div>
+<div class="bd b3" style="background-image:url(SITE/images/v16/video/era-9-960.poster.webp)"></div>
+<div class="copy"><div class="row"><img src="SITE/images/v16/app-icon-512.webp"><b>Joe Town</b></div><h1>From watermill<br>to <em>orbit</em>.</h1><p class="sub">Build a chicken town. Raid your rivals.<br>iPhone, iPad &amp; Mac.</p></div>
+<span class="sp" style="left:40px;background-image:url(SITE/images/v16/art/motion_baker.webp)"></span>
+<span class="sp" style="left:160px;background-image:url(SITE/images/v16/art/motion_chick.webp);background-position:33.33% 0"></span>
+<img class="king" src="SITE/images/v16/art/unit_king_joe.webp">
+</div>
+</body></html>

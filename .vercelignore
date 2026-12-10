@@ -11,7 +11,7 @@ scripts/
 .github/
 .gitignore
 
-# Root-level editable Blender source (anchored so images/v11/art/ still ships).
+# Root-level editable Blender source (anchored so images/v16/art/ still ships).
 /art/
 
 # Not deployed: release state is read by scripts/validate_site.py and scripts/launch_state.py.

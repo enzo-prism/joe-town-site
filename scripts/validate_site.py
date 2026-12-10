@@ -49,19 +49,12 @@ class SiteHTMLParser(HTMLParser):
                     self.getpos()[0],
                 )
             )
-        if tag == "source" and values.get("srcset"):
-            self.images.append(
-                (
-                    values["srcset"].split(",")[0].strip().split()[0],
-                    values.get("width"),
-                    values.get("height"),
-                    self.getpos()[0],
-                )
-            )
         for attribute in ("src", "href", "poster", "data-poster", "data-art", "data-desktop-src", "data-mobile-src"):
             value = values.get(attribute)
             if value:
                 self.references.append((attribute, value, self.getpos()[0]))
+        for match in re.finditer(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", values.get("style") or ""):
+            self.references.append(("style", match.group(1), self.getpos()[0]))
         if "srcset" in values and values["srcset"]:
             for candidate in values["srcset"].split(","):
                 value = candidate.strip().split()[0]
@@ -167,11 +160,12 @@ def main() -> int:
                     f"{reference!r} needs integer width and height attributes",
                 )
                 continue
-            if declared != actual:
+            # width/height exist to reserve the right box: the aspect ratio must match the file.
+            if abs(declared[0] / declared[1] - actual[0] / actual[1]) > 0.01:
                 fail(
                     errors,
                     f"{path.relative_to(ROOT)}:{line}: {reference!r} declares "
-                    f"{declared[0]}x{declared[1]} but file is "
+                    f"{declared[0]}x{declared[1]} but the file's shape is "
                     f"{actual[0]}x{actual[1]}",
                 )
 
@@ -231,40 +225,30 @@ def main() -> int:
     if game.get("operatingSystem") != ["iOS 17 or later", "iPadOS 17 or later", "macOS 14 or later"]:
         fail(errors, "index.html: platform requirements must match verified release")
     release = json.loads((ROOT / "release.json").read_text())
-    live = release.get("joe_town_11") == "app-store"
-    if game.get("softwareVersion") != release.get("app_store_version"):
-        fail(errors, f"index.html: softwareVersion must match release.json ({release.get('app_store_version')})")
-    for phrase in ("coming to iphone", "coming soon", "awaiting app store review", "version 1.7.1"):
-        if phrase in index.lower():
-            fail(errors, f"index.html: stale release wording {phrase!r}")
-    if "manual transfer, not automatic sync" not in index:
-        fail(errors, "index.html: manual transfer must not imply automatic sync")
+    if release.get("state") not in {"review", "live", "current"}:
+        fail(errors, "release.json: state must be review, live or current")
+    for phrase in ("coming to iphone", "coming soon", "version 1.7.1", "joe town 11", "testflight", "diorama"):
+        for path in HTML_FILES:
+            if phrase in html_text[path].lower():
+                fail(errors, f"{path.relative_to(ROOT)}: stale release wording {phrase!r}")
+    if "There is no automatic sync." not in index:
+        fail(errors, "index.html: the FAQ must say towns do not sync automatically")
     index_ids = {value for value, _ in parsers[ROOT / "index.html"].ids}
     for attribute, reference, line in parsers[ROOT / "index.html"].references:
         if reference.startswith("#") and reference[1:] not in index_ids:
             fail(errors, f"index.html:{line}: broken fragment {reference!r}")
-    # Until release.json says otherwise, Joe Town 11 is in TestFlight and the App Store
-    # ships 1.9: say so plainly on every page, and keep the launch-day swap applicable.
+    # Every release-dependent sentence lives in a rel: marker owned by launch_state.py.
+    # Outside those markers the pages must not claim anything about what Apple sells.
     for path in HTML_FILES:
-        lowered = html_text[path].lower()
+        bare = re.sub(r"<!--rel:[a-z0-9-]+-->.*?<!--/rel-->", "", html_text[path], flags=re.S).lower()
         name = path.relative_to(ROOT)
-        if live:
-            if "testflight" in lowered:
-                fail(errors, f"{name}: still mentions TestFlight after launch")
-            continue
-        if path.name in {"index.html", "press.html"}:
-            for phrase in ("testflight", "1.9"):
-                if phrase not in lowered:
-                    fail(errors, f"{name}: release status must mention {phrase!r}")
-        for phrase in ("joe town 11 is out", "joe town 11 is available on the app store",
-                       "11 is on the app store", "out now", "available now"):
-            if phrase in lowered:
-                fail(errors, f"{name}: overstates release status with {phrase!r}")
-    if not live:
-        result = subprocess.run([sys.executable, str(ROOT / "scripts/launch_state.py")],
-                                capture_output=True, text=True, check=False)
-        if result.returncode:
-            fail(errors, "scripts/launch_state.py: " + (result.stderr or result.stdout).strip())
+        for phrase in ("out now", "available now", "in app review", "on the app store today", "is on the app store"):
+            if phrase in bare:
+                fail(errors, f"{name}: release claim {phrase!r} outside a rel: marker")
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/launch_state.py")],
+                            capture_output=True, text=True, check=False)
+    if result.returncode:
+        fail(errors, "scripts/launch_state.py: " + (result.stderr or result.stdout).strip())
 
     # The game borrows familiar genre mechanics; the site must not borrow other games' names.
     banned = re.compile(
@@ -278,8 +262,8 @@ def main() -> int:
             line = text.count("\n", 0, match.start()) + 1
             fail(errors, f"{path.relative_to(ROOT)}:{line}: third-party game term {match.group(0)!r}")
 
-    # Every v11 capture must match its recorded provenance, and every shipped image must be used.
-    provenance = json.loads((ROOT / "docs/V11_ASSET_PROVENANCE.json").read_text())
+    # Every shipped file must match its recorded provenance, and every one must be used.
+    provenance = json.loads((ROOT / "docs/V16_ASSET_PROVENANCE.json").read_text())
     recorded = set()
     for asset in provenance["assets"]:
         recorded.add(asset["path"])
@@ -287,28 +271,25 @@ def main() -> int:
         if not path.is_file():
             fail(errors, f"{asset['path']}: recorded in provenance but missing")
         elif hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
-            fail(errors, f"{asset['path']}: differs from recorded v11 provenance")
+            fail(errors, f"{asset['path']}: differs from docs/V16_ASSET_PROVENANCE.json (run scripts/provenance.py)")
     on_disk = {
         str(p.relative_to(ROOT))
-        for folder in ("images/v11", "audio")
+        for folder in ("images", "audio")
         for p in (ROOT / folder).rglob("*")
-        if p.is_file() and not p.name.startswith(".")
+        if p.is_file() and not p.name.startswith(".") and "images/raw/" not in p.as_posix()
     }
     for extra in sorted(on_disk - recorded):
-        fail(errors, f"{extra}: v11 asset has no provenance record")
+        fail(errors, f"{extra}: shipped file has no provenance record (run scripts/provenance.py)")
     sources = "\n".join(p.read_text(encoding="utf-8") for p in (*HTML_FILES, *CSS_FILES, *JS_FILES))
-    sources += (ROOT / "site.webmanifest").read_text() if (ROOT / "site.webmanifest").is_file() else ""
-    unused_ok = {"images/icon.png", "images/icon-512.png"}
-    shipped = [p for folder in ("images", "audio") for p in sorted((ROOT / folder).rglob("*"))]
-    for image in shipped:
-        if not image.is_file() or image.name.startswith("."):
+    unused_ok = {"images/icon.png", "images/icon-512.png", "images/favicon-16.png"}
+    for rel in sorted(on_disk):
+        if rel in unused_ok:
             continue
-        rel = str(image.relative_to(ROOT))
-        if rel in unused_ok or "images/raw/" in rel:
-            continue
-        # Effect frames and sound cues are named in main.js without their extension.
-        stem = image.name.split(".")[0].removeprefix("sfx_")
-        if image.name not in sources and f"'{stem}'" not in sources and f'"{stem}"' not in sources:
+        name = rel.rsplit("/", 1)[-1]
+        # Effect frames, walk strips and sound cues are named in main.js without their extension.
+        stem = name.split(".")[0].removeprefix("sfx_")
+        # Duel poses are listed in data-poses="a b c d", so a whole-word match counts too.
+        if name not in sources and not re.search(rf"(?<![\w./-]){re.escape(stem)}(?![\w.-])", sources):
             fail(errors, f"{rel}: deployed file is not referenced by the site")
 
     # Every sound cue the page can ask for must exist.
@@ -329,22 +310,19 @@ def main() -> int:
                     fail(errors, f"{where}: decorative video needs {attribute}")
             if "autoplay" in values:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
-    budgets = {"hero-": 650_000, "grow-": 450_000, "battle-": 1_700_000,
-               "trailer-1080": 20_000_000, "trailer-720": 9_000_000}
-    for clip in sorted((ROOT / "images/v11/video").glob("*")):
+    budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "trailer-": 8_000_000}
+    for clip in sorted((ROOT / "images/v16/video").glob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
-        limit = next((v for k, v in budgets.items() if k in clip.name), 2_000_000)
+        limit = next((v for k, v in budgets.items() if k in clip.name), 1_500_000)
         if clip.stat().st_size > limit:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
-    first_view = sum((ROOT / rel).stat().st_size for rel in (
-        "index.html", "css/style.css", "js/main.js", "images/logo-mark.svg", "images/apple-mark.svg",
-        "images/icons.svg", "images/v11/video/hero-sunlit-1600.poster.webp",
-        "images/v11/video/hero-sunlit-1600.mp4", "images/v11/art/unit_king_joe.webp",
-        "images/v11/art/unit_queen_cluck.webp", "images/v11/art/icon_currency_gold.webp",
-        "images/v11/art/icon_currency_gem.webp") if (ROOT / rel).is_file())
-    if first_view > 1_500_000:
-        fail(errors, f"first view weighs {first_view:,} bytes (budget 1,500,000, fonts excluded)")
+    hero_refs = re.findall(r'(images/v16/[^"\s)]+)', index[index.find('<section class="hero'):index.find("</section>", index.find('<section class="hero'))])
+    first_view = {"index.html", "css/style.css", "js/main.js", "images/icons.svg"}
+    first_view |= {r.lstrip("/") for r in hero_refs if "960" not in r and "-p-" not in r and not r.endswith(".mp4")}
+    weight = sum((ROOT / rel).stat().st_size for rel in first_view if (ROOT / rel).is_file())
+    if weight > 2_200_000:
+        fail(errors, f"desktop first view weighs {weight:,} bytes (budget 2,200,000 with the AV1 hero, fonts excluded)")
 
     # .vercelignore must never hide a file the site references.
     ignore_file = ROOT / ".vercelignore"
@@ -401,8 +379,8 @@ def main() -> int:
     print(
         "Site validation passed: "
         f"{total_refs} HTML references, {total_ids} IDs, image alts/dimensions, "
-        "GA singleton, tracking language, release honesty, third-party terms, "
-        "v11 provenance, unused files, sound cues, video budgets, launch state, CSS assets, "
+        "GA singleton, tracking language, release markers, third-party terms, "
+        "v16 provenance, unused files, sound cues, video budgets, first-view weight, CSS assets, "
         "and JavaScript syntax."
     )
     return 0

@@ -1,48 +1,43 @@
-# Joe Town site design contract (Joe Town 11, December 2026)
+# Joe Town site design contract (Joe Town 16, December 2026)
 
 ## Idea
 
-The page is a storybook tour of a living miniature kingdom. The game's 11.0 identity is a sunlit 3D diorama of chickens, timber and gold, so the site leads with the real diorama and lets visitors play with the same things the game does: change the light, grow the Throne Hall, flip an upgrade, pick a battlefield, dress a hero. Everything shown is real footage, a render or a sprite from the game source, and the page moves the way the game does.
+Joe Town 14–16 turned the game into a town of painted wooden miniatures that changes district as the Throne Hall levels up: a timber farm, a streetcar city, an orbital station. The site is built as a toy box of that town. It leads with real in-engine footage on a "board" (a cream-bordered frame on a wooden toy base), then hands the visitor the same toys the game has: scroll the hall through three eras, dress the flock for orbit, knock a building down to its ruin, tap the koi pond, swap a hero's outfit. Everything shown is footage, a screenshot or a sprite from the game; the page moves the way the game moves.
 
 ## Visual system
 
-- **Palette:** ink `#2b1d10`, timber `#3d2817`, parchment `#fbf3df`, gold `#f7bd2c`, plus meadow greens, dusk purples and a royal accent. Sky colours are animated custom properties (`--sky-a/b/c`) driven by `body[data-light]` = `sunlit`, `golden` or `twilight`, matching the game's Sunlit Meadow, Golden Hour and Lantern Dusk.
-- **Type:** Bricolage Grotesque for chunky display headlines, Figtree for text.
-- **Shapes:** chunky beveled buttons (the gold App Store button is the primary action everywhere), rounded parchment cards with timber edges, sprites that "pop out" of frames.
-- **Imagery:** in-engine footage sits in a diorama frame, always over its own poster frame; sprites and effect frames are trimmed, unretouched game art. The social card is the only editorial composition and must stay recognisably made from game assets. Never use AI-generated imagery of the game.
-- **Icons:** `images/icons.svg` — chunky rounded-stroke symbols drawn for the site (play, sound, zoom, map, close…), coloured with `currentColor`.
-- **Edges:** grass tufts on meadow sections, a timber plank on the stone section, castle crenellations on the raid section (which takes its colour from the selected biome).
+- **Palette (`:root`):** cream `#fff6e6` paper, ink `#2a1d12`, wood `#c98a4b` (toy bases, bevels), gold `#ffc93c` (the primary action), coral `#e8604c` (accent, "orbit"), meadow `#86c548`, canal `#35b9c6`, space `#0f1533` (orbit and closing), night `#221a2f` (raid).
+- **Type:** Nunito 500–1000 (Google Fonts, OFL): heavy rounded display that matches the game's UI, readable body.
+- **Shapes:** beveled buttons with a wooden underside (`.btn`, `.btn-gold` is the App Store action everywhere), `.hud-chip` pills like the game HUD, boards with a cream border and wood base, figurines standing on round wooden bases, scalloped and crenellated section edges.
+- **Imagery:** footage always sits over its own poster; sprites are the game's exported art, unretouched. The social card and trailer cards are the only compositions, and they use only game art. Never AI-generated imagery of the game.
+- **Icons:** `images/icons.svg` (`#i-play`, `#i-pause`, `#i-sound-*`, `#i-close`, `#i-replay`, `#i-apple`), `currentColor`.
 
 ## Page order
 
-Header (with sound toggle) → hero (living diorama + light switch + trailer) → release status → village growth clips, upgrades and the explorable kingdom map → defenses (aim the cannon) → raid theater (biomes, troops, spells, siege) → heroes and skins → modes → village life → platforms and promises → FAQ → closing CTA → footer. The press kit is a separate page. Each section has one job; keep copy short and concrete.
-
-## Interaction and accessibility
-
-- Light switch and hero skins are ARIA radio groups (arrows, Home/End). Growth and biome selectors are ARIA tabs with roving focus. Upgrade cards are `aria-pressed` toggle buttons.
-- Mobile navigation (≤820 px) is an inline disclosure that closes on Escape and on resize to desktop.
-- The kingdom map is a focusable group: arrows pan, +/− zoom, 0 resets; hotspots are buttons that open a live-region card. Plain mouse-wheel scrolling always scrolls the page (only pinch or Ctrl/⌘-wheel zooms), and one finger scrolls the page until the map is zoomed in.
-- The cannon is a button: arrow keys aim it, Enter fires. The trailer is a native `<dialog>` with a close button, Escape and backdrop click.
-- Without JavaScript every panel is visible with its poster, the sunlit shot and classic skins show, and the light switch, tabs, map controls, sound and motion toggles are hidden; the trailer button is a plain link to the MP4.
-- Visible focus states, touch targets of at least 44 px, decorative images with empty alt.
+Header (nav, sound toggle, Get Joe Town) → hero (farm loop, walking flock, trailer) → release status → **eras** (sticky scroll morph farm → city → orbit with a diagonal wipe, sky to space; tabs jump) → working village postcards (timber crew, streetcar, shuttle) → **flock** (four workers walking on the game's four-pose strips, farm/orbit costume switch, tap to peck) → **raid** (stage 14 raid with timed captions and replay; knock-down toy with the 12 ruins; Brawler Joe vs Feather Archer duel loop; troop/spell/siege marquees) → practice (raid report, three result figurines with sounds, iPhone frame) → **pond** (canvas koi pond: tap for two ripples) → heroes and skins → modes (campaign islands + mode cards) → devices and promises → four-update timeline (14, 15, 15.2, 16) → FAQ → closing (space scene) → footer. Press kit and privacy are separate pages in the same system (`.sub-page`).
 
 ## Motion
 
-- **Footage first.** Clips are `muted playsinline preload="none"` and started by script only when they are on screen, their panel or light mood is active, and motion is allowed; they fade in over the poster once actually playing and pause off screen. Hero and growth clips loop seamlessly; battles play through, show "Raid replay" and restart.
-- **Ambient:** drifting clouds, stars at dusk, bobbing sprites, pointer parallax on the hero (fine pointers only), map hotspot pings.
-- **Responsive:** effects are the game's own `fx_*` frames — dust and fireworks on upgrades, dust "poofs" on hero skins, the cannon's muzzle blast, spell effects on hover, coins from the gold App Store buttons.
-- **Scroll:** native scroll-driven reveals (`animation-timeline: view()`) behind `@supports`, never scroll-jacking.
-- One visible page-level control pauses everything (clips included) and is remembered in `localStorage` (`jt-motion`). Reduced-motion and data-saver preferences start static and never fetch footage; an explicit tap on Play overrides them for that visit. Motion stops while the tab is hidden. No content depends on animation.
+- Clips are `muted playsinline preload="none"`, started by script only when on screen and motion is allowed, faded in over the poster once playing, paused off screen. Loops are seamless (cross-faded at encode); the raid plays through, then offers Replay.
+- Walks use the game's own sprite strips (`motion_*.webp`, 4 frames, `steps(3)`), with random peck pauses and turn-arounds. The duel steps through pass, stride, ready, strike with impact frames from the game (`fx_boom_1`).
+- Effects are the game's `fx_*` frames: dust on costume swaps and knock-downs, fireworks on Victory.
+- Eras: one sticky stage per section (340vh); progress drives a diagonal clip-path wipe and the sky. Without motion it is three stacked eras with tabs.
+- One page-level control pauses everything and is remembered in `localStorage` (`jt-motion`). Reduced motion and Save-Data start static and fetch no footage. No content depends on animation; without JavaScript everything is visible and JS-only controls are hidden.
 
 ## Sound
 
-Off by default and never autoplayed. The header toggle turns on the game's own audio: the felt-piano village theme near the hero and village, the battle theme over the raid section (cross-faded by what is on screen), and sound effects for taps, upgrades, spells, the cannon and tabs. The choice is not stored.
+Off by default, never autoplayed, not stored. The header toggle turns on the game's village theme (hero, eras, flock, pond, closing) cross-faded with the battle theme over the raid (`data-bed`), plus the game's sound effects on taps (clucks, collapses, rebuilds, hits, result stings, pond drops).
+
+## Interaction and accessibility
+
+- Costume switch and hero skins are ARIA radio groups (arrow keys). Knock-down cards are `aria-pressed` buttons. Era tabs scroll to their era. The trailer is a native `<dialog>` (close button, Escape, backdrop).
+- Mobile navigation (≤960 px) is a disclosure that closes on Escape and outside click. Visible focus, 44 px targets, decorative sprites have empty alt.
+- Sticky eras must fit phones from 667 px tall (iPhone SE) up; check it.
 
 ## Honesty rules
 
-- Joe Town 11 is labeled as TestFlight until an 11.x App Store version is live and verified; the App Store edition is 1.9 until then.
-- Never use other games' names, characters or trademarks, even to describe genre mechanics.
-- "No tracking" is always qualified ("No gameplay tracking"); the website itself uses GA4, which the privacy page explains.
-- Every v11 and audio asset is recorded in `docs/V11_ASSET_PROVENANCE.json`; re-render rather than retouch.
-- Battle captions describe what the clip actually shows; never promise stars, outcomes or features a clip doesn't contain.
-- Release copy changes only through `scripts/launch_state.py`, so launch day is one reviewed command.
+- Release status lives only in `<!--rel:KEY-->…<!--/rel-->` markers written by `scripts/launch_state.py` from `release.json`. Today: App Store 1.9, 15.2 in App Review, 16.0 in testing. Features from 16.0 carry a "New in 16.0 · in testing" tag until 16 is on the store.
+- Never other games' names, characters or trademarks, even for genre mechanics.
+- "No tracking" is always "No gameplay tracking"; the website uses GA4, which the privacy page explains.
+- Every shipped image, clip and sound is in `docs/V16_ASSET_PROVENANCE.json`; re-capture rather than retouch.
+- Captions and copy describe what the footage shows. Footage labels say "in-engine".

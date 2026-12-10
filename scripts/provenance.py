@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Write docs/V16_ASSET_PROVENANCE.json: where every shipped image, clip and sound came from.
+
+Run after changing any file under images/ or audio/:  python3 scripts/provenance.py
+scripts/validate_site.py fails when a shipped file is missing from the record or differs from it.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/V16_ASSET_PROVENANCE.json"
+GAME = "enzo-prism/joe-town"
+COMMIT = "803d992 (main; contains the Joe Town 16.0 source rev 12dac4a, TestFlight builds 79 iOS / 80 macOS)"
+
+HEADER = {
+    "generated": "2026-12-10",
+    "game_repository": GAME,
+    "game_source_commit": COMMIT,
+    "app_store_public_version_at_capture": "1.9 (15.2 in App Review; 16.0 in TestFlight)",
+    "footage": {
+        "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied. The patch only adds capture flags; no art, scene or gameplay code changes.",
+        "harness_flags": "--qsize WxH, --th N (Throne Hall level), --clean (no selection ring), --noupgrade (no upgrade scaffolds), --same (one fixed village layout across levels), --nowalls, --plain (meadow without decorations), --warm S (simulate S seconds before recording), --battle --stage N --strong (fixed hero army) --presteps N, --cam 'x,y,zoom[;x,y,zoom]' (eased camera), --frames N --raw FIFO --scale S (offscreen SKRenderer frames streamed to ffmpeg).",
+        "commands": "scripts/footage/capture-v16.sh (masters) then scripts/footage/encode-v16.sh (site clips).",
+        "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80. No retouching, no generated imagery.",
+    },
+    "sprites": "images/v16/art/<name>.webp is Sources/GameRenderer/Resources/VillageSprites/<name>.png at the game commit above, scaled to at most 480 px wide (Lanczos) and encoded as WebP with alpha, quality 86. motion_* files are the game's four-frame walk strips; fx_* are the game's effect frames. No retouching.",
+    "screenshots": "images/v16/shots/*.webp are the Joe Town 15.2 App Store screenshot set (in-game captures on iPhone, iPad and Mac), scaled with Lanczos and encoded as WebP quality 84.",
+    "icon": "images/v16/app-icon-512.webp, images/icon*.png, images/apple-touch-icon.png, images/favicon-*.png and favicon.ico are the game's App Store icon (AppStore/iOS/Assets.xcassets/AppIcon.appiconset/icon_1024.png) scaled with Lanczos.",
+    "social_card_and_trailer": "images/v16/og.jpg and the trailer cards are HTML compositions (scripts/footage/trailer/cards.template.html, rendered by Playwright) of the game's own era posters, sprites and icon with site typography (Nunito, OFL). trailer-1280.mp4 is cut by scripts/footage/trailer/build.py from the in-engine masters (Throne Hall 1 wide shot, eras 6/7/9, timber crew, streetcar, stage 14 raid, koi pond, shuttle) with the game's village and battle themes and the rally result sting. Not game UI; no generated imagery.",
+    "audio": {
+        "source": "Sources/GameRenderer/Resources/Audio at the game commit above (shipping game audio). sfx_*.m4a are byte-for-byte copies.",
+        "music": "village-peace-excerpt (40 s) and battle-theme-excerpt (32 s) are excerpts of the game's Suno-made themes (Suno Premier permitted downloads, recorded in docs/archive/V11_ASSET_PROVENANCE.json), unchanged since the v11 site.",
+        "playback": "Off by default. Plays only after the visitor turns sound on.",
+    },
+    "ui_icons": "images/icons.svg is hand-written site UI iconography (play, pause, sound, close, replay, Apple logo glyph for the App Store button).",
+}
+
+
+def kind(rel: str) -> tuple[str, str]:
+    name = rel.rsplit("/", 1)[-1]
+    stem = name.split(".")[0]
+    if rel.startswith("images/v16/video/trailer"):
+        return "trailer", "scripts/footage/trailer"
+    if rel.startswith("images/v16/video/"):
+        master = stem.rsplit("-", 1)[0]
+        return "in-engine-footage", f"master {master} (scripts/footage/capture-v16.sh)"
+    if rel.startswith("images/v16/art/"):
+        return "game-sprite", f"VillageSprites/{stem}.png"
+    if rel.startswith("images/v16/shots/"):
+        return "app-store-screenshot", "Joe Town 15.2 App Store screenshot set"
+    if rel == "images/v16/og.jpg":
+        return "social-card", "scripts/footage/trailer/cards.template.html#og"
+    if rel == "images/icons.svg":
+        return "site-ui-icons", "hand-written SVG"
+    if rel.startswith("audio/sfx_"):
+        return "game-audio", f"Resources/Audio/{name}"
+    if rel.startswith("audio/"):
+        return "game-audio-excerpt", "game theme excerpt"
+    return "app-icon", "AppIcon icon_1024.png"
+
+
+def shipped() -> list[Path]:
+    files = [p for folder in ("images", "audio") for p in (ROOT / folder).rglob("*")]
+    files.append(ROOT / "favicon.ico")
+    return sorted(p for p in files if p.is_file() and not p.name.startswith(".") and "images/raw/" not in p.as_posix())
+
+
+def main() -> None:
+    assets = []
+    for path in shipped():
+        rel = path.relative_to(ROOT).as_posix()
+        k, src = kind(rel)
+        data = path.read_bytes()
+        assets.append({"path": rel, "kind": k, "source": src, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
+    OUT.write_text(json.dumps({**HEADER, "assets": assets}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT.relative_to(ROOT)}: {len(assets)} assets")
+
+
+if __name__ == "__main__":
+    main()

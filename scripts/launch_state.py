@@ -1,112 +1,210 @@
 #!/usr/bin/env python3
-"""Prebuilt "Joe Town 11 is out" launch state for the static site.
+"""Release-state copy for gojoetown.com, kept in one place.
 
-The site tells the truth today: Joe Town 1.9 is on the App Store and Joe Town 11
-is in TestFlight. When Apple shows Joe Town 11 as Ready for Sale, run
+Every sentence on the site that depends on what Apple is selling sits between
+marker comments, for example
 
-    python3 scripts/launch_state.py --apply --version 11.0
+    <!--rel:hero-chip-->New look · Joe Town 15.2 is in App Review<!--/rel-->
 
-to rewrite every release-status sentence at once, update release.json (which the
-validator reads), then run scripts/validate_site.py and ship. Without --apply it
-only checks that every sentence it would replace is still present exactly once,
-so copy edits cannot silently break launch day. The validator runs that check.
+and the text for each marker comes from COPY below, for one of three states:
+
+    review   The App Store sells the old 1.9; 15.2 is waiting for App Review;
+             16.0 is in testing. (The site as of 2026-12-10.)
+    live     The App Store sells the new look (15.x); 16.0 is still in testing.
+    current  The App Store sells 16.0 or later: everything on the page is live.
+
+Usage
+    python3 scripts/launch_state.py                 # check: the pages match release.json
+    python3 scripts/launch_state.py --apply --state live --store 15.2
+    python3 scripts/launch_state.py --apply --state current --store 16.0
+
+--apply rewrites every marker block in index.html and press.html, the
+JSON-LD softwareVersion, and release.json, in one go. Then run
+scripts/validate_site.py and ship. Only flip a state after Apple shows the
+version as Ready for Sale (asc or App Store Connect), never on a guess.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE = ROOT / "release.json"
+PAGES = ["index.html", "press.html"]
+MARK = re.compile(r"<!--rel:([a-z0-9-]+)-->(.*?)<!--/rel-->", re.S)
 
-# (file, text today, text on launch day). {v} is the App Store version string.
-SWAPS: list[tuple[str, str, str]] = [
-    ("index.html",
-     '"softwareVersion": "1.9",',
-     '"softwareVersion": "{v}",'),
-    ("index.html",
-     '"text": "Not yet. The App Store currently offers Joe Town 1.9. Joe Town 11, the Living 3D Diorama update shown on this page, is in TestFlight testing and will arrive as an update to the same app, so you will not need to buy it again."',
-     '"text": "Yes. Joe Town 11, the Living 3D Diorama update shown on this page, is the current App Store version ({v}). If you already own Joe Town, it arrives as a free update to the same app."'),
-    ("index.html",
-     '<span class="badge-extra"> · in TestFlight now</span>',
-     '<span class="badge-extra"> · on the App Store</span>'),
-    ("index.html",
-     '<strong>On the App Store now:</strong> Joe Town 1.9 for iPhone, iPad and Mac.',
-     '<strong>On the App Store:</strong> Joe Town 11 for iPhone, iPad and Mac.'),
-    ("index.html",
-     '<span class="status-dot is-test" aria-hidden="true"></span><strong>In TestFlight:</strong> Joe Town 11, the update on this page. It arrives in the same app, so you won’t buy it twice.',
-     '<span class="status-dot is-live" aria-hidden="true"></span><strong>Already own Joe Town?</strong> Joe Town 11 is a free update to the same app.'),
-    ("index.html",
-     '<p>Not yet. The App Store currently offers <strong>Joe Town 1.9</strong>. Joe Town 11, the Living 3D Diorama update shown on this page, is in TestFlight testing. It will arrive as an update to the same app, so you won’t need to buy it again.</p>',
-     '<p>Yes. Joe Town 11, the Living 3D Diorama update shown on this page, is the current App Store version ({v}). If you already own Joe Town, it arrives as a free update to the same app.</p>'),
-    ("index.html",
-     '<p>Joe Town is $9.99 once for iPhone, iPad and Mac. Get it today, and Joe Town 11 arrives as an update to the same app.</p>',
-     '<p>Joe Town is $9.99 once for iPhone, iPad and Mac, and Joe Town 11 is the version you get today.</p>'),
-    ("index.html",
-     'Joe Town 11 is in TestFlight; the App Store edition today is 1.9.',
-     'Joe Town 11 is the App Store edition ({v}).'),
-    ("index.html",
-     'Joe Town 1.9 can move a town with a .joetown file',
-     'Joe Town can move a town with a .joetown file'),
-    ("index.html",
-     '<p>Each device keeps its own town. Joe Town 1.9 can move a town as a',
-     '<p>Each device keeps its own town. Joe Town can move a town as a'),
-    ("press.html",
-     '<strong>Release status.</strong> Joe Town 1.9 is on the App Store now. Joe Town 11, the Living 3D Diorama update shown in this kit, is in TestFlight and will arrive as an update to the same app.',
-     '<strong>Release status.</strong> Joe Town 11, the Living 3D Diorama update shown in this kit, is on the App Store ({v}), and is a free update for existing players.'),
-    ("press.html",
-     '<div><dt>On the App Store</dt><dd>Joe Town 1.9</dd></div>',
-     '<div><dt>On the App Store</dt><dd>Joe Town 11 ({v})</dd></div>'),
-    ("press.html",
-     '<div><dt>In TestFlight</dt><dd>Joe Town 11: Living 3D Diorama</dd></div>',
-     '<div><dt>Update</dt><dd>Joe Town 11: Living 3D Diorama</dd></div>'),
-]
+
+def li(dot: str, label: str, text: str) -> str:
+    return f'<li><span class="dot is-{dot}" aria-hidden="true"></span><span><strong>{label}</strong> {text}</span></li>'
+
+
+def state_p(cls: str, text: str) -> str:
+    return f'<p class="update-state{(" " + cls) if cls else ""}">{text}</p>'
+
+
+NEW_LOOK = "with the miniature villages, raid reports and free practice"
+V16 = "adds the walking flock, breakable buildings and the koi pond"
+
+COPY: dict[str, dict[str, str]] = {
+    "review": {
+        "hero-chip": "New look · Joe Town {review} is in App Review",
+        "status": li("live", "On the App Store today:", "Joe Town {store}, the original pixel-art town.")
+        + li("review", "In App Review:", f"Joe Town {{review}}, {NEW_LOOK}.")
+        + li("test", "In testing:", f"Joe Town {{testing}} {V16}."),
+        "new16": "New in {testing} · in testing",
+        "new16b": "New in {testing} · in testing",
+        "new16c": "New in {testing} · in testing",
+        "state14": state_p("", "Ships in {review}"),
+        "state15": state_p("", "Ships in {review}"),
+        "state152": state_p("is-review", "In App Review"),
+        "state16": state_p("is-test", "In testing"),
+        "faq": "<p>Not yet. Today the App Store sells <strong>Joe Town {store}</strong>, the original pixel-art town. "
+        f"<strong>Joe Town {{review}}</strong>, {NEW_LOOK}, is waiting for Apple’s review and is set to release when it is approved. "
+        f"<strong>Joe Town {{testing}}</strong>, which {V16}, is in testing. Both arrive as free updates to the same app.</p>",
+        "cta": "$9.99 once for iPhone, iPad and Mac. Buy today and the new Joe Town arrives as a free update.",
+        "footer": "App Store today: Joe Town {store} · In App Review: {review} · In testing: {testing}",
+        "press-status": f"<strong>Release status.</strong> Joe Town {{store}} is on the App Store today. Joe Town {{review}}, {NEW_LOOK}, is in App Review. "
+        "Joe Town {testing}, shown in this kit, is in testing. Both arrive as free updates to the same app.",
+        "press-facts": "On the App Store: Joe Town {store}. In App Review: {review}. In testing: {testing}.",
+    },
+    "live": {
+        "hero-chip": "New look · Joe Town {store} is on the App Store",
+        "status": li("live", "On the App Store today:", f"Joe Town {{store}}, {NEW_LOOK}.")
+        + li("test", "In testing:", f"Joe Town {{testing}} {V16}.")
+        + li("live", "Already own Joe Town?", "The new look is a free update to the same app."),
+        "new16": "New in {testing} · in testing",
+        "new16b": "New in {testing} · in testing",
+        "new16c": "New in {testing} · in testing",
+        "state14": state_p("", "On the App Store"),
+        "state15": state_p("", "On the App Store"),
+        "state152": state_p("", "On the App Store"),
+        "state16": state_p("is-test", "In testing"),
+        "faq": f"<p>Yes. The App Store sells <strong>Joe Town {{store}}</strong>, {NEW_LOOK}. "
+        f"<strong>Joe Town {{testing}}</strong>, which {V16}, is in testing and will arrive as a free update to the same app.</p>",
+        "cta": "$9.99 once for iPhone, iPad and Mac. Every update arrives in the same app at no charge.",
+        "footer": "On the App Store: Joe Town {store} · In testing: {testing}",
+        "press-status": f"<strong>Release status.</strong> Joe Town {{store}}, {NEW_LOOK}, is on the App Store. "
+        "Joe Town {testing}, shown in this kit, is in testing and will arrive as a free update to the same app.",
+        "press-facts": "On the App Store: Joe Town {store}. In testing: {testing}.",
+    },
+    "current": {
+        "hero-chip": "New · Joe Town {store} is on the App Store",
+        "status": li("live", "On the App Store today:", f"Joe Town {{store}}, which {V16}.")
+        + li("live", "Already own Joe Town?", "It’s a free update to the same app.")
+        + li("live", "New to Joe Town?", "One purchase covers iPhone, iPad and Mac."),
+        "new16": "New in 16.0",
+        "new16b": "New in 16.0",
+        "new16c": "New in 16.0",
+        "state14": state_p("", "On the App Store"),
+        "state15": state_p("", "On the App Store"),
+        "state152": state_p("", "On the App Store"),
+        "state16": state_p("", "On the App Store"),
+        "faq": "<p>Yes. <strong>Joe Town {store}</strong> is on the App Store, with everything on this page. "
+        "If you already own Joe Town, it arrives as a free update to the same app.</p>",
+        "cta": "$9.99 once for iPhone, iPad and Mac. Every update arrives in the same app at no charge.",
+        "footer": "On the App Store: Joe Town {store}",
+        "press-status": "<strong>Release status.</strong> Joe Town {store}, shown in this kit, is on the App Store and is a free update for existing players.",
+        "press-facts": "On the App Store: Joe Town {store}.",
+    },
+}
+
+
+def load_release() -> dict:
+    return json.loads(RELEASE.read_text(encoding="utf-8"))
+
+
+def expected(release: dict) -> dict[str, str]:
+    table = COPY[release["state"]]
+    values = {"store": release["app_store_version"], "review": release.get("in_review", ""), "testing": release.get("in_testing", "")}
+    return {k: v.format(**values) for k, v in table.items()}
+
+
+def render(text: str, want: dict[str, str], seen: set[str]) -> str:
+    def swap(m: re.Match) -> str:
+        key = m.group(1)
+        if key not in want:
+            raise SystemExit(f"unknown release marker rel:{key}")
+        seen.add(key)
+        return f"<!--rel:{key}-->{want[key]}<!--/rel-->"
+    return MARK.sub(swap, text)
+
+
+def software_version(text: str, version: str) -> str:
+    return re.sub(r'"softwareVersion": "[^"]*"', f'"softwareVersion": "{version}"', text)
 
 
 def check() -> list[str]:
-    problems = []
-    texts: dict[str, str] = {}
-    for name, before, _ in SWAPS:
-        text = texts.setdefault(name, (ROOT / name).read_text(encoding="utf-8"))
-        count = text.count(before)
-        if count != 1:
-            problems.append(f"{name}: expected one copy of launch anchor, found {count}: {before[:70]!r}")
+    release = load_release()
+    want = expected(release)
+    problems: list[str] = []
+    seen: set[str] = set()
+    for page in PAGES:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        for m in MARK.finditer(text):
+            key = m.group(1)
+            seen.add(key)
+            if key not in want:
+                problems.append(f"{page}: unknown release marker rel:{key}")
+            elif m.group(2) != want[key]:
+                problems.append(f"{page}: rel:{key} does not match state {release['state']!r}; run launch_state.py --apply")
+        if page == "index.html":
+            sv = re.search(r'"softwareVersion": "([^"]*)"', text)
+            if not sv or sv.group(1) != release["app_store_version"]:
+                problems.append("index.html: JSON-LD softwareVersion does not match release.json app_store_version")
+    for key in want:
+        if key not in seen:
+            problems.append(f"release marker rel:{key} is missing from the pages")
     return problems
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--apply", action="store_true", help="rewrite the site into the launch state")
-    parser.add_argument("--version", default="11.0", help="App Store version string, e.g. 11.0")
+    parser = argparse.ArgumentParser(description="Check or apply the release-state copy.")
+    parser.add_argument("--apply", action="store_true", help="rewrite the pages and release.json")
+    parser.add_argument("--state", choices=sorted(COPY), help="release state to apply")
+    parser.add_argument("--store", help="the version the App Store sells, e.g. 15.2")
+    parser.add_argument("--review", help="version in App Review (state review)")
+    parser.add_argument("--testing", help="version in testing (states review, live)")
     args = parser.parse_args()
 
-    release = json.loads((ROOT / "release.json").read_text())
-    if release.get("joe_town_11") != "testflight":
-        print("release.json already says Joe Town 11 is on the App Store; nothing to do.")
-        return 0
-    problems = check()
-    if problems:
-        print("Launch state is out of date with the copy:", file=sys.stderr)
-        for problem in problems:
-            print(f"- {problem}", file=sys.stderr)
-        return 1
     if not args.apply:
-        print(f"Launch state ready: {len(SWAPS)} release sentences mapped.")
-        return 0
+        problems = check()
+        for p in problems:
+            print(f"FAIL {p}")
+        if not problems:
+            print(f"OK release copy matches release.json ({load_release()['state']})")
+        return 1 if problems else 0
 
-    texts: dict[str, str] = {}
-    for name, before, after in SWAPS:
-        text = texts.setdefault(name, (ROOT / name).read_text(encoding="utf-8"))
-        texts[name] = text.replace(before, after.format(v=args.version))
-    for name, text in texts.items():
-        (ROOT / name).write_text(text, encoding="utf-8")
-    release.update({"joe_town_11": "app-store", "app_store_version": args.version})
-    (ROOT / "release.json").write_text(json.dumps(release, indent=2) + "\n")
-    print(f"Applied launch state for Joe Town 11 ({args.version}). Now run scripts/validate_site.py.")
+    release = load_release()
+    if args.state:
+        release["state"] = args.state
+    if args.store:
+        release["app_store_version"] = args.store
+    if args.review is not None:
+        release["in_review"] = args.review
+    if args.testing is not None:
+        release["in_testing"] = args.testing
+    if release["state"] != "review":
+        release.pop("in_review", None)
+    want = expected(release)
+    seen: set[str] = set()
+    for page in PAGES:
+        path = ROOT / page
+        text = render(path.read_text(encoding="utf-8"), want, seen)
+        if page == "index.html":
+            text = software_version(text, release["app_store_version"])
+        path.write_text(text, encoding="utf-8")
+    missing = [k for k in want if k not in seen]
+    if missing:
+        print("FAIL markers missing from the pages: " + ", ".join(missing))
+        return 1
+    RELEASE.write_text(json.dumps(release, indent=2) + "\n", encoding="utf-8")
+    print(f"Applied state {release['state']!r} (App Store {release['app_store_version']}). Now run scripts/validate_site.py.")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
