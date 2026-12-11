@@ -13,7 +13,7 @@ An audit of GA4, Google Search Console and on-page SEO for https://gojoetown.com
 | Area | Finding | Action |
 | --- | --- | --- |
 | GA4 tag | One tag on `index.html`, correct ID, events fire (`page_view`, `sound_toggle` and the rest return 204). | Kept. |
-| GA4 scroll | `scroll` (90%) was sent on every page load with no scrolling. `gtag.js` came from cache at about 40 ms, before `style.css` (86 ms) and before parsing finished (128 ms), and measured a one-screen document. Every visit looked like a full read. | `gtag.js` now loads with `defer`; the validator rejects `async`. |
+| GA4 scroll | `scroll` (90%) was sent on every page load with no scrolling. `gtag.js` came from cache at about 40 ms, before `style.css` (86 ms) and before parsing finished (128 ms), and measured a one-screen document. Every visit looked like a full read. | GA4's enhanced-measurement Scrolls switched off; `js/main.js` sends the same `scroll` event (`percent_scrolled: 90`) only after a real scroll. `gtag.js` stays `async`. A first attempt with `defer` (ddde62c) stopped the false scroll but made GA4 hold the first `page_view` about 5 s (`tfd` 5128 and 5333 ms, against 65–185 ms with `async`), and a bounce at 0.6 s sent nothing, so it was reverted. The validator requires `async` and the scroll call. |
 | GA4 key events | Only GA's default placeholders; `app_store_click` (the site's one conversion) was not a key event. | Marked `app_store_click` as a key event. |
 | GA4 parameters | No custom dimensions, so `placement`, `unit`, `era` and the rest could not be reported. | Registered 10 event-scoped dimensions (README lists them). |
 | GA4 retention | Event data retention was 2 months. | Set to 14 months. |

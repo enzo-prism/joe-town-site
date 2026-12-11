@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#9fdcff">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
-  <!-- Google tag (gtag.js). defer, not async: a cached gtag.js otherwise runs before the page is
-       parsed and styled, sees a one-screen-tall document and logs a false 90% scroll on every visit. -->
-  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
+  <!-- Google tag (gtag.js). Keep async: with defer GA4 holds the first page_view about 5 s and
+       loses quick bounces. Enhanced-measurement scrolls are off; js/main.js sends scroll at 90%. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -930,6 +930,6 @@
     <p class="trailer-hint">Turn your phone sideways to watch full screen.</p>
   </dialog>
 
-  <script src="js/main.js?v=20261210-d2" defer></script>
+  <script src="js/main.js?v=20261211-a1" defer></script>
 </body>
 </html>

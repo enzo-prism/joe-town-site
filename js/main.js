@@ -18,6 +18,22 @@
   function track(name, params) {
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
   }
+
+  /* Scroll depth. GA4's built-in scroll tracking is switched off for this stream: a cached
+     gtag.js runs before the page is laid out, sees a one-screen document and logged a 90%
+     scroll on every visit. This sends the same event and parameter, only after a real
+     scroll reaches 90% of the page. */
+  (() => {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      if ((window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1) < 0.9) return;
+      window.removeEventListener('scroll', onScroll);
+      track('scroll', { percent_scrolled: 90 });
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
   // A light tap of haptics where the browser offers it (Android); silent elsewhere.
   const buzz = pattern => { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) { /* ignore */ } };
   const phone = window.matchMedia('(max-width: 760px)');
