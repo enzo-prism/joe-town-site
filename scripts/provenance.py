@@ -13,20 +13,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/V16_ASSET_PROVENANCE.json"
 GAME = "enzo-prism/joe-town"
-COMMIT = "6d8501d (main; Joe Town 16.4, TestFlight builds 87 iOS / 88 macOS). The trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0)."
+COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, built at 8830286). Sprites, the 17-20 footage "
+          "and the in-game screens come from this commit; earlier art re-exported from it is byte-identical. The 16.4 footage was "
+          "captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).")
 
 HEADER = {
-    "generated": "2026-12-10",
+    "generated": "2026-12-11",
     "game_repository": GAME,
     "game_source_commit": COMMIT,
-    "app_store_public_version_at_capture": "iPhone and iPad 1.9; Mac 15.2; 16.4 in TestFlight (2026-12-10)",
+    "app_store_public_version_at_capture": "iPhone and iPad 16.4; Mac 15.2 with 16.4 in App Review; 17.0-20.0 in TestFlight (2026-12-11)",
     "footage": {
-        "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied. The patch only adds capture flags; no art, scene or gameplay code changes.",
+        "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied (VillageSnapshotQA-capture-v20.patch for 20.0). The patches only add capture flags and fixtures to the QA harness; no art, scene or gameplay code changes.",
         "harness_flags": "--qsize WxH, --th N (Throne Hall level), --clean (no selection ring), --noupgrade (no upgrade scaffolds), --same (one fixed village layout across levels), --nowalls, --plain (meadow without decorations), --warm S (simulate S seconds before recording), --battle --stage N --strong (fixed hero army) --presteps N, --cam 'x,y,zoom[;x,y,zoom]' (eased camera), --frames N --raw FIFO --scale S (offscreen SKRenderer frames streamed to ffmpeg).",
-        "commands": "scripts/footage/capture-v164.sh (masters, including the three lighting stills and the stage 45 raid) then scripts/footage/encode-v164.sh (site clips and lighting stills, which runs encode-v16.sh). The trailer still comes from the 16.0 masters (scripts/footage/capture-v16.sh).",
-        "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80. No retouching, no generated imagery.",
+        "commands": "scripts/footage/capture-v164.sh (masters, including the three lighting stills and the stage 45 raid) then scripts/footage/encode-v164.sh (site clips and lighting stills, which runs encode-v16.sh). 17-20: scripts/footage/capture-v20.sh (name tags in the stage 45 raid, strolling Joes, Honkmaster Greer's rival raid planned by VillageEngine.dueRivalRaid, and the in-game screens) then scripts/footage/encode-v20.sh. The trailer still comes from the 16.0 masters (scripts/footage/capture-v16.sh).",
+        "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80, except the two 20.0 raid clips, whose posters are a mid-raid frame of the same clip. No retouching, no generated imagery.",
     },
     "sprites": "images/v16/art/<name>.webp is Sources/GameRenderer/Resources/VillageSprites/<name>.png at the game commit above, scaled to at most 480 px wide (Lanczos) and encoded as WebP with alpha, quality 86. motion_* files are the game's four-frame strips (villagers: walk and peck; troops, heroes, outfits and siege machines: pass, stride, windup, strike), exported at full size by scripts/export_sprites.py; fx_* are the game's effect frames. No retouching.",
+    "game_screens": "images/v16/ui/*.webp are the game's own SwiftUI screens (Lucky Coop, Hall of Legends, The Watch, Welcome Back, Daily Peck, a Joe's page), rendered offscreen at 2x by the --village-sheet QA harness from the 20.0 commit with its fixture village (--recent: dated the past week, Throne Hall 6 with walls and seven defenses; rival raids in it are fought for real). Lanczos to 1600 and 960 px wide, WebP quality 84; Welcome Back is cropped to its card. No retouching.",
     "screenshots": "images/v16/shots/*.webp are the Joe Town 15.2 App Store screenshot set (in-game captures on iPhone, iPad and Mac), scaled with Lanczos and encoded as WebP quality 84.",
     "icon": "images/v16/app-icon-512.webp, images/icon*.png, images/apple-touch-icon.png, images/favicon-*.png and favicon.ico are the game's App Store icon (AppStore/iOS/Assets.xcassets/AppIcon.appiconset/icon_1024.png) scaled with Lanczos.",
     "social_card_and_trailer": "images/v16/og.jpg and the trailer cards are HTML compositions (scripts/footage/trailer/cards.template.html, rendered by Playwright) of the game's own era posters, sprites and icon with site typography (Nunito, OFL). trailer-1280.mp4 is cut by scripts/footage/trailer/build.py from the in-engine masters (Throne Hall 1 wide shot, eras 6/7/9, timber crew, streetcar, stage 14 raid, koi pond, shuttle) with the game's village and battle themes and the rally result sting. Not game UI; no generated imagery.",
@@ -50,7 +53,11 @@ def kind(rel: str) -> tuple[str, str]:
             light = stem.split("-")[1]
             portrait = "-p" if "-p-" in stem else ""
             return "in-engine-still", f"frame 45 of master tod-{light}{portrait} (scripts/footage/capture-v164.sh)"
+        if master in ("tags45", "joes", "rival"):
+            return "in-engine-footage", f"master {master} (scripts/footage/capture-v20.sh)"
         return "in-engine-footage", f"master {master} (scripts/footage/capture-v164.sh)"
+    if rel.startswith("images/v16/ui/"):
+        return "in-game-screen", f"--village-sheet --tab {stem.rsplit('-', 1)[0]} (scripts/footage/capture-v20.sh)"
     if rel.startswith("images/v16/art/"):
         return "game-sprite", f"VillageSprites/{stem}.png"
     if rel.startswith("images/v16/shots/"):

@@ -9,12 +9,13 @@ Key facts:
 - Business model: one purchase. No ads, no in-app purchases, no accounts.
 - Privacy: the game has no analytics, advertising or gameplay tracking. Villages are saved on each device and core play works offline. Game Center is optional and handled by Apple.
 - Devices: each device keeps its own town. A town can be moved between devices by hand with a `.joetown` file (AirDrop or Files); there is no automatic sync.
-- Website media: real in-engine footage, game sprites and the game's own sounds and music.
+- In testing, Joe Town 17 to 20: every troop is a named Joe with traits, a rank and a record (fallen Joes rest instead of dying); a Hall of Legends with titles and saved moments; six rival crews that raid the village while the player is away and, under the "Old Barnyard Code", never take anything; and the Lucky Coop, a three-reel machine played only with Lucky Tokens earned in play (never sold), with its odds shown on the machine.
+- Website media: real in-engine footage, the game's own screens, game sprites and the game's own sounds and music.
 - Release status, versions and price change by platform with each update. The press kit carries the current release status; the App Store listing is the source of truth.
 
 ## Pages
 
-- [Joe Town home](https://gojoetown.com/): the game, its eras, the flock, raids, heroes, pricing and FAQ, with in-engine footage and the trailer.
+- [Joe Town home](https://gojoetown.com/): the game, its eras, the flock, raids, heroes, the named Joes, rival raids and the Lucky Coop of Joe Town 17 to 20, pricing and FAQ, with in-engine footage, game screens and the trailer.
 - [Press kit](https://gojoetown.com/press.html): fact sheet, release status, what's new, trailer, screenshots, downloadable game art, logo and app icon.
 - [Privacy](https://gojoetown.com/privacy.html): how the game and this website handle data.
 

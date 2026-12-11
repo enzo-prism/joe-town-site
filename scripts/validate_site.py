@@ -272,8 +272,8 @@ def main() -> int:
     if game.get("operatingSystem") != ["iOS 17 or later", "iPadOS 17 or later", "macOS 14 or later"]:
         fail(errors, "index.html: platform requirements must match verified release")
     release = json.loads((ROOT / "release.json").read_text())
-    if release.get("state") not in {"review", "mac", "live", "current"}:
-        fail(errors, "release.json: state must be review, mac, live or current")
+    if release.get("state") not in {"review", "mac", "ios", "live", "current"}:
+        fail(errors, "release.json: state must be review, mac, ios, live or current")
     for phrase in ("coming to iphone", "coming soon", "version 1.7.1", "joe town 11", "testflight", "diorama"):
         for path in HTML_FILES:
             if phrase in html_text[path].lower():
@@ -357,7 +357,7 @@ def main() -> int:
                     fail(errors, f"{where}: decorative video needs {attribute}")
             if "autoplay" in values:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
-    budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "trailer-": 8_000_000}
+    budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
     for clip in sorted((ROOT / "images/v16/video").glob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue

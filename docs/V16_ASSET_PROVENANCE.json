@@ -1,15 +1,16 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "game_repository": "enzo-prism/joe-town",
-  "game_source_commit": "6d8501d (main; Joe Town 16.4, TestFlight builds 87 iOS / 88 macOS). The trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).",
-  "app_store_public_version_at_capture": "iPhone and iPad 1.9; Mac 15.2; 16.4 in TestFlight (2026-12-10)",
+  "game_source_commit": "97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, built at 8830286). Sprites, the 17-20 footage and the in-game screens come from this commit; earlier art re-exported from it is byte-identical. The 16.4 footage was captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).",
+  "app_store_public_version_at_capture": "iPhone and iPad 16.4; Mac 15.2 with 16.4 in App Review; 17.0-20.0 in TestFlight (2026-12-11)",
   "footage": {
-    "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied. The patch only adds capture flags; no art, scene or gameplay code changes.",
+    "tool": "JoeTown --village-snapshot QA harness (Sources/GameQA/VillageSnapshotQA.swift, not shipped), built from a scratch clone of the game commit above with scripts/footage/VillageSnapshotQA-capture.patch applied (VillageSnapshotQA-capture-v20.patch for 20.0). The patches only add capture flags and fixtures to the QA harness; no art, scene or gameplay code changes.",
     "harness_flags": "--qsize WxH, --th N (Throne Hall level), --clean (no selection ring), --noupgrade (no upgrade scaffolds), --same (one fixed village layout across levels), --nowalls, --plain (meadow without decorations), --warm S (simulate S seconds before recording), --battle --stage N --strong (fixed hero army) --presteps N, --cam 'x,y,zoom[;x,y,zoom]' (eased camera), --frames N --raw FIFO --scale S (offscreen SKRenderer frames streamed to ffmpeg).",
-    "commands": "scripts/footage/capture-v164.sh (masters, including the three lighting stills and the stage 45 raid) then scripts/footage/encode-v164.sh (site clips and lighting stills, which runs encode-v16.sh). The trailer still comes from the 16.0 masters (scripts/footage/capture-v16.sh).",
-    "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80. No retouching, no generated imagery."
+    "commands": "scripts/footage/capture-v164.sh (masters, including the three lighting stills and the stage 45 raid) then scripts/footage/encode-v164.sh (site clips and lighting stills, which runs encode-v16.sh). 17-20: scripts/footage/capture-v20.sh (name tags in the stage 45 raid, strolling Joes, Honkmaster Greer's rival raid planned by VillageEngine.dueRivalRaid, and the in-game screens) then scripts/footage/encode-v20.sh. The trailer still comes from the 16.0 masters (scripts/footage/capture-v16.sh).",
+    "post": "Masters: BGRA -> x264 CRF 12 yuv444p (scripts/footage/cap.sh). Site clips (scripts/footage/enc.sh): Lanczos scale; loops drop the first second and cross-fade the last second into the first; the raid plays straight through. AV1 (SVT-AV1 preset 5, CRF 40) WebM plus H.264 CRF 25 MP4; posters are the first frame as WebP q80, except the two 20.0 raid clips, whose posters are a mid-raid frame of the same clip. No retouching, no generated imagery."
   },
   "sprites": "images/v16/art/<name>.webp is Sources/GameRenderer/Resources/VillageSprites/<name>.png at the game commit above, scaled to at most 480 px wide (Lanczos) and encoded as WebP with alpha, quality 86. motion_* files are the game's four-frame strips (villagers: walk and peck; troops, heroes, outfits and siege machines: pass, stride, windup, strike), exported at full size by scripts/export_sprites.py; fx_* are the game's effect frames. No retouching.",
+  "game_screens": "images/v16/ui/*.webp are the game's own SwiftUI screens (Lucky Coop, Hall of Legends, The Watch, Welcome Back, Daily Peck, a Joe's page), rendered offscreen at 2x by the --village-sheet QA harness from the 20.0 commit with its fixture village (--recent: dated the past week, Throne Hall 6 with walls and seven defenses; rival raids in it are fought for real). Lanczos to 1600 and 960 px wide, WebP quality 84; Welcome Back is cropped to its card. No retouching.",
   "screenshots": "images/v16/shots/*.webp are the Joe Town 15.2 App Store screenshot set (in-game captures on iPhone, iPad and Mac), scaled with Lanczos and encoded as WebP quality 84.",
   "icon": "images/v16/app-icon-512.webp, images/icon*.png, images/apple-touch-icon.png, images/favicon-*.png and favicon.ico are the game's App Store icon (AppStore/iOS/Assets.xcassets/AppIcon.appiconset/icon_1024.png) scaled with Lanczos.",
   "social_card_and_trailer": "images/v16/og.jpg and the trailer cards are HTML compositions (scripts/footage/trailer/cards.template.html, rendered by Playwright) of the game's own era posters, sprites and icon with site typography (Nunito, OFL). trailer-1280.mp4 is cut by scripts/footage/trailer/build.py from the in-engine masters (Throne Hall 1 wide shot, eras 6/7/9, timber crew, streetcar, stage 14 raid, koi pond, shuttle) with the game's village and battle themes and the rally result sting. Not game UI; no generated imagery.",
@@ -315,6 +316,13 @@
       "bytes": 15530
     },
     {
+      "path": "images/v16/art/bldg_alarm_bell.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_alarm_bell.png",
+      "sha256": "92287251cf440ff788974c1ab242f0633c746055a04f22cad0db4ece67dc9af7",
+      "bytes": 33742
+    },
+    {
       "path": "images/v16/art/bldg_archer_tower.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_archer_tower.png",
@@ -327,6 +335,13 @@
       "source": "VillageSprites/bldg_army_camp.png",
       "sha256": "fdbd2b3477d6b93412e6f39129e88039e2032e2f96025cd73b9018c1299aeefc",
       "bytes": 31936
+    },
+    {
+      "path": "images/v16/art/bldg_banner_flag.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_banner_flag.png",
+      "sha256": "43d7b395c6339f130a37e84d833076559d1959b59e3c7056861792e21bbf0757",
+      "bytes": 13756
     },
     {
       "path": "images/v16/art/bldg_barracks.webp",
@@ -378,6 +393,13 @@
       "bytes": 30756
     },
     {
+      "path": "images/v16/art/bldg_goose_pen.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_goose_pen.png",
+      "sha256": "05dca09956760509822a1849de21a6fc0c49ff8cfa15fc3ebdce3e53a8c3c36e",
+      "bytes": 21432
+    },
+    {
       "path": "images/v16/art/bldg_laboratory.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_laboratory.png",
@@ -385,11 +407,32 @@
       "bytes": 35378
     },
     {
+      "path": "images/v16/art/bldg_nesting_coop.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_nesting_coop.png",
+      "sha256": "a3e8dc75bf1c81f7df029cfa8f81a9d9beba493f6e61723c7a94579ceda874e5",
+      "bytes": 25034
+    },
+    {
+      "path": "images/v16/art/bldg_scarecrow.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_scarecrow.png",
+      "sha256": "56fa504dd9da905e45cce129f0becde0cb3bd83b24da7e5e367d0803b87210c7",
+      "bytes": 26512
+    },
+    {
       "path": "images/v16/art/bldg_throne_t1.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/bldg_throne_t1.png",
       "sha256": "dd50e28a33217840357e7a1233aab7f4cc9ad4ae6141173934888a62787c0568",
       "bytes": 24106
+    },
+    {
+      "path": "images/v16/art/bldg_wishing_well.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/bldg_wishing_well.png",
+      "sha256": "1259118a77cb173a1800c25c91b81b117bbe053f024c1553462a973c30cb78f0",
+      "bytes": 24608
     },
     {
       "path": "images/v16/art/city_goldMine.webp",
@@ -469,6 +512,13 @@
       "bytes": 18540
     },
     {
+      "path": "images/v16/art/icon_chick.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/icon_chick.png",
+      "sha256": "32afcfe2838ce051bca5b3a44b1dbd753a1c685bbc48e1df383a776f80d4d090",
+      "bytes": 13362
+    },
+    {
       "path": "images/v16/art/icon_currency_corn.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_currency_corn.png",
@@ -511,6 +561,13 @@
       "bytes": 25388
     },
     {
+      "path": "images/v16/art/icon_egg.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/icon_egg.png",
+      "sha256": "61f1b972a49fe8da73b6e890b6c884cb808ad056dd6f138e8520a8e62746598c",
+      "bytes": 11328
+    },
+    {
       "path": "images/v16/art/icon_league_champion.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/icon_league_champion.png",
@@ -530,6 +587,20 @@
       "source": "VillageSprites/icon_perk_iron_fortress.png",
       "sha256": "e71ddf408edbe6d40368176a3df12307c2cece2c0d93ccfd62503ef4c977cd54",
       "bytes": 14228
+    },
+    {
+      "path": "images/v16/art/icon_petition.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/icon_petition.png",
+      "sha256": "1f58df13cea8ce58577abaef7dafe89533032430fba45da2231dfd4ccdd445f1",
+      "bytes": 14730
+    },
+    {
+      "path": "images/v16/art/icon_town_link.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/icon_town_link.png",
+      "sha256": "23cf2382358e5b704dfdf8099863ff559dadfee78cbbe2db2d01ddd7164d4896",
+      "bytes": 14494
     },
     {
       "path": "images/v16/art/motion_acorn_slammer.webp",
@@ -665,6 +736,27 @@
       "bytes": 41496
     },
     {
+      "path": "images/v16/art/motion_fox_raider.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_fox_raider.png",
+      "sha256": "e5fd3349db346b55984644fd15e7ce8f0dfff883cc768a2b30483370b58f51e4",
+      "bytes": 40026
+    },
+    {
+      "path": "images/v16/art/motion_goose_guard.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_goose_guard.png",
+      "sha256": "d7d24b0c37837adb244dd72ff2ea964f1107890e360928293708aff12dcf1541",
+      "bytes": 40388
+    },
+    {
+      "path": "images/v16/art/motion_hawk_diver.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_hawk_diver.png",
+      "sha256": "97238c7a189154c503d4cfbc920616c4b028318655c94747acf8226d438e10ca",
+      "bytes": 28628
+    },
+    {
       "path": "images/v16/art/motion_ironclad_joe.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_ironclad_joe.png",
@@ -770,6 +862,13 @@
       "bytes": 46628
     },
     {
+      "path": "images/v16/art/motion_raccoon_bandit.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_raccoon_bandit.png",
+      "sha256": "4b4998c9642113ff6e5bc5d9c17c45acb890598a06e27c08d48e6527c4a02d5b",
+      "bytes": 52872
+    },
+    {
       "path": "images/v16/art/motion_ram_rider.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/motion_ram_rider.png",
@@ -812,6 +911,13 @@
       "bytes": 42802
     },
     {
+      "path": "images/v16/art/motion_weasel_digger.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/motion_weasel_digger.png",
+      "sha256": "6341d9c75ce99ffb1e7fccc4fa7c6cfc1b8e1ad72cc9f57e484c6783220e2191",
+      "bytes": 25324
+    },
+    {
       "path": "images/v16/art/orbit_goldVault.webp",
       "kind": "game-sprite",
       "source": "VillageSprites/orbit_goldVault.png",
@@ -845,6 +951,13 @@
       "source": "VillageSprites/prop_honeybee.png",
       "sha256": "a57e32b956df34cb9ecd9e6012db8a65a8c1e36fd43f96631332267338691311",
       "bytes": 9924
+    },
+    {
+      "path": "images/v16/art/prop_tunnel_mound.webp",
+      "kind": "game-sprite",
+      "source": "VillageSprites/prop_tunnel_mound.png",
+      "sha256": "e9878fc5d7912bf166cc2405386213d95bbe82496915f17e76e82cf600b30c1b",
+      "bytes": 10620
     },
     {
       "path": "images/v16/art/result_guard.webp",
@@ -1218,6 +1331,90 @@
       "bytes": 50094
     },
     {
+      "path": "images/v16/ui/joe-1600.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab joe (scripts/footage/capture-v20.sh)",
+      "sha256": "f87fbe49776d58ae80e6641386195e8d8375e4ce62442ffe5bba07384bcf17b0",
+      "bytes": 62940
+    },
+    {
+      "path": "images/v16/ui/joe-960.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab joe (scripts/footage/capture-v20.sh)",
+      "sha256": "785ab68c6bb37acd5c488b64976e33262f23be44af234901ff68b1b41cbc8f68",
+      "bytes": 31578
+    },
+    {
+      "path": "images/v16/ui/legends-1600.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab legends (scripts/footage/capture-v20.sh)",
+      "sha256": "d2e4c84cfc9676cf961eb2b5a238427ab3bb15ec61edf42362525a6fb8860031",
+      "bytes": 87070
+    },
+    {
+      "path": "images/v16/ui/legends-960.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab legends (scripts/footage/capture-v20.sh)",
+      "sha256": "f0e3f037ad8fcb7cbf67660dc496a21e0f1144397574d5fe40d963bb6585f0e0",
+      "bytes": 42266
+    },
+    {
+      "path": "images/v16/ui/lucky-1600.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab lucky (scripts/footage/capture-v20.sh)",
+      "sha256": "4853242bc43ad603e577eb8ebe23536bd6cc63320398f32705ad0e27acee8ca4",
+      "bytes": 78982
+    },
+    {
+      "path": "images/v16/ui/lucky-960.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab lucky (scripts/footage/capture-v20.sh)",
+      "sha256": "5d46bbddc9d8308368392c087f6254953260fdc14d59e5ecf921d16a5c77435f",
+      "bytes": 40654
+    },
+    {
+      "path": "images/v16/ui/peck-1600.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab peck (scripts/footage/capture-v20.sh)",
+      "sha256": "648f21eec8a7b67edb79fae314b42d7d66d5466cc2495ade28ee664b10184044",
+      "bytes": 66254
+    },
+    {
+      "path": "images/v16/ui/peck-960.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab peck (scripts/footage/capture-v20.sh)",
+      "sha256": "e909a6b8f7e9c5508a63c0aa80980dd2eac537d355250199aee7690fd3d79cd4",
+      "bytes": 33656
+    },
+    {
+      "path": "images/v16/ui/raids-1600.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab raids (scripts/footage/capture-v20.sh)",
+      "sha256": "eb9a52dbca13d0a93febe42cb1e07ff032fc31003a2d1b7107e0a70b0ded35f9",
+      "bytes": 71546
+    },
+    {
+      "path": "images/v16/ui/raids-960.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab raids (scripts/footage/capture-v20.sh)",
+      "sha256": "0d48b30fa0c2ad456a27843c8eddfcdac80394660967a46e3309ac2685318b9d",
+      "bytes": 35514
+    },
+    {
+      "path": "images/v16/ui/welcome-640.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab welcome (scripts/footage/capture-v20.sh)",
+      "sha256": "8d584d768ec232a6a6ce2739c4e049c8afa7634384a4eec67896527f0e60c39d",
+      "bytes": 30734
+    },
+    {
+      "path": "images/v16/ui/welcome-936.webp",
+      "kind": "in-game-screen",
+      "source": "--village-sheet --tab welcome (scripts/footage/capture-v20.sh)",
+      "sha256": "9f8d6c2c602d04b2465f03032eaa62e9cb3242ca93c63b84778ec70b8049061b",
+      "bytes": 46312
+    },
+    {
       "path": "images/v16/video/crew-720.av1.webm",
       "kind": "in-engine-footage",
       "source": "master crew (scripts/footage/capture-v164.sh)",
@@ -1491,6 +1688,27 @@
       "bytes": 87812
     },
     {
+      "path": "images/v16/video/joes-960.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master joes (scripts/footage/capture-v20.sh)",
+      "sha256": "b5ff1b6e5370742b5eada1c8d6dbdc4a1b6dd3e8295dbd45dff782c2127784e0",
+      "bytes": 557020
+    },
+    {
+      "path": "images/v16/video/joes-960.mp4",
+      "kind": "in-engine-footage",
+      "source": "master joes (scripts/footage/capture-v20.sh)",
+      "sha256": "6182c16f6b918aeaa4a0c2f68e21a63276fbb124964aeda5656689e3ead3b8b7",
+      "bytes": 662934
+    },
+    {
+      "path": "images/v16/video/joes-960.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master joes (scripts/footage/capture-v20.sh)",
+      "sha256": "f466f70d1078ff8e6f2ca74527bad9de14853ea2baea17e19760aed4990004ac",
+      "bytes": 83294
+    },
+    {
       "path": "images/v16/video/pond-720.av1.webm",
       "kind": "in-engine-footage",
       "source": "master pond (scripts/footage/capture-v164.sh)",
@@ -1596,6 +1814,48 @@
       "bytes": 48000
     },
     {
+      "path": "images/v16/video/rival-1280.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "9bc90f3a06609f9ea503d7a7d6392365808c03a015015c80c3fc6ee01cddbdfc",
+      "bytes": 1230955
+    },
+    {
+      "path": "images/v16/video/rival-1280.mp4",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "768642e595b8ecd46edd72263c0c480fd6f280320854c953c88ebabaeb8f1fd4",
+      "bytes": 1858349
+    },
+    {
+      "path": "images/v16/video/rival-1280.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "4514788329b428aa26b8f70caed3feee050f0ea945c1467c7b28714cb8a75845",
+      "bytes": 109356
+    },
+    {
+      "path": "images/v16/video/rival-720.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "57bc9f6ebdf5c26448fac91e206a201138029cd66d058fbb3ed806eca0f123f3",
+      "bytes": 629840
+    },
+    {
+      "path": "images/v16/video/rival-720.mp4",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "4227997245f44ab5570c648a63fc654ed4aa8de3fa9adc66aca2b7fac5b7ce7b",
+      "bytes": 905159
+    },
+    {
+      "path": "images/v16/video/rival-720.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master rival (scripts/footage/capture-v20.sh)",
+      "sha256": "ef209d3b335e662ac9e6b7fc5d20cbf70fda5b7f9b436c46ecec22204682ef9f",
+      "bytes": 49976
+    },
+    {
       "path": "images/v16/video/shuttle-720.av1.webm",
       "kind": "in-engine-footage",
       "source": "master shuttle (scripts/footage/capture-v164.sh)",
@@ -1615,6 +1875,48 @@
       "source": "master shuttle (scripts/footage/capture-v164.sh)",
       "sha256": "1dab3aebfdb7934fddbbfb5aeb37a8580522ce97d940a78afb7514fe422a7db4",
       "bytes": 44330
+    },
+    {
+      "path": "images/v16/video/tags45-1280.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "f8e9f1ac86bfbe60ab32291f674d2c3b700954e0c595626c43746c3efe18934f",
+      "bytes": 2328344
+    },
+    {
+      "path": "images/v16/video/tags45-1280.mp4",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "ed26823b3f67381937f9505cae6e43f5483f8fd03b6857f7362553b52e738f55",
+      "bytes": 2396137
+    },
+    {
+      "path": "images/v16/video/tags45-1280.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "47f42c2b2217c313e9b49d5bb1cd7cd4b0cd404f24f495b84f08fa2b66c58b3a",
+      "bytes": 98400
+    },
+    {
+      "path": "images/v16/video/tags45-720.av1.webm",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "b7f3d6322a16f9a415985ea4a76e59887056b7bafd0c515d048c581cc091de94",
+      "bytes": 1152806
+    },
+    {
+      "path": "images/v16/video/tags45-720.mp4",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "33bd9ed152171581b1291d7d316ba96e07865f467f2318b7d5d487f942c17443",
+      "bytes": 1129447
+    },
+    {
+      "path": "images/v16/video/tags45-720.poster.webp",
+      "kind": "in-engine-footage",
+      "source": "master tags45 (scripts/footage/capture-v20.sh)",
+      "sha256": "ea6704a835be5823368d065257da1c2d0a0d670efad90d755ea6c8334f46d127",
+      "bytes": 45656
     },
     {
       "path": "images/v16/video/tod-golden-1600.webp",

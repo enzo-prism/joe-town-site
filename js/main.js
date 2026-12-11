@@ -1031,6 +1031,127 @@
     onMotion(kick);
   })();
 
+  /* Hatch a Joe: the game's own name book, traits and odds (17.0) ------ */
+  (() => {
+    const root = $('[data-hatch]');
+    if (!root) return;
+    // VillageJoeNames.firstNames / lastNames and VillageJoeTrait, Joe Town 20.0.
+    const FIRST = 'Joe Joe Joe Jo Joey Josie Jojo Joanna Pip Clover Nugget Barnaby Hattie Wren Biscuit Marigold Tuck Dot Gus Penny Rosco Fern Otis Mabel Juniper Waffles Pickles Hazel Ike Lottie Mo Nell Ozzie Poppy Quill Ruby Sully Tilly Violet Wally Zeke Ada Bert Cora Dash Edie Flint Ginny Hank Iris Jasper Kit Lulu Milo Nora Olive Percy Queenie Rufus Sage Theo Una Vern Winnie Bea Cosmo Daisy Elmer Frankie Goldie Homer Ivy June Kernel Lark Maple Ned Opal Peaches Rusty Sprout Taffy Button Cricket Dumpling Fig Gravy Honey'.split(' ');
+    const LAST = 'Featherstone Pebblecomb Hayloft Brightwing Cornwallow Puddleford Speckle Dustbath Wattle Grainger Henley Coopersmith Bramblewing Fenceperch Tumbleweed Sunbeak Mudpuddle Barleycorn Thistledown Oakroost Gravelfoot Nestwhistle Crumbcatcher Seedwell Roostworth Featherby Eggleston Clucksworth Scratchley Wormsley Haybale Kettleby Ploughman Gristmill Larkspur Mossbottom Puddingfoot Quillfeather Rainbarrel Strawberry Toadstool Upwind Vanefield Windrow Yarrow Applecart Buttercup Cobblestone'.split(' ');
+    const TRAITS = [
+      ['Brave', '+6% damage in battle.'], ['Hardy', '+8% health in battle.'],
+      ['Quick to Mend', 'Back on their feet twice as fast after a fall.'], ['Sharp-Eyed', '+5% fire rate on a defense they keep.'],
+      ['Steady', '+4% health and +2% damage.'], ['Lucky', '+2% raid loot when they fight.'],
+      ['Loud', '+3% damage, and +3% fire rate as a keeper.'], ['Gentle', 'Their eggs hatch an hour sooner.']
+    ];
+    const KINDS = $$('[data-hatch-kind-option]', root).map(o => ({ strip: o.dataset.strip, name: o.textContent.trim() }));
+    const unit = $('[data-hatch-unit]', root);
+    const egg = $('[data-hatch-egg]', root);
+    const nameOut = $('[data-hatch-name]', root);
+    const kindOut = $('[data-hatch-kind]', root);
+    const traitsOut = $('[data-hatch-traits]', root);
+    const go = $('[data-hatch-go]', root);
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    let busy = false;
+    const show = () => {
+      const kind = pick(KINDS);
+      // As in the game: about two in three Joes have one trait, one in twelve has two.
+      const roll = Math.floor(Math.random() * 12);
+      const traits = roll >= 8 ? [] : roll === 0 ? [...new Set([pick(TRAITS), pick(TRAITS)])] : [pick(TRAITS)];
+      unit.style.setProperty('--strip', `url(/${art(kind.strip)})`);
+      nameOut.textContent = `${pick(FIRST)} ${pick(LAST)}`;
+      kindOut.textContent = kind.name;
+      traitsOut.replaceChildren(...(traits.length ? traits : [['No trait yet', 'Earns a name for itself in the raids.']]).map(([n, s]) => {
+        const li = document.createElement('li');
+        const b = document.createElement('strong');
+        b.textContent = n;
+        li.append(b, ` ${s}`);
+        if (!traits.length) li.className = 'is-none';
+        return li;
+      }));
+      root.classList.remove('is-hatching');
+      root.classList.add('is-born');
+    };
+    go.addEventListener('click', () => {
+      if (busy) return;
+      busy = true;
+      root.classList.remove('is-born');
+      root.classList.add('is-hatching');
+      Sound.play('tap_magic', 0.4, true);
+      buzz(10);
+      setTimeout(() => { show(); Sound.play('chicken_cluck', 0.45, true); busy = false; }, motion ? 820 : 60);
+      track('joe_hatch', {});
+    });
+    egg.addEventListener('click', () => go.click());
+  })();
+
+  /* Night watch: visitors prowl until the Alarm Bell rings (17.0) ------- */
+  (() => {
+    const root = $('[data-night]');
+    if (!root) return;
+    const bell = $('[data-night-bell]', root);
+    const out = $('[data-night-out]', root);
+    const visitors = $$('[data-visitor]', root);
+    const names = visitors.map(v => v.dataset.visitor);
+    let streak = 0;
+    let timer = 0;
+    bell.addEventListener('click', () => {
+      if (root.classList.contains('is-chasing')) return;
+      root.classList.add('is-chasing');
+      streak += 1;
+      const who = pick2(names);
+      out.textContent = `Tonight’s prowler was a ${who}. The watch chased it off and paid the bounty${streak > 1 ? `, and the streak is ${streak} nights` : ''}.`;
+      Sound.play('war_horn', 0.35, true);
+      buzz([10, 40, 10]);
+      track('night_bell', {});
+      clearTimeout(timer);
+      timer = setTimeout(() => root.classList.remove('is-chasing'), motion ? 2600 : 400);
+    });
+    function pick2(list) { return list[Math.floor(Math.random() * list.length)]; }
+  })();
+
+  /* Lucky Meter: ten bulbs, the tenth pull is three of a kind (20.0) --- */
+  (() => {
+    const root = $('[data-meter]');
+    if (!root) return;
+    const bulbs = $$('.bulb', root);
+    const out = $('[data-meter-out]', root);
+    const btn = $('[data-meter-pull]', root);
+    // The game's reel strips (LuckyCoopRules.reels), so a demo pull lands as often as a real one.
+    const strip = (c) => { const pools = Object.entries(c); const outS = []; const n = pools.reduce((a, [, v]) => a + v, 0); const left = pools.map(([k, v]) => [k, v]); while (outS.length < n) left.forEach(p => { if (p[1] > 0) { outS.push(p[0]); p[1] -= 1; } }); return outS; };
+    const REELS = [strip({ corn: 6, coin: 5, egg: 4, clover: 2, gem: 2, rooster: 1 }), strip({ corn: 6, coin: 5, egg: 4, clover: 2, gem: 2, rooster: 1 }), strip({ corn: 5, coin: 5, egg: 4, clover: 2, gem: 2, rooster: 2 })];
+    const NAMES = { corn: 'Ears of Corn', coin: 'Gold Coins', egg: 'Golden Eggs', clover: 'Clovers', gem: 'Feather Gems', rooster: 'Golden Roosters' };
+    const ONE = { corn: 'Corn', coin: 'Gold Coin', egg: 'Golden Egg', clover: 'Clover', gem: 'Feather Gem', rooster: 'Golden Rooster' };
+    let lit = 0;
+    const paint = () => bulbs.forEach((b, i) => b.classList.toggle('is-lit', i < lit));
+    btn.addEventListener('click', () => {
+      let s = REELS.map(r => r[Math.floor(Math.random() * r.length)]);
+      let triple = s[0] === s[1] && s[1] === s[2];
+      let forced = false;
+      if (!triple && lit >= 9) {
+        // LuckyCoopRules.guaranteedWeights: which three of a kind a full meter lands on, out of 100.
+        let roll = Math.random() * 100;
+        const sym = [['corn', 28], ['coin', 26], ['egg', 18], ['clover', 10], ['gem', 12], ['rooster', 6]].find(([, w]) => (roll -= w) < 0)[0];
+        s = [sym, sym, sym]; triple = true; forced = true;
+      }
+      if (triple) {
+        lit = 0;
+        out.textContent = `Three ${NAMES[s[0]]}!${forced ? ' The Lucky Meter was full, so this pull had to land.' : ''}`;
+        root.classList.remove('is-win'); void root.offsetWidth; root.classList.add('is-win');
+        Sound.play('star_fanfare', 0.4, true);
+      } else {
+        lit = Math.min(9, lit + 1);
+        const pair = s[0] === s[1] ? s[0] : s[1] === s[2] ? s[1] : s[0] === s[2] ? s[0] : null;
+        out.textContent = pair ? `Two ${NAMES[pair]}: a pair pays a smaller prize. ${10 - lit} to go.` : `${ONE[s[0]]}, ${ONE[s[1]]}, ${ONE[s[2]]}: a handful of feed. ${10 - lit} to go.`;
+        Sound.play('ui_click', 0.3, true);
+      }
+      paint();
+      buzz(8);
+      track('lucky_demo_pull', {});
+    });
+    paint();
+  })();
+
   /* Trailer ------------------------------------------------------------- */
   (() => {
     const dialog = $('[data-trailer-dialog]');
@@ -1097,7 +1218,7 @@
   /* Scroll reveal ------------------------------------------------------- */
   if (hasIO && motion) {
     // Cards inside a phone swipe rail are already in place when they slide in.
-    const targets = $$('main section:not(.hero):not(.eras) .section-head, .postcard, .hen, .knock-card, .army, .roster-title, .hours-view, .figurine, .device, .promises li, .mode, .campaign, .update, .faq details, .hero-card, .pond-play');
+    const targets = $$('main section:not(.hero):not(.eras) .section-head, .postcard, .hen, .knock-card, .army, .roster-title, .hours-view, .figurine, .device, .promises li, .mode, .campaign, .update, .faq details, .hero-card, .pond-play, .next .chapter, .stroll > *, .hatch-card, .ui-shot, .titles, .flock-life li, .code li, .crews li, .prowl, .lucky-grid > *');
     const groups = new Map();
     targets.filter(el => !(phone.matches && el.closest('[data-rail]'))).forEach(el => {
       const key = el.parentElement;
