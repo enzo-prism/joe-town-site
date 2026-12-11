@@ -13,7 +13,7 @@ An audit of GA4, Google Search Console and on-page SEO for https://gojoetown.com
 | Area | Finding | Action |
 | --- | --- | --- |
 | GA4 tag | One tag on `index.html`, correct ID, events fire (`page_view`, `sound_toggle` and the rest return 204). | Kept. |
-| GA4 scroll | `scroll` (90%) was sent on every page load with no scrolling. `gtag.js` came from cache at about 40 ms, before `style.css` (86 ms) and before parsing finished (128 ms), and measured a one-screen document. Every visit looked like a full read. | GA4's enhanced-measurement Scrolls switched off; `js/main.js` sends the same `scroll` event (`percent_scrolled: 90`) only after a real scroll. `gtag.js` stays `async`. A first attempt with `defer` (ddde62c) stopped the false scroll but made GA4 hold the first `page_view` about 5 s (`tfd` 5128 and 5333 ms, against 65–185 ms with `async`), and a bounce at 0.6 s sent nothing, so it was reverted. The validator requires `async` and the scroll call. |
+| GA4 scroll | `scroll` (90%) was sent on every page load with no scrolling. `gtag.js` came from cache at about 40 ms, before `style.css` (86 ms) and before parsing finished (128 ms), and measured a one-screen document. Every visit looked like a full read. | GA4's enhanced-measurement Scrolls switched off; `js/main.js` sends the same `scroll` event (`percent_scrolled: 90`) only after a real scroll. `gtag.js` stays `async`. A first attempt loaded `gtag.js` with `defer` (ddde62c); it also stopped the false scroll, but it depends on load timing, so it was replaced by the event above (e8b646d). The validator requires `async` and the scroll call. |
 | GA4 key events | Only GA's default placeholders; `app_store_click` (the site's one conversion) was not a key event. | Marked `app_store_click` as a key event. |
 | GA4 parameters | No custom dimensions, so `placement`, `unit`, `era` and the rest could not be reported. | Registered 10 event-scoped dimensions (README lists them). |
 | GA4 retention | Event data retention was 2 months. | Set to 14 months. |
@@ -36,4 +36,12 @@ An audit of GA4, Google Search Console and on-page SEO for https://gojoetown.com
 
 ## Receipts
 
-Filled in after the deploy below.
+- Commits on `main` and `prod`: `ddde62c` (SEO pass and the first scroll fix), `e8b646d` (async tag, scroll event from `main.js`), then this record. Vercel production deployments READY for each (`joe-town-site-l1s9h3et0…`, `joe-town-site-1nes18jk1…`).
+- Live checks after `e8b646d`: home loads `gtag.js` async and `main.js?v=20261211-a1`; a fresh load sends `page_view` only (no `scroll`); scrolling to the bottom sends `scroll` with `percent_scrolled=90` (204). `llms.txt` 200 `text/plain`, `site.webmanifest` 200 `application/manifest+json`, `images/favicon-192.png` 200. Every page serves its title, description, canonical, Open Graph and Twitter tags, the 48 px favicon link and the manifest link.
+- GA4 admin (property *Joe Town, Marketing Site*): `app_store_click` marked as a key event; event data retention 2 → 14 months; stream URL `https://www.gojoetown.com` → `https://gojoetown.com`; enhanced-measurement Scrolls off (the rest on); 10 custom dimensions created. Search Console link already present.
+- Search Console: `https://gojoetown.com/sitemap.xml` resubmitted (Submitted Dec 11, 2026). URL Inspection: `press.html` moved from unknown to *Discovered – currently not indexed*; indexing requested for `press.html` and `/`.
+- `www.gojoetown.com` 308: pending Enzo's approval to attach the domain to the Vercel project (until then Vercel answers www with a 307 to the apex).
+
+### Note on page_view timing
+
+From about 07:20 Pacific on December 11 the first `page_view` reached Google about 5 s after load (`tfd` ≈ 5,000 ms) with either `defer` or `async`; the two samples taken before then were sent at once (65 and 185 ms). This is GA4 batching, not data loss: with `fetch` and `sendBeacon` wrapped in the page, a visitor who left after 0.4 s still sent `page_view` on `pagehide`. Nothing to change.

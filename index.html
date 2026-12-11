@@ -9,8 +9,9 @@
   <meta name="theme-color" content="#9fdcff">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
-  <!-- Google tag (gtag.js). Keep async: with defer GA4 holds the first page_view about 5 s and
-       loses quick bounces. Enhanced-measurement scrolls are off; js/main.js sends scroll at 90%. -->
+  <!-- Google tag (gtag.js), async as Google ships it. GA4's own scroll tracking is off for this
+       stream (a cached gtag.js measured the page before layout and logged 90% on every load);
+       js/main.js sends scroll at 90% after a real scroll. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

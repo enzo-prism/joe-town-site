@@ -205,11 +205,11 @@ def main() -> int:
         fail(errors, f"index.html: expected one GA loader for {GA_ID}; found {loader_count}")
     if config_count != 1:
         fail(errors, f"index.html: expected one GA config for {GA_ID}; found {config_count}")
-    # gtag.js stays async (defer holds the first page_view about 5 s and loses bounces).
-    # GA4's own scroll tracking is off for the stream because a cached gtag.js measured the
-    # page before layout and logged 90% on every visit; main.js sends scroll after a real one.
+    # gtag.js stays async, as Google ships it. GA4's own scroll tracking is off for the stream
+    # because a cached gtag.js measured the page before layout and logged 90% on every visit;
+    # main.js sends scroll after a real one.
     if not re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', index):
-        fail(errors, "index.html: load gtag.js with async (defer delays page_view)")
+        fail(errors, "index.html: load gtag.js with async, as in Google's snippet")
     if "track('scroll', { percent_scrolled: 90 })" not in (ROOT / "js" / "main.js").read_text(encoding="utf-8"):
         fail(errors, "js/main.js: must send scroll at 90% (GA4 enhanced scrolls are off)")
 
