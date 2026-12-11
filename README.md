@@ -11,15 +11,16 @@ python3 scripts/launch_state.py      # release copy matches release.json
 git diff --check
 ```
 
-The validator checks every local reference (including `<source>`, `srcset` and inline `style="…url()"`), image aspect ratios and alt text, duplicate IDs, broken fragments, the single GA4 installation, qualified tracking language, that release claims appear only inside `rel:` markers and match `release.json`, stale v11 wording, banned third-party game terms, SHA-256 of every shipped image, clip and sound against `docs/V16_ASSET_PROVENANCE.json`, unreferenced files, that every sound cue exists, video attributes (decorative clips `muted playsinline preload="none"`, never `autoplay`), per-clip byte budgets, a 2.2 MB desktop first-view budget (fonts excluded), CSS asset targets and JavaScript syntax. GitHub Actions runs it on pull requests and main.
+The validator checks every local reference (including `<source>`, `srcset` and inline `style="…url()"`), image aspect ratios and alt text, duplicate IDs, broken fragments, the single GA4 installation (loaded with `defer`), per-page SEO and social tags (title ≤ 60, description 70–160, canonical, Open Graph, Twitter, favicon, manifest), sitemap and robots, `llms.txt` links, qualified tracking language, that release claims appear only inside `rel:` markers and match `release.json`, stale v11 wording, banned third-party game terms, SHA-256 of every shipped image, clip and sound against `docs/V16_ASSET_PROVENANCE.json`, unreferenced files, that every sound cue exists, video attributes (decorative clips `muted playsinline preload="none"`, never `autoplay`), per-clip byte budgets, a 2.2 MB desktop first-view budget (fonts excluded), CSS asset targets and JavaScript syntax. GitHub Actions runs it on pull requests and main.
 
 Also check in a browser at 320×640, 375×667, 390×844, 430×932, 844×390 (landscape), 768×1024 and 1440×900, in Chromium and WebKit (iPhones run Safari): the phone dock (hidden by the hero buttons, the eras scene, the closing, the menu and the trailer), the menu sheet, the swipe rails and their dots, the eras swipe, header and mobile menu, hero loop and walkers, the eras scroll (farm → city → orbit, tabs, fits the phone screen), postcards, flock costume switch and pecks, raid captions and replay, knock-down cards, the duel, figurines, the pond ripples, hero skins, sound toggle, trailer dialog, motion toggle (persists on reload), reduced motion and no JavaScript. `python3 -m http.server` handles video range requests poorly, so judge Safari video on the Vercel preview.
 
 ## Page and assets
 
-- `index.html`: the page (sections listed in `DESIGN.md`), trailer dialog, VideoGame + FAQPage structured data, release markers.
+- `index.html`: the page (sections listed in `DESIGN.md`), trailer dialog, WebSite + VideoGame (with trailer VideoObject) + FAQPage structured data, release markers.
 - `press.html`: press kit (release status, fact sheet, what's new, trailer, screenshots, downloadable game art, app icon, contact). No analytics.
 - `privacy.html`: game vs website data. No analytics.
+- `robots.txt`, `sitemap.xml` (bump `lastmod` when a page changes), `llms.txt` (plain-language summary for AI assistants; keep it free of version numbers), `site.webmanifest`, `favicon.ico` (48×48, the size Google Search uses) and `images/favicon-*.png`.
 - `css/style.css`: the toy-box design system, layouts, motion, no-JS fallbacks, sub-page styles.
 - `js/main.js`: progressive enhancement only: motion preference, sound beds and cues, header and nav, clip playback, raid captions and the stage 14/45 raid switch, eras scroll morph, walkers, flock, the lighting slider, knock-down, the army stage, spell marquee, figurines, animated heroes with outfits and abilities, koi pond canvas, trailer dialog, reveals; on phones the dock, menu sheet, swipe rails, eras swipe and haptics. GA4 events: `app_store_click` (placements `header`, `hero`, `dock`, `closing`), `army_pick`, `army_strike`, `era_tab`, `flock_costume`, `flock_tap`, `hero_ability`, `hero_skin`, `hour_pick`, `hour_slide`, `knock_down`, `motion_toggle`, `pond_tap`, `rail_swipe`, `raid_replay`, `raid_switch`, `result_sound`, `sound_toggle`, `trailer_open`.
 - `images/v16/video/`: in-engine clips (AV1 WebM + H.264 MP4 + WebP poster; widths picked with `<source media>`), the three lighting stills (`tod-*`), the 36 s trailer and its poster.
@@ -29,7 +30,16 @@ Also check in a browser at 320×640, 375×667, 390×844, 430×932, 844×390 (lan
 - `scripts/export_sprites.py`: re-exports every sprite in `images/v16/art/` (plus any names given) from a game checkout. Strips keep full size.
 - `scripts/provenance.py`: rewrites `docs/V16_ASSET_PROVENANCE.json` after any asset change.
 - `scripts/footage/`: how the media is made: `VillageSnapshotQA-capture.patch` and `VillageSnapshotQA-capture-v164.patch` (QA-harness capture flags for game 16.0 and 16.4), `cap.sh` (deterministic frames → master), `capture-v164.sh` (every shot, from game 16.4; `capture-v16.sh` is the 16.0 run the trailer came from), `enc.sh`, `encode-v16.sh` and `encode-v164.sh` (masters → site clips and lighting stills), `trailer/` (cards, social card and trailer cut).
+- `docs/ANALYTICS_SEO_2026_12_11.md`: GA4, Search Console and SEO audit, settings and receipts.
 - `docs/WEBSITE_V16_2026_12_10.md`: the v16 redesign's record, checks and deploy receipts. `docs/WEBSITE_V16_MOBILE_2026_12_10.md`: the phone pass that followed it. `docs/WEBSITE_V164_2026_12_10.md`: the 16.4 pass (army, heroes, lighting, stage 45 raid, Mac release state). `docs/archive/`: earlier design contracts, provenance and release records (historical). `art/`: the old v11 Blender hero source (historical, not deployed).
+
+## Analytics and search
+
+- **GA4**: property *Joe Town, Marketing Site* (account Joe Town), web stream `https://gojoetown.com`, measurement ID `G-3XJQL5PVS1`, on `index.html` only. The tag loads with `defer`, never `async`: a cached async `gtag.js` ran before the page was parsed and logged a false 90% `scroll` on every visit (fixed December 11, 2026). Enhanced measurement is on (page views, scrolls, outbound clicks, site search, forms, video, file downloads).
+- **Key event**: `app_store_click`. Event data retention: 14 months.
+- **Custom dimensions** (event scope): `placement` (App Store placement), `unit` (Army unit), `era`, `costume` (Flock costume), `building` (Knocked down building), `raid`, `hero`, `skin` (Hero skin), `hour` (Hour of day), `on` (Toggle state). Register any new event parameter the same day it ships, or reports cannot show it.
+- **Search Console**: domain property `gojoetown.com`, verified by DNS TXT on Vercel DNS, linked to the GA4 property. `sitemap.xml` is submitted there; resubmit it and request indexing for any new page.
+- `www.gojoetown.com` should redirect permanently (308) to `https://gojoetown.com/`. Audit, settings and receipts: `docs/ANALYTICS_SEO_2026_12_11.md`.
 
 ## Product truth — December 10, 2026
 

@@ -205,6 +205,50 @@ def main() -> int:
         fail(errors, f"index.html: expected one GA loader for {GA_ID}; found {loader_count}")
     if config_count != 1:
         fail(errors, f"index.html: expected one GA config for {GA_ID}; found {config_count}")
+    # A cached async gtag.js runs before the page is parsed and styled, sees a one-screen
+    # document and logs a false 90% scroll on every visit. defer runs it after layout.
+    if not re.search(r'<script defer src="https://www\.googletagmanager\.com/gtag/js', index):
+        fail(errors, "index.html: load gtag.js with defer, not async (false scroll events)")
+
+    # Search and social basics on every page.
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Sitemap: https://gojoetown.com/sitemap.xml" not in robots:
+        fail(errors, "robots.txt: must point to https://gojoetown.com/sitemap.xml")
+    for path in HTML_FILES:
+        text = html_text[path]
+        name = path.relative_to(ROOT)
+        url = "https://gojoetown.com/" + ("" if path.name == "index.html" else path.name)
+        title = re.search(r"<title>([^<]+)</title>", text)
+        if not title or len(title.group(1)) > 60:
+            fail(errors, f"{name}: needs a <title> of at most 60 characters")
+        description = re.search(r'<meta name="description" content="([^"]+)">', text)
+        if not description or not 70 <= len(description.group(1)) <= 160:
+            fail(errors, f"{name}: meta description must be 70-160 characters")
+        if f'<link rel="canonical" href="{url}">' not in text:
+            fail(errors, f"{name}: canonical must be {url}")
+        if f"<loc>{url}</loc>" not in sitemap:
+            fail(errors, f"sitemap.xml: missing {url}")
+        for key in ("og:title", "og:description", "og:image", "og:image:alt", "twitter:card",
+                    "twitter:title", "twitter:description", "twitter:image"):
+            if not re.search(rf'<meta (?:property|name)="{re.escape(key)}" content="[^"]+">', text):
+                fail(errors, f"{name}: missing {key}")
+        if f'<meta property="og:url" content="{url}">' not in text:
+            fail(errors, f"{name}: og:url must be {url}")
+        for tag in ('<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="manifest" href="/site.webmanifest">'):
+            if tag not in text:
+                fail(errors, f"{name}: missing {tag}")
+    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
+    for icon in manifest.get("icons", []):
+        if not (ROOT / icon["src"].lstrip("/")).is_file():
+            fail(errors, f"site.webmanifest: icon {icon['src']} does not exist")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if not llms.startswith("# Joe Town\n"):
+        fail(errors, "llms.txt: must start with '# Joe Town'")
+    for path in HTML_FILES:
+        url = "https://gojoetown.com/" + ("" if path.name == "index.html" else path.name)
+        if f"({url})" not in llms:
+            fail(errors, f"llms.txt: missing a link to {url}")
 
     for path in HTML_FILES:
         text = html_text[path]
@@ -379,7 +423,7 @@ def main() -> int:
     print(
         "Site validation passed: "
         f"{total_refs} HTML references, {total_ids} IDs, image alts/dimensions, "
-        "GA singleton, tracking language, release markers, third-party terms, "
+        "GA singleton (deferred), SEO and social tags, sitemap, llms.txt, manifest, tracking language, release markers, third-party terms, "
         "v16 provenance, unused files, sound cues, video budgets, first-view weight, CSS assets, "
         "and JavaScript syntax."
     )

@@ -1,0 +1,24 @@
+# Joe Town
+
+> Joe Town is a base-building strategy game for iPhone, iPad and Mac about a town run by chickens. Players grow the same village from a timber farm into a streetcar city and an orbital station, train a flock army and raid rival towns and sixty campaign stages. Made by Design Prism. One purchase on the App Store covers iPhone, iPad and Mac, with no ads and no in-app purchases.
+
+Key facts:
+
+- Genre: base-building strategy. Build and upgrade the town around its Throne Hall, design its defenses, train troops and heroes (King Joe, Queen Cluck, Brawler Joe, Feather Archer and more), then raid.
+- Platforms: iPhone and iPad (iOS and iPadOS 17 or later) and Mac (macOS 14 or later).
+- Business model: one purchase. No ads, no in-app purchases, no accounts.
+- Privacy: the game has no analytics, advertising or gameplay tracking. Villages are saved on each device and core play works offline. Game Center is optional and handled by Apple.
+- Devices: each device keeps its own town. A town can be moved between devices by hand with a `.joetown` file (AirDrop or Files); there is no automatic sync.
+- Website media: real in-engine footage, game sprites and the game's own sounds and music.
+- Release status, versions and price change by platform with each update. The press kit carries the current release status; the App Store listing is the source of truth.
+
+## Pages
+
+- [Joe Town home](https://gojoetown.com/): the game, its eras, the flock, raids, heroes, pricing and FAQ, with in-engine footage and the trailer.
+- [Press kit](https://gojoetown.com/press.html): fact sheet, release status, what's new, trailer, screenshots, downloadable game art, logo and app icon.
+- [Privacy](https://gojoetown.com/privacy.html): how the game and this website handle data.
+
+## Links
+
+- [Joe Town on the App Store](https://apps.apple.com/app/id6790244910)
+- [Design Prism](https://www.design-prism.com/): the studio that makes Joe Town; contact for press, support and privacy questions.

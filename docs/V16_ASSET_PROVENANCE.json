@@ -203,6 +203,13 @@
       "bytes": 868
     },
     {
+      "path": "images/favicon-192.png",
+      "kind": "app-icon",
+      "source": "AppIcon icon_1024.png",
+      "sha256": "4941467c4d0c9176601d6b9ae494b77b282c009b9f87d8c9ac1de535b1327b7a",
+      "bytes": 62315
+    },
+    {
       "path": "images/favicon-32.png",
       "kind": "app-icon",
       "source": "AppIcon icon_1024.png",

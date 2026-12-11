@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Joe Town — Build a chicken town, from watermill to orbit</title>
-  <meta name="description" content="Joe Town is a base-building strategy game about a town run by chickens. Grow a timber farm into a streetcar city and an orbital station, train a flock and raid rivals. iPhone, iPad and Mac. One purchase, no ads, no in-app purchases.">
+  <meta name="description" content="Joe Town is a base-building strategy game about a town run by chickens. Grow a timber farm into a streetcar city and an orbital station. iPhone, iPad and Mac.">
   <link rel="canonical" href="https://gojoetown.com/">
   <meta name="theme-color" content="#9fdcff">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
+  <!-- Google tag (gtag.js). defer, not async: a cached gtag.js otherwise runs before the page is
+       parsed and styled, sees a one-screen-tall document and logs a false 90% scroll on every visit. -->
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -36,10 +37,12 @@
   <meta name="twitter:image" content="https://gojoetown.com/images/v16/og.jpg">
   <meta name="twitter:image:alt" content="The same Joe Town village as a timber farm, a streetcar city and an orbital station, with the chicken flock in front.">
 
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +53,21 @@
   <link rel="stylesheet" href="css/style.css?v=20261210-d2">
   <script>document.documentElement.classList.add('js');</script>
 
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Joe Town",
+  "alternateName": "GoJoeTown",
+  "url": "https://gojoetown.com/",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Design Prism",
+    "url": "https://www.design-prism.com/"
+  }
+}
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +110,8 @@
     "description": "In-engine footage of Joe Town: the same village as a timber farm, a streetcar city and an orbital station, the flock at work and a raid.",
     "thumbnailUrl": "https://gojoetown.com/images/v16/video/trailer.poster.jpg",
     "contentUrl": "https://gojoetown.com/images/v16/video/trailer-1280.mp4",
-    "uploadDate": "2026-12-10"
+    "uploadDate": "2026-12-10T00:00:00-08:00",
+    "duration": "PT36S"
   }
 }
   </script>
