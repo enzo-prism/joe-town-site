@@ -39,7 +39,7 @@ Also check in a browser at 320×640, 375×667, 390×844, 430×932, 844×390 (lan
 - **Key event**: `app_store_click`. Event data retention: 14 months.
 - **Custom dimensions** (event scope): `placement` (App Store placement), `unit` (Army unit), `era`, `costume` (Flock costume), `building` (Knocked down building), `raid`, `hero`, `skin` (Hero skin), `hour` (Hour of day), `on` (Toggle state). Register any new event parameter the same day it ships, or reports cannot show it.
 - **Search Console**: domain property `gojoetown.com`, verified by DNS TXT on Vercel DNS, linked to the GA4 property. `sitemap.xml` is submitted there; resubmit it and request indexing for any new page.
-- `www.gojoetown.com` should redirect permanently (308) to `https://gojoetown.com/`. Audit, settings and receipts: `docs/ANALYTICS_SEO_2026_12_11.md`.
+- `www.gojoetown.com` is attached to the Vercel project as a permanent (308) redirect to `https://gojoetown.com/`. Audit, settings and receipts: `docs/ANALYTICS_SEO_2026_12_11.md`.
 
 ## Product truth — December 10, 2026
 
