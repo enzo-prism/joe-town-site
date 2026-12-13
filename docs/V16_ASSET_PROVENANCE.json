@@ -1,5 +1,6 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
+  "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
   "game_repository": "enzo-prism/joe-town",
   "game_source_commit": "97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, built at 8830286). Sprites, the 17-20 footage and the in-game screens come from this commit; earlier art re-exported from it is byte-identical. The 16.4 footage was captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).",
   "app_store_public_version_at_capture": "iPhone and iPad 16.4; Mac 15.2 with 16.4 in App Review; 17.0-20.0 in TestFlight (2026-12-11)",
@@ -237,6 +238,377 @@
       "source": "hand-written SVG",
       "sha256": "8bdc55ba7a222a021ecbf1d97d3013787ac9b391f9b5ea1b2f71d751e35a528e",
       "bytes": 4412
+    },
+    {
+      "path": "images/sunrise/battle.webp",
+      "kind": "in-engine 29.1",
+      "source": "Village snapshot, roof regression capture",
+      "sha256": "a8ea835456cc1906f449db43e9918a1f749270d584dc6a5d4bb2a3d53e8e0c5f",
+      "bytes": 189564
+    },
+    {
+      "path": "images/sunrise/bldg_flower_patch.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/bldg_flower_patch.png",
+      "sha256": "92e5227fde27e368f0f2a5f71b3bf1b7d3a6b887f4f18954989d82820a09d628",
+      "bytes": 12158
+    },
+    {
+      "path": "images/sunrise/butterfly.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/prop_butterfly.png",
+      "sha256": "8cc5e1f04f171db82a01c15bc12a82b5731ed83876f374d341b54755da04d5fe",
+      "bytes": 2466
+    },
+    {
+      "path": "images/sunrise/chick4.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "9f3c3d5fdd23d1989d51e5cb68c5b9942d66347e725a159315675d2cc5c8f222",
+      "bytes": 10502
+    },
+    {
+      "path": "images/sunrise/chick5.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "336feee1e4470d54464e7d26093990bdff32080ea37ea6ec43485ef0bd75444b",
+      "bytes": 11014
+    },
+    {
+      "path": "images/sunrise/city.webp",
+      "kind": "in-engine 29.1",
+      "source": "Village snapshot, roof regression capture",
+      "sha256": "c1f2c1742b2c0b50c83d9eaa5472e4baa602e3c0a2908171ee3734015588b09c",
+      "bytes": 166100
+    },
+    {
+      "path": "images/sunrise/friend0.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "7cfb1f84750e74a1f0dc42228fc8eb587954a891d28e7aaeec6d100b067ae816",
+      "bytes": 26042
+    },
+    {
+      "path": "images/sunrise/friend1.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "e701005d3f34dbde14b55cb8eae6190be07b9a405d278aebfab4aaf519a8f04c",
+      "bytes": 26710
+    },
+    {
+      "path": "images/sunrise/friend2.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "163a2c77160fe6963a22a0e4a316631381c833de208e1c39402b4cd6b2e47e24",
+      "bytes": 25220
+    },
+    {
+      "path": "images/sunrise/friend3.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "ed6ac7718da8e1807ed115ef98e48d0ad7b8b2ccbbc614ebc43f3f54b7c6dda4",
+      "bytes": 27516
+    },
+    {
+      "path": "images/sunrise/friend4.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "7cfd17b56bb45a3248ab24d30bcc37c93e082dcccf1c7c57064d7018072f3a38",
+      "bytes": 21666
+    },
+    {
+      "path": "images/sunrise/friend5.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "18bf467d1f5683cc5f67fcd418fb1132883c5254d1b45c55303d57f56329fbae",
+      "bytes": 21418
+    },
+    {
+      "path": "images/sunrise/hall11.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall11.png",
+      "sha256": "93377290e54fbf763e08d2c9aabd4c4f0fcd135cbc12c5ab09a3f01d030f39d5",
+      "bytes": 55282
+    },
+    {
+      "path": "images/sunrise/hall12.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall12.png",
+      "sha256": "375564b4037b6be8b53da911577a25c6ac1124ffc800c7872086b92cab330259",
+      "bytes": 50982
+    },
+    {
+      "path": "images/sunrise/hall13.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall13.png",
+      "sha256": "10dec426d40d12ad10a2d1ddddfee0b708dcf3c4c3855b945ff9f25fb6306cdc",
+      "bytes": 49498
+    },
+    {
+      "path": "images/sunrise/hall14.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall14.png",
+      "sha256": "bae0c3032bb6db6f86ea7c36e3edd8e515f6a55a25bf904454816f2a1a07c9df",
+      "bytes": 56754
+    },
+    {
+      "path": "images/sunrise/hall15.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall15.png",
+      "sha256": "10fd299a01cdc73b4bdf18581fa65069a32578537a6c2eaecfa56cefa5564bcd",
+      "bytes": 59282
+    },
+    {
+      "path": "images/sunrise/hall16.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall16.png",
+      "sha256": "7b815bcb818fc76f48f8b3e6720b1cb6e59f6ce85df5e0e8d96c959ffe8e1d33",
+      "bytes": 60114
+    },
+    {
+      "path": "images/sunrise/hall17.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall17.png",
+      "sha256": "ea7f10f96e0e552e992e3d52eeb59f9368e9e3c78b9034d24e4ef2ca0255a316",
+      "bytes": 69202
+    },
+    {
+      "path": "images/sunrise/hall18.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall18.png",
+      "sha256": "2701f7948435bf486494de0093e607657da0076f4e3682e695857f49b8f053fe",
+      "bytes": 46490
+    },
+    {
+      "path": "images/sunrise/hall19.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall19.png",
+      "sha256": "2fec63fd1c3ffda7ed746a868d31f36a5660e502d91fb9e1588a24e19d26646d",
+      "bytes": 63258
+    },
+    {
+      "path": "images/sunrise/hall20.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/cosmos_hall20.png",
+      "sha256": "57c4bb57bd85d1b16279fdf97ce886c9c2508c82f225c3bdae9de21bc152be6f",
+      "bytes": 61198
+    },
+    {
+      "path": "images/sunrise/home.webp",
+      "kind": "in-engine 29.1",
+      "source": "Village snapshot, roof regression capture",
+      "sha256": "31f1b7c48bb3eb3014b3d1526e46e3112207d89bec74d348ef1fe478e5df4b5c",
+      "bytes": 187720
+    },
+    {
+      "path": "images/sunrise/joe.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "68afc8473d5b8907670bc22451858d880aa55dab87425efb3372298335160b92",
+      "bytes": 25526
+    },
+    {
+      "path": "images/sunrise/mac0.webp",
+      "kind": "gameplay 24.0",
+      "source": "Mac store capture set, build 116",
+      "sha256": "bd4c57439e43055ae7ab1ade4f23c75eba65a9b3c399c65ab2f5a2f3ff97985e",
+      "bytes": 215546
+    },
+    {
+      "path": "images/sunrise/mac1.webp",
+      "kind": "gameplay 24.0",
+      "source": "Mac store capture set, build 116",
+      "sha256": "c51d4a50422e86f7225e8d582d4f243c2c8ee2841e101e92df5cffed99c9f8d8",
+      "bytes": 264736
+    },
+    {
+      "path": "images/sunrise/mac2.webp",
+      "kind": "gameplay 24.0",
+      "source": "Mac store capture set, build 116",
+      "sha256": "1f8fbe5d27f038653569dfb86a845ba52aefefb343cb345474d54e33116fd81c",
+      "bytes": 110884
+    },
+    {
+      "path": "images/sunrise/mac3.webp",
+      "kind": "gameplay 24.0",
+      "source": "Mac store capture set, build 116",
+      "sha256": "32aced5d043d19d152d61c588134d0e64e20f7c526c930b3d6091b9897058f23",
+      "bytes": 184072
+    },
+    {
+      "path": "images/sunrise/picnic.mp4",
+      "kind": "gameplay 29.0",
+      "source": "Joe Town - Harvest and Picnic.mp4",
+      "sha256": "26f5d1f4b63c5e43e4ba6039058687bc664809cbdb79d5185e178163085f38d2",
+      "bytes": 2682437
+    },
+    {
+      "path": "images/sunrise/preview.mp4",
+      "kind": "preview 29.0–29.1",
+      "source": "VillageFilm.swift, iPhone Picnic, JoeRig turntables and village music",
+      "sha256": "a94e5db3056a8733d125c62b04af18ab274347bd2fe97fe37c530a4ddd808a3c",
+      "bytes": 3270053
+    },
+    {
+      "path": "images/sunrise/share.jpg",
+      "kind": "site artwork",
+      "source": "docs/SUNRISE.md",
+      "sha256": "1262c391c3f2aa9f8769377ebd1c8ebeeaf0ca9bdd6b26d6fb7da83b98900d5b",
+      "bytes": 183480
+    },
+    {
+      "path": "images/sunrise/space.webp",
+      "kind": "in-engine 29.1",
+      "source": "Village snapshot, roof regression capture",
+      "sha256": "91de3792f73a08a1a2a9c9c1414a5b7941c69ca18bed15587c55fac3afa9f964",
+      "bytes": 200216
+    },
+    {
+      "path": "images/sunrise/spin0.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "62ba2b4e3694f982f10dbfe937d32f8263bea0ebf28cdec05219ec6534a4bc21",
+      "bytes": 299528
+    },
+    {
+      "path": "images/sunrise/spin1.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "61319365a5e94241e41f8b9df7ec3b865e00b1788ed40037378122fadbf0c19d",
+      "bytes": 303544
+    },
+    {
+      "path": "images/sunrise/spin2.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "e218c3815f6352cbf381192792d8acfc308d11142d1d947b8cbdb2dea5062239",
+      "bytes": 295200
+    },
+    {
+      "path": "images/sunrise/spin3.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "31fd42ca268c42afbd0143b4fac9113070454f214b7a44effeaf639a73d97ed5",
+      "bytes": 309024
+    },
+    {
+      "path": "images/sunrise/spin4.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "2cf5fe2ecaa8c48a666eb780aee106f63838486cf85deb8107866fec72221125",
+      "bytes": 251862
+    },
+    {
+      "path": "images/sunrise/spin5.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "515b7987176043c0f62fd6b9996a1019c102cc33fb20a66a0bbdfaf38b1c6809",
+      "bytes": 253090
+    },
+    {
+      "path": "images/sunrise/starflight.mp4",
+      "kind": "gameplay 24.0",
+      "source": "Mac store capture set, build 116",
+      "sha256": "e4befba0533b0c7aaecadc0516b46e151d5932fa27c5d0b2cbf54a33b0eda8df",
+      "bytes": 3887363
+    },
+    {
+      "path": "images/sunrise/treat0.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "7c584e996563a6f1619d92a8eb9526c0d907143a30ecb3d313f9222f1e4710b2",
+      "bytes": 197312
+    },
+    {
+      "path": "images/sunrise/treat1.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "71223b96703874bbe909be4118fa619a00c971347a95ae636826d0973f219856",
+      "bytes": 206532
+    },
+    {
+      "path": "images/sunrise/treat2.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "15a93b810c0fb1a14a2fde97c28cb92b84446b209ba09482ce291b38cbc2c630",
+      "bytes": 192466
+    },
+    {
+      "path": "images/sunrise/treat3.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "6fd5c4984f511de564217325a3e364f3dd4258c2d077b6e97137a32aa20d4358",
+      "bytes": 216632
+    },
+    {
+      "path": "images/sunrise/treat4.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "bb9e612258a77dced5db8da8958b9ce067cadabc1147ac02dd4d482a9093b48a",
+      "bytes": 154282
+    },
+    {
+      "path": "images/sunrise/treat5.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "a3410add9870d23de5bc8a438307896804d4b3900c2160f52bb9033f1c4779d3",
+      "bytes": 150688
+    },
+    {
+      "path": "images/sunrise/valley_berry.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/valley_berry.png",
+      "sha256": "ab8bcfd4e98e21e6ce7c52b554b2a841ff0c23602c46ccc8fe039888c9767b7d",
+      "bytes": 22826
+    },
+    {
+      "path": "images/sunrise/valley_caps.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/valley_caps.png",
+      "sha256": "1e0b227fad0580e93363ff708c9db32f4bdd12bae848b9c17681c486000cf6d7",
+      "bytes": 13636
+    },
+    {
+      "path": "images/sunrise/valley_cherry.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/valley_cherry.png",
+      "sha256": "20b77e6ae13a717ddeab775093c0a3bd38ceade49e3bfc1d70baeb4c2f172221",
+      "bytes": 35736
+    },
+    {
+      "path": "images/sunrise/valley_oak.webp",
+      "kind": "game-sprite 29.1",
+      "source": "VillageSprites/valley_oak.png",
+      "sha256": "64ee901aeb0d3b495c569e14e1bba74e4325525713f9d3744dd7f12dae81d9bc",
+      "bytes": 37480
+    },
+    {
+      "path": "images/sunrise/village-sm.webp",
+      "kind": "site artwork",
+      "source": "docs/SUNRISE.md",
+      "sha256": "27b3dd470ddf36c4b903d2e76eca8908d1fbb7023021b038195410321da31f07",
+      "bytes": 86330
+    },
+    {
+      "path": "images/sunrise/village.webp",
+      "kind": "site artwork",
+      "source": "docs/SUNRISE.md",
+      "sha256": "760d76267c56ca798f05ea1e980f4bcb831c56d2e31620b2a44058b0e2b37671",
+      "bytes": 199748
+    },
+    {
+      "path": "images/sunrise/wave.webp",
+      "kind": "JoeRig 29.1",
+      "source": "scripts/footage/Portraits.swift",
+      "sha256": "7336456237e7418fa31e09f5ccd1aaa1a762f508b76f76f79e6f6929ad4f49c1",
+      "bytes": 475282
+    },
+    {
+      "path": "images/sunrise/wordmark.svg",
+      "kind": "site artwork",
+      "source": "docs/SUNRISE.md",
+      "sha256": "fa6b9b3f1edfbd25444cb9052d44944ab935924411db874dee14d412e8f86353",
+      "bytes": 8431
     },
     {
       "path": "images/v16/app-icon-512.webp",

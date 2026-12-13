@@ -19,21 +19,6 @@
     if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
   }
 
-  /* Scroll depth. GA4's built-in scroll tracking is switched off for this stream: a cached
-     gtag.js runs before the page is laid out, sees a one-screen document and logged a 90%
-     scroll on every visit. This sends the same event and parameter, only after a real
-     scroll reaches 90% of the page. */
-  (() => {
-    let queued = false;
-    const check = () => {
-      queued = false;
-      if ((window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1) < 0.9) return;
-      window.removeEventListener('scroll', onScroll);
-      track('scroll', { percent_scrolled: 90 });
-    };
-    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-  })();
   // A light tap of haptics where the browser offers it (Android); silent elsewhere.
   const buzz = pattern => { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) { /* ignore */ } };
   const phone = window.matchMedia('(max-width: 760px)');
@@ -67,7 +52,6 @@
     btn.addEventListener('click', () => {
       stored = motion ? 'off' : 'on';
       setMotion(!motion, true);
-      track('motion_toggle', { on: motion });
     });
   });
 
@@ -107,7 +91,7 @@
     };
     const chooseBed = () => {
       const names = new Set(Array.from(visible, el => el.dataset.bed));
-      const want = !on ? null : names.has('raid') ? 'raid' : names.has('village') ? 'village' : null;
+      const want = !on || $('dialog[open]') ? null : names.has('raid') ? 'raid' : names.has('village') ? 'village' : null;
       if (want === current) return;
       if (current) { const old = bedAudio(current); fade(old, 0, 700, () => old.pause()); }
       current = want;
@@ -156,6 +140,7 @@
       const audio = bedAudio(current);
       if (document.hidden) audio.pause(); else { const p = audio.play(); if (p) p.catch(() => {}); }
     });
+    document.addEventListener('jt:dialog', chooseBed);
     return { play, isOn: () => on };
   })();
 
@@ -183,6 +168,7 @@
       nav.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', String(open));
       doc.classList.toggle('menu-open', open);
+      $$('main, .site-footer, .header-actions, .site-header .brand, .skip-link').forEach(el => { el.inert = open; });
       document.dispatchEvent(new CustomEvent('jt:menu', { detail: open }));
       if (open) Sound.play('ui_click', 0.35);
     };
@@ -212,7 +198,10 @@
     const blockers = new Set();
     let menuOpen = false;
     let dialogOpen = false;
-    const paint = () => dock.classList.toggle('is-hidden', menuOpen || dialogOpen || blockers.size > 0);
+    const paint = () => {
+      dock.inert = menuOpen || dialogOpen || blockers.size > 0;
+      dock.classList.toggle('is-hidden', dock.inert);
+    };
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) blockers.add(e.target); else blockers.delete(e.target); });
       paint();
@@ -255,7 +244,8 @@
   /* Footage: play only while on screen and while motion is on ---------- */
   const clips = $$('video.clip');
   const onScreen = new Set();
-  const want = video => motion && onScreen.has(video) && !video.dataset.held && !video.dataset.ended;
+  let movieOpen = false;
+  const want = video => !movieOpen && motion && onScreen.has(video) && !video.dataset.held && !video.dataset.ended;
   const sync = video => {
     if (want(video)) {
       if (video.readyState === 0 && video.preload !== 'auto') { video.preload = 'auto'; }
@@ -275,6 +265,10 @@
     }, { threshold: 0.2, rootMargin: '120px 0px' });
     clips.forEach(v => io.observe(v));
   }
+  document.addEventListener('jt:dialog', e => {
+    movieOpen = e.detail;
+    clips.forEach(sync);
+  });
   onMotion(() => clips.forEach(sync));
   document.addEventListener('visibilitychange', () => clips.forEach(v => { if (document.hidden) v.pause(); else sync(v); }));
 

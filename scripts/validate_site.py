@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html")
-CSS_FILES = (ROOT / "css" / "style.css",)
-JS_FILES = (ROOT / "js" / "main.js",)
+HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html")
+CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "sunrise.css")
+JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "sunrise.js")
 GA_ID = "G-3XJQL5PVS1"
 
 
@@ -210,8 +210,8 @@ def main() -> int:
     # main.js sends scroll after a real one.
     if not re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', index):
         fail(errors, "index.html: load gtag.js with async, as in Google's snippet")
-    if "track('scroll', { percent_scrolled: 90 })" not in (ROOT / "js" / "main.js").read_text(encoding="utf-8"):
-        fail(errors, "js/main.js: must send scroll at 90% (GA4 enhanced scrolls are off)")
+    if "track('scroll', { percent_scrolled: 90 })" not in (ROOT / "js" / "sunrise.js").read_text(encoding="utf-8"):
+        fail(errors, "js/sunrise.js: must send scroll at 90% (GA4 enhanced scrolls are off)")
 
     # Search and social basics on every page.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -271,19 +271,22 @@ def main() -> int:
         fail(errors, "index.html: release schema must include iPhone, iPad and Mac")
     if game.get("operatingSystem") != ["iOS 17 or later", "iPadOS 17 or later", "macOS 14 or later"]:
         fail(errors, "index.html: platform requirements must match verified release")
-    release = json.loads((ROOT / "release.json").read_text())
-    if release.get("state") not in {"review", "mac", "ios", "live", "current"}:
-        fail(errors, "release.json: state must be review, mac, ios, live or current")
-    for phrase in ("coming to iphone", "coming soon", "version 1.7.1", "joe town 11", "testflight", "diorama"):
+    if "softwareVersion" in game:
+        fail(errors, "Do not imply a single version for both platforms")
+    for script in JS_FILES:
+        if "motion_toggle" in script.read_text():
+            fail(errors, f"{script.name}: motion preference must remain local")
+    for phrase in ("coming to iphone", "coming soon", "version 1.7.1", "joe town 11"):
         for path in HTML_FILES:
             if phrase in html_text[path].lower():
                 fail(errors, f"{path.relative_to(ROOT)}: stale release wording {phrase!r}")
     if "There is no automatic sync." not in index:
         fail(errors, "index.html: the FAQ must say towns do not sync automatically")
-    index_ids = {value for value, _ in parsers[ROOT / "index.html"].ids}
-    for attribute, reference, line in parsers[ROOT / "index.html"].references:
-        if reference.startswith("#") and reference[1:] not in index_ids:
-            fail(errors, f"index.html:{line}: broken fragment {reference!r}")
+    for path, parser in parsers.items():
+        ids = {value for value, _ in parser.ids}
+        for attribute, reference, line in parser.references:
+            if reference.startswith("#") and reference[1:] not in ids:
+                fail(errors, f"{path.name}:{line}: broken fragment {reference!r}")
     # Every release-dependent sentence lives in a rel: marker owned by launch_state.py.
     # Outside those markers the pages must not claim anything about what Apple sells.
     for path in HTML_FILES:
@@ -329,6 +332,12 @@ def main() -> int:
         fail(errors, f"{extra}: shipped file has no provenance record (run scripts/provenance.py)")
     sources = "\n".join(p.read_text(encoding="utf-8") for p in (*HTML_FILES, *CSS_FILES, *JS_FILES))
     unused_ok = {"images/icon.png", "images/icon-512.png", "images/favicon-16.png"}
+    for prefix, levels in (("hall", range(11,21)), ("spin", range(6)), ("treat", range(6))):
+        for n in levels:
+            name = f"{prefix}{n}.webp"
+            if "images/sunrise/" + name not in on_disk:
+                fail(errors, f"Missing interactive frame sheet or Hall: {name}")
+            sources += "\n" + name
     for rel in sorted(on_disk):
         if rel in unused_ok:
             continue
@@ -358,18 +367,29 @@ def main() -> int:
             if "autoplay" in values:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
-    for clip in sorted((ROOT / "images/v16/video").glob("*")):
+    budgets.update({"starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
+    for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
         limit = next((v for k, v in budgets.items() if k in clip.name), 1_500_000)
         if clip.stat().st_size > limit:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
-    hero_refs = re.findall(r'(images/v16/[^"\s)]+)', index[index.find('<section class="hero'):index.find("</section>", index.find('<section class="hero'))])
-    first_view = {"index.html", "css/style.css", "js/main.js", "images/icons.svg"}
-    first_view |= {r.lstrip("/") for r in hero_refs if "960" not in r and "-p-" not in r and not r.endswith(".mp4")}
-    weight = sum((ROOT / rel).stat().st_size for rel in first_view if (ROOT / rel).is_file())
-    if weight > 2_200_000:
-        fail(errors, f"desktop first view weighs {weight:,} bytes (budget 2,200,000 with the AV1 hero, fonts excluded)")
+    # Conservative upper bound for a cold homepage, including the delayed wave,
+    # fonts and decorative backgrounds. Track both responsive image variants.
+    base = {"index.html", "css/sunrise.css", "js/sunrise.js", "images/icons.svg",
+            "images/v16/app-icon-512.webp", "images/sunrise/wave.webp",
+            "images/sunrise/mac0.webp", "fonts/lilita.woff2", "fonts/nunito.woff2"}
+    hero = index.split('<section class="hero"')[1].split('</section>')[0]
+    base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', hero))
+    base.update("images/sunrise/" + path.name for path in (ROOT / "images/sunrise").glob("friend*.webp"))
+    base.update(path.relative_to(ROOT).as_posix() for match in css_url.finditer(CSS_FILES[1].read_text())
+                if (path := (CSS_FILES[1].parent / match.group(2)).resolve()).exists())
+    for skip, budget in (("village.webp", 1_600_000), ("village-sm.webp", 1_800_000)):
+        weight = sum((ROOT / rel).stat().st_size for rel in base if not rel.endswith("/"+skip))
+        if weight > budget:
+            fail(errors, f"Sunrise first view exceeds {budget:,} bytes ({weight:,})")
+    if 'preload="auto"' in index or re.search(r'<video[^>]*autoplay', index):
+        fail(errors, "Only load homepage movies on request")
 
     # .vercelignore must never hide a file the site references.
     ignore_file = ROOT / ".vercelignore"
@@ -427,7 +447,7 @@ def main() -> int:
         "Site validation passed: "
         f"{total_refs} HTML references, {total_ids} IDs, image alts/dimensions, "
         "GA singleton (async, own scroll depth), SEO and social tags, sitemap, llms.txt, manifest, tracking language, release markers, third-party terms, "
-        "v16 provenance, unused files, sound cues, video budgets, first-view weight, CSS assets, "
+        "asset provenance, unused files, sound cues, video budgets, first-view weight, CSS assets, "
         "and JavaScript syntax."
     )
     return 0

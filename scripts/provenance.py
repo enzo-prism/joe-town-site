@@ -18,7 +18,8 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
           "captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).")
 
 HEADER = {
-    "generated": "2026-12-11",
+    "generated": "2026-12-12",
+    "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
     "game_repository": GAME,
     "game_source_commit": COMMIT,
     "app_store_public_version_at_capture": "iPhone and iPad 16.4; Mac 15.2 with 16.4 in App Review; 17.0-20.0 in TestFlight (2026-12-11)",
@@ -45,6 +46,22 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/sunrise/"):
+        if stem.startswith(("spin", "friend", "joe", "chick", "wave", "treat")):
+            return "JoeRig 29.1", "scripts/footage/Portraits.swift"
+        if stem.startswith("hall"):
+            return "game-sprite 29.1", f"VillageSprites/cosmos_{stem}.png"
+        if stem.startswith("mac") or stem == "starflight":
+            return "gameplay 24.0", "Mac store capture set, build 116"
+        if stem == "preview":
+            return "preview 29.0–29.1", "VillageFilm.swift, iPhone Picnic, JoeRig turntables and village music"
+        if stem == "picnic":
+            return "gameplay 29.0", "Joe Town - Harvest and Picnic.mp4"
+        if stem in ("home","city","space","battle"):
+            return "in-engine 29.1", "Village snapshot, roof regression capture"
+        if stem in ("village","village-sm","share","wordmark"):
+            return "site artwork", "docs/SUNRISE.md"
+        return "game-sprite 29.1", "VillageSprites/" + ("prop_butterfly" if stem == "butterfly" else stem) + ".png"
     if rel.startswith("images/v16/video/trailer"):
         return "trailer", "scripts/footage/trailer"
     if rel.startswith("images/v16/video/"):

@@ -1,3 +1,4 @@
+@font-face { font-family: Nunito; font-weight: 200 1000; font-display: swap; src: url(../fonts/nunito.woff2) format("woff2"); }
 /* Joe Town — gojoetown.com, v16 "toybox" design.
    Palette and shapes follow the game's 14.0+ wooden-miniature look:
    cream HUD pills, chunky beveled gold buttons, boards that sit on a
@@ -106,7 +107,7 @@ strong { font-weight: 900; }
 
 .new-tag {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--coral); color: #fff; padding: 6px 12px 6px 10px; border-radius: 999px;
+  background: #b83e2c; color: #fff; padding: 6px 12px 6px 10px; border-radius: 999px;
   letter-spacing: .06em; box-shadow: 0 3px 0 var(--coral-dark);
 }
 .new-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
@@ -1933,3 +1934,6 @@ figure.board { margin: 0; }
 html:not(.js) [data-hatch-go],
 html:not(.js) [data-night-bell],
 html:not(.js) [data-meter-pull] { display: none; }
+
+.hero-title.playground-title { font-size: clamp(37px, 6vw, 88px); }
+.hero-lede a { text-decoration: underline; }

@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Joe Town — Build a chicken town, from watermill to orbit</title>
-  <meta name="description" content="Joe Town is a base-building strategy game about a town run by chickens. Grow a timber farm into a streetcar city and an orbital station. iPhone, iPad and Mac.">
+  <title>Joe Town — Build a village, raise a flock</title>
+  <meta name="description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
   <link rel="canonical" href="https://gojoetown.com/">
   <meta name="theme-color" content="#9fdcff">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
-  <!-- Google tag (gtag.js), async as Google ships it. GA4's own scroll tracking is off for this
-       stream (a cached gtag.js measured the page before layout and logged 90% on every load);
-       js/main.js sends scroll at 90% after a real scroll. -->
+  <!-- GA4 automatic scrolls are off. The homepage measures traversal in sunrise.js. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -23,20 +21,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Joe Town">
-  <meta property="og:title" content="Joe Town — from watermill to orbit">
-  <meta property="og:description" content="Build a chicken town, grow it from a timber farm into a streetcar city and an orbital station, and raid your rivals. iPhone, iPad and Mac.">
+  <meta property="og:title" content="Joe Town — Build a village, raise a flock">
+  <meta property="og:description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
   <meta property="og:url" content="https://gojoetown.com/">
-  <meta property="og:image" content="https://gojoetown.com/images/v16/og.jpg">
-  <meta property="og:image:secure_url" content="https://gojoetown.com/images/v16/og.jpg">
+  <meta property="og:image" content="https://gojoetown.com/images/sunrise/share.jpg">
+  <meta property="og:image:secure_url" content="https://gojoetown.com/images/sunrise/share.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The same Joe Town village as a timber farm, a streetcar city and an orbital station, with the chicken flock in front.">
+  <meta property="og:image:alt" content="A straw-hat Joe and two friends outside the flower-covered Throne Hall.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Joe Town — from watermill to orbit">
-  <meta name="twitter:description" content="Build a chicken town, grow it into a city and a space station, and raid your rivals. iPhone, iPad and Mac.">
-  <meta name="twitter:image" content="https://gojoetown.com/images/v16/og.jpg">
-  <meta name="twitter:image:alt" content="The same Joe Town village as a timber farm, a streetcar city and an orbital station, with the chicken flock in front.">
+  <meta name="twitter:title" content="Joe Town — Build a village, raise a flock">
+  <meta name="twitter:description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
+  <meta name="twitter:image" content="https://gojoetown.com/images/sunrise/share.jpg">
+  <meta name="twitter:image:alt" content="A straw-hat Joe and two friends outside the flower-covered Throne Hall.">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
@@ -45,15 +43,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500..1000;1,700..900&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/v16/video/hero-1600.poster.webp" media="(min-width: 1001px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/v16/video/hero-960.poster.webp" media="(min-width: 641px) and (max-width: 1000px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/v16/video/hero-p-720.poster.webp" media="(max-width: 640px)" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20261211-n1">
-  <script>document.documentElement.classList.add('js');</script>
-
+  <link rel="preload" as="font" href="fonts/lilita.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/nunito.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/sunrise.css">
+  <script src="js/sunrise.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,7 +73,6 @@
     "iPadOS 17 or later",
     "macOS 14 or later"
   ],
-  "softwareVersion": "16.4",
   "applicationCategory": "GameApplication",
   "genre": [
     "Strategy",
@@ -91,7 +83,7 @@
     "iPad",
     "Mac"
   ],
-  "image": "https://gojoetown.com/images/v16/og.jpg",
+  "image": "https://gojoetown.com/images/sunrise/share.jpg",
   "url": "https://gojoetown.com/",
   "author": {
     "@type": "Organization",
@@ -107,12 +99,12 @@
   },
   "trailer": {
     "@type": "VideoObject",
-    "name": "Joe Town trailer",
-    "description": "In-engine footage of Joe Town: the same village as a timber farm, a streetcar city and an orbital station, the flock at work and a raid.",
-    "thumbnailUrl": "https://gojoetown.com/images/v16/video/trailer.poster.jpg",
-    "contentUrl": "https://gojoetown.com/images/v16/video/trailer-1280.mp4",
-    "uploadDate": "2026-12-10T00:00:00-08:00",
-    "duration": "PT36S"
+    "name": "Joe Town 24.0 on Mac",
+    "description": "Watch a village grow, chart a route in Starflight and lead a raid on Mac.",
+    "thumbnailUrl": "https://gojoetown.com/images/sunrise/mac0.webp",
+    "contentUrl": "https://gojoetown.com/images/sunrise/starflight.mp4",
+    "uploadDate": "2026-12-12T00:00:00-08:00",
+    "duration": "PT28.6S"
   }
 }
   </script>
@@ -123,1124 +115,172 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What kind of game is Joe Town?",
+      "name": "Do I pay for each device?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A base-building strategy game about a town run by chickens. Build and upgrade your town, design its defenses, train a flock army and raid rival towns and sixty campaign stages. Everything runs on your device."
+        "text": "No. One $9.99 purchase in the US covers iPhone, iPad and Mac with the same Apple Account. Prices vary by region. There are no ads or in-app purchases."
       }
     },
     {
       "@type": "Question",
-      "name": "How much does Joe Town cost?",
+      "name": "Can I play offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Joe Town is $9.99 once in the US. One purchase covers iPhone, iPad and Mac. There are no ads and no in-app purchases."
+        "text": "Yes. Core play works offline and needs no game account. Game Center is optional."
       }
     },
     {
       "@type": "Question",
-      "name": "Does Joe Town need the internet or an account?",
+      "name": "Which devices can run Joe Town?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Core play works offline and there is no account. Your village is saved on your device. Game Center is optional and goes through Apple."
+        "text": "You’ll need iOS 17, iPadOS 17 or macOS 14 or later."
       }
     },
     {
       "@type": "Question",
-      "name": "Do my towns sync between devices?",
+      "name": "Can I move my town between devices?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each device keeps its own town. You can move a town between devices yourself with a .joetown file, over AirDrop or Files. There is no automatic sync."
+        "text": "Export a .joetown file and send it using AirDrop or Files. The destination needs a compatible game version. There is no automatic sync."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are Classic Town and Lantern Roads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Settings and choose Game Modes. On Mac you can also switch modes in the app menu."
       }
     }
   ]
 }
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Joe Town, back to top">
-        <img src="images/v16/app-icon-512.webp" alt="" width="40" height="40">
-        <span>Joe Town</span>
-      </a>
-      <nav class="site-nav" aria-label="Sections">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
-        </button>
-        <ul id="nav-links" class="nav-links">
-          <li><a href="#eras"><img class="nav-ico" src="images/v16/art/bldg_corn_press.webp" alt="" width="325" height="247" loading="lazy"><span>Town</span></a></li>
-          <li><a href="#hours"><img class="nav-ico" src="images/v16/art/fx_firework_0.webp" alt="" width="272" height="274" loading="lazy"><span>Light</span></a></li>
-          <li><a href="#flock"><img class="nav-ico" src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" loading="lazy"><span>Flock</span></a></li>
-          <li><a href="#raid"><img class="nav-ico" src="images/v16/art/unit_brawler_joe.webp" alt="" width="325" height="298" loading="lazy"><span>Raid</span></a></li>
-          <li><a href="#heroes"><img class="nav-ico" src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" loading="lazy"><span>Heroes</span></a></li>
-          <li><a href="#next"><img class="nav-ico" src="images/v16/art/icon_egg.webp" alt="" width="209" height="256" loading="lazy"><span>Legends</span></a></li>
-          <li class="nav-extra"><a href="#modes"><img class="nav-ico" src="images/v16/art/icon_magic_book.webp" alt="" width="325" height="319" loading="lazy"><span>Modes</span></a></li>
-          <li class="nav-extra"><a href="#updates"><img class="nav-ico" src="images/v16/art/icon_league_champion.webp" alt="" width="313" height="325" loading="lazy"><span>What’s new</span></a></li>
-          <li><a href="#faq"><img class="nav-ico" src="images/v16/art/icon_currency_star.webp" alt="" width="236" height="325" loading="lazy"><span>FAQ</span></a></li>
-        </ul>
-        <span class="nav-scrim" aria-hidden="true"></span>
-      </nav>
-      <div class="header-actions">
-        <button class="pill-btn sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
-          <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-sound-off"></use></svg>
-          <span class="sound-label">Sound off</span>
-        </button>
-        <a class="btn btn-gold btn-small header-get" href="https://apps.apple.com/app/id6790244910" data-store="header">Get Joe Town</a>
-      </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a href="#top" class="brand"><img src="images/v16/app-icon-512.webp" alt="" width="48" height="48">Joe Town</a>
+  <nav aria-label="Main"><a href="#game">The game</a><a href="#flock">The flock</a><a href="#starflight">Starflight</a><a href="playground.html">Playground</a><a href="#faq">FAQ</a></nav>
+  <div class="tools">
+    <button class="round" id="sound" aria-label="Game sound" title="Game sound" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-sound-off"></use></svg></button>
+    <button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-pause"></use></svg></button>
+    <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="header"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get Joe Town</span></a>
+    <button class="round menu" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="land" aria-hidden="true"></div>
+  <div class="scene">
+    <picture><source media="(max-width:760px)" srcset="images/sunrise/village-sm.webp">
+      <img src="images/sunrise/village.webp" width="1500" height="1260" alt="A chick in its rooftop nest watches over the flower-covered Throne Hall." fetchpriority="high">
+    </picture>
+    <button class="mascot" aria-label="Say hello to Joe" title="Say hello to Joe"><img src="images/sunrise/joe.webp" width="560" height="560" alt="" ><span></span><b hidden aria-live="polite"></b></button>
+    <img src="images/sunrise/chick4.webp" width="290" height="290" alt="" class="chick"><img src="images/sunrise/chick5.webp" width="290" height="290" alt="" class="chef">
+    <img src="images/sunrise/butterfly.webp" width="96" height="96" alt="" class="fly">
+  </div>
+  <div class="pitch">
+    <h1 id="title"><img src="images/sunrise/wordmark.svg" width="560" height="424" alt="Joe Town" fetchpriority="high"></h1>
+    <p class="hook">Tiny chickens. Big plans.</p>
+    <p class="intro">Build a village, raise a flock and lead your chickens all the way to space.</p>
+    <div class="actions"><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="hero"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get on the App Store</span></a><a class="btn cream" data-movie="picnic" href="images/sunrise/preview.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch preview</a></div>
+    <p class="price">$9.99 once <span>·</span> iPhone, iPad &amp; Mac</p>
+    <a class="versions-link" href="#versions">Check device availability</a>
+  </div>
+  <div class="foreground" aria-hidden="true"></div>
+  <a href="#game" class="down" aria-label="Explore the game">⌄</a>
+</section>
+<section id="game" class="chapter wrap">
+  <div class="words">
+    <p class="kicker">Inside Joe Town</p>
+    <h2>It starts with<br>one little coop.</h2>
+    <p>Build a corn press by the canal. Put the builders to work. Before long you’ll have a city to defend and a whole flock to train.</p>
+    <p>Scout a rival village, pick your crew and try a practice raid for free. Change the plan and go again.</p>
+    <a class="inline" href="playground.html#raid">Try the raid demo <span>→</span></a>
+  </div>
+  <div class="album">
+    <div class="frame"><a data-movie="mac" href="images/sunrise/starflight.mp4">
+      <img src="images/sunrise/mac0.webp" width="1440" height="900" alt="Play the Joe Town 24.0 Mac trailer." loading="lazy">
+      <span class="play"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg></span></a></div>
+    <div class="picks" role="group" aria-label="Choose game footage">
+      <button data-film="mac" aria-pressed="true">Mac 24</button><button data-film="ios" aria-pressed="false">Village 16</button><button data-film="picnic" aria-pressed="false">Preview</button>
     </div>
-    <span class="scroll-progress" aria-hidden="true"></span>
-  </header>
-
-  <main id="main">
-
-    <!-- HERO -->
-    <section class="hero" data-bed="village" aria-labelledby="hero-title">
-      <div class="sky" aria-hidden="true">
-        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
-        <span class="sun"></span>
-      </div>
-      <div class="hero-copy">
-        <a class="hud-chip release-chip" href="#updates"><span class="chip-dot" aria-hidden="true"></span><span><!--rel:hero-chip-->New · Joe Town 16.4 is out on iPhone and iPad<!--/rel--></span></a>
-        <h1 id="hero-title" class="hero-title">
-          <span class="line">From watermill</span>
-          <span class="line">to <em class="orbit-word">orbit<img class="title-shuttle" src="images/v16/art/district_shuttle.webp" alt="" width="325" height="295"></em>.</span>
-        </h1>
-        <p class="hero-lede">Build a town run by chickens. Grow it from a timber farm into a streetcar city and a space station, train a flock and raid your rivals.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-gold btn-store" href="https://apps.apple.com/app/id6790244910" data-store="hero">
-            <svg class="icon apple" aria-hidden="true"><use href="images/icons.svg#i-apple"></use></svg>
-            <span><small>Download on the</small>App Store</span>
-          </a>
-          <a class="btn btn-cream" href="images/v16/video/trailer-1280.mp4" data-trailer>
-            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg>
-            <span>Watch the trailer</span>
-          </a>
-        </div>
-        <p class="hero-meta">$9.99 once · iPhone, iPad &amp; Mac · No ads · No in-app purchases</p>
-      </div>
-
-      <div class="board-wrap hero-board-wrap">
-        <div class="walker-lane" aria-hidden="true">
-          <span class="walker sprite-strip" data-strip="motion_baker" data-walk="lane" style="--strip:url(/images/v16/art/motion_baker.webp)"></span>
-        </div>
-        <img class="flyer fly-bee" src="images/v16/art/prop_honeybee.webp" alt="" width="245" height="233" aria-hidden="true">
-        <img class="flyer fly-butterfly" src="images/v16/art/prop_butterfly.webp" alt="" width="264" height="239" aria-hidden="true">
-        <img class="pop pop-king" src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" aria-hidden="true">
-        <img class="pop pop-chick" src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" aria-hidden="true">
-        <div class="board hero-board">
-          <picture class="poster">
-            <source media="(max-width: 640px)" srcset="images/v16/video/hero-p-720.poster.webp">
-            <source media="(max-width: 1000px)" srcset="images/v16/video/hero-960.poster.webp">
-            <img src="images/v16/video/hero-1600.poster.webp" alt="A Joe Town farm village: a red-roofed watermill hall, timber workshops, a cannon, a turquoise canal and chickens carrying a beam." width="1600" height="900" fetchpriority="high">
-          </picture>
-          <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="hero">
-            <source src="images/v16/video/hero-p-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 640px)">
-            <source src="images/v16/video/hero-p-720.mp4" type="video/mp4" media="(max-width: 640px)">
-            <source src="images/v16/video/hero-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 1000px)">
-            <source src="images/v16/video/hero-960.mp4" type="video/mp4" media="(max-width: 1000px)">
-            <source src="images/v16/video/hero-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-            <source src="images/v16/video/hero-1600.mp4" type="video/mp4">
-          </video>
-          <span class="board-tag">Captured in-engine · Joe Town 16.4</span>
-          <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-pause"></use></svg>
-            <span>Pause motion</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- RELEASE STATUS -->
-    <section class="status" aria-label="Release status">
-      <ul class="status-list"><!--rel:status--><li><span class="dot is-live" aria-hidden="true"></span><span><strong>On iPhone and iPad:</strong> Joe Town 16.4, which adds the walking flock, a fully animated army, breakable buildings and the koi pond.</span></li><li><span class="dot is-review" aria-hidden="true"></span><span><strong>On the Mac App Store:</strong> Joe Town 15.2, with the miniature villages, raid reports and free practice. Joe Town 16.4 for Mac is in App Review.</span></li><li><span class="dot is-test" aria-hidden="true"></span><span><strong>In testing:</strong> Joe Town 20.0 names every chicken, sends rival crews to your gate and opens the Lucky Coop.</span></li><!--/rel--></ul>
-      <p class="status-note">Buy once: every update arrives in the same app at no charge.</p>
-    </section>
-
-    <!-- ERAS -->
-    <section class="eras" id="eras" data-bed="village" aria-labelledby="eras-title" data-era="0">
-      <div class="eras-stage">
-        <div class="eras-sky" aria-hidden="true">
-          <span class="stars"></span><span class="planet"></span>
-        </div>
-        <div class="eras-grid">
-          <div class="eras-copy">
-            <p class="eyebrow">One town, three eras</p>
-            <h2 id="eras-title">Level up the hall. The whole town follows.</h2>
-            <ol class="era-list">
-              <li class="era-item is-active" data-era-item="0">
-                <p class="era-level"><span>Throne Hall</span> 1–6</p>
-                <h3>Timber farm</h3>
-                <p>Honey-colored timber, coral roofs and blue coops beside a turquoise canal. Two chickens haul a beam to the next job.</p>
-              </li>
-              <li class="era-item" data-era-item="1">
-                <p class="era-level"><span>Throne Hall</span> 7–8</p>
-                <h3>Streetcar city</h3>
-                <p>Cream masonry, rooftop gardens and striped awnings. A coral streetcar runs past its stop on paired rails.</p>
-              </li>
-              <li class="era-item" data-era-item="2">
-                <p class="era-level"><span>Throne Hall</span> 9+</p>
-                <h3>Orbital station</h3>
-                <p>Habitats, solar arrays and a glazed greenhouse on a marked flight deck, where helmeted workers share the lanes with a shuttle.</p>
-              </li>
-            </ol>
-            <p class="eras-note">Same layout, same buildings, three districts. Your town stays exactly where you built it.</p>
-          </div>
-          <div class="eras-view">
-            <div class="board eras-board">
-              <div class="era-layer" data-layer="0">
-                <picture class="poster">
-                  <source media="(max-width: 640px)" srcset="images/v16/video/era-6-p-720.poster.webp">
-                  <source media="(max-width: 1000px)" srcset="images/v16/video/era-6-960.poster.webp">
-                  <img src="images/v16/video/era-6-1600.poster.webp" alt="The village as a timber farm with coral roofs, a canal and green meadow." width="1600" height="900" loading="lazy">
-                </picture>
-                <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="era-farm">
-                  <source src="images/v16/video/era-6-p-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-6-p-720.mp4" type="video/mp4" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-6-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-6-960.mp4" type="video/mp4" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-6-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                  <source src="images/v16/video/era-6-1600.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="era-layer" data-layer="1">
-                <picture class="poster">
-                  <source media="(max-width: 640px)" srcset="images/v16/video/era-7-p-720.poster.webp">
-                  <source media="(max-width: 1000px)" srcset="images/v16/video/era-7-960.poster.webp">
-                  <img src="images/v16/video/era-7-1600.poster.webp" alt="The same village as a city with cream masonry, paved streets and a streetcar." width="1600" height="900" loading="lazy">
-                </picture>
-                <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="era-city">
-                  <source src="images/v16/video/era-7-p-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-7-p-720.mp4" type="video/mp4" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-7-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-7-960.mp4" type="video/mp4" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-7-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                  <source src="images/v16/video/era-7-1600.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="era-layer" data-layer="2">
-                <picture class="poster">
-                  <source media="(max-width: 640px)" srcset="images/v16/video/era-9-p-720.poster.webp">
-                  <source media="(max-width: 1000px)" srcset="images/v16/video/era-9-960.poster.webp">
-                  <img src="images/v16/video/era-9-1600.poster.webp" alt="The same village as an orbital station with habitats, solar panels, a flight deck and the planet below." width="1600" height="900" loading="lazy">
-                </picture>
-                <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="era-orbit">
-                  <source src="images/v16/video/era-9-p-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-9-p-720.mp4" type="video/mp4" media="(max-width: 640px)">
-                  <source src="images/v16/video/era-9-960.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-9-960.mp4" type="video/mp4" media="(max-width: 1000px)">
-                  <source src="images/v16/video/era-9-1600.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                  <source src="images/v16/video/era-9-1600.mp4" type="video/mp4">
-                </video>
-              </div>
-              <span class="era-seam" aria-hidden="true"></span>
-            </div>
-            <div class="era-tabs" role="group" aria-label="Show a district">
-              <button type="button" class="era-tab is-active" data-era-go="0" aria-pressed="true">Farm</button>
-              <button type="button" class="era-tab" data-era-go="1" aria-pressed="false">City</button>
-              <button type="button" class="era-tab" data-era-go="2" aria-pressed="false">Orbit</button>
-              <span class="era-meter" aria-hidden="true"><span></span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORKING VILLAGE -->
-    <section class="working" aria-labelledby="working-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">The working village</p>
-          <h2 id="working-title">Every district has somewhere to be.</h2>
-          <p>The town finds room around your buildings for something moving. Edit Base clears it away so you can see every tile.</p>
-        </header>
-        <div class="postcards rail" data-rail aria-label="Footage from the three districts">
-          <figure class="postcard tilt-l">
-            <div class="board small-board">
-              <img class="poster-img" src="images/v16/video/crew-720.poster.webp" alt="Two chickens carrying a timber beam across the farm." width="720" height="405" loading="lazy">
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="crew">
-                <source src="images/v16/video/crew-720.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/crew-720.mp4" type="video/mp4">
-              </video>
-            </div>
-            <figcaption><strong>Farm.</strong> A crew hauls timber past the coops and the canal bridge.</figcaption>
-          </figure>
-          <figure class="postcard">
-            <div class="board small-board">
-              <img class="poster-img" src="images/v16/video/tram-720.poster.webp" alt="A streetcar stop beside a cream masonry lab and a cannon in the city district." width="720" height="405" loading="lazy">
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="tram">
-                <source src="images/v16/video/tram-720.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/tram-720.mp4" type="video/mp4">
-              </video>
-            </div>
-            <figcaption><strong>City.</strong> The streetcar runs its rails past a sheltered stop.</figcaption>
-          </figure>
-          <figure class="postcard tilt-r">
-            <div class="board small-board">
-              <img class="poster-img" src="images/v16/video/shuttle-720.poster.webp" alt="A red and cream shuttle parked on the orbital flight deck." width="720" height="405" loading="lazy">
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="shuttle">
-                <source src="images/v16/video/shuttle-720.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/shuttle-720.mp4" type="video/mp4">
-              </video>
-            </div>
-            <figcaption><strong>Orbit.</strong> A shuttle waits on the flight deck by the solar arrays.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOURS -->
-    <section class="hours" id="hours" data-bed="village" aria-labelledby="hours-title" style="--hour: 0">
-      <div class="night" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="wrap hours-grid">
-        <div class="hours-copy">
-          <p class="eyebrow"><span class="new-tag"><!--rel:new16e-->New in 16.4<!--/rel--></span></p>
-          <h2 id="hours-title">Noon, golden hour or lantern light.</h2>
-          <p>Choose <strong>Sunlit Meadow</strong>, <strong>Golden Hour</strong> or <strong>Lantern Dusk</strong> under Valley Lighting, or set <strong>Auto Clock</strong> to follow your own day: golden from 5 pm, lanterns and fireflies from 8. One light now falls on everything, so roofs, trees, water and waterfalls change together.</p>
-          <div class="hour-switch" role="radiogroup" aria-label="Valley lighting">
-            <button type="button" role="radio" aria-checked="true" class="is-active" data-hour="0"><span class="swatch" aria-hidden="true"></span>Sunlit Meadow</button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-hour="1"><span class="swatch" aria-hidden="true"></span>Golden Hour</button>
-            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-hour="2"><span class="swatch" aria-hidden="true"></span>Lantern Dusk</button>
-          </div>
-        </div>
-        <figure class="hours-view">
-          <div class="board hours-board">
-              <picture class="hour-layer is-sun">
-                <source media="(max-width: 640px)" srcset="images/v16/video/tod-sun-p-720.webp">
-                <img src="images/v16/video/tod-sun-1600.webp" srcset="images/v16/video/tod-sun-960.webp 960w, images/v16/video/tod-sun-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 760px" alt="The streetcar city at midday: cream buildings, green roofs and the tram line in full sun." width="1600" height="900" loading="lazy">
-              </picture>
-              <picture class="hour-layer is-golden">
-                <source media="(max-width: 640px)" srcset="images/v16/video/tod-golden-p-720.webp">
-                <img src="images/v16/video/tod-golden-1600.webp" srcset="images/v16/video/tod-golden-960.webp 960w, images/v16/video/tod-golden-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 760px" alt="The same city at golden hour, warm and amber." width="1600" height="900" loading="lazy">
-              </picture>
-              <picture class="hour-layer is-twilight">
-                <source media="(max-width: 640px)" srcset="images/v16/video/tod-twilight-p-720.webp">
-                <img src="images/v16/video/tod-twilight-1600.webp" srcset="images/v16/video/tod-twilight-960.webp 960w, images/v16/video/tod-twilight-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 760px" alt="The same city at lantern dusk, cool blue with lit lamps." width="1600" height="900" loading="lazy">
-              </picture>
-            <span class="board-tag">Throne Hall 7 · captured in-engine</span>
-          </div>
-          <div class="hour-dial">
-            <input type="range" min="0" max="200" step="1" value="0" data-hour-range aria-label="Time of day, from noon to lantern dusk" aria-valuetext="Sunlit Meadow">
-            <div class="hour-ticks" aria-hidden="true"><span>Noon</span><span>5 pm</span><span>8 pm</span></div>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- FLOCK -->
-    <section class="flock" id="flock" data-bed="village" aria-labelledby="flock-title" data-costume="ground">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span class="new-tag"><!--rel:new16-->New in 16.4<!--/rel--></span></p>
-          <h2 id="flock-title">Meet the flock.</h2>
-          <p>Four village workers, each with a walk of their own. A held pose, a shift of weight and a dip of the head read clearly, even on a phone.</p>
-        </header>
-
-        <div class="costume-switch" role="radiogroup" aria-label="Costume">
-          <button type="button" role="radio" aria-checked="true" data-costume-set="ground" class="is-active">On the farm</button>
-          <button type="button" role="radio" aria-checked="false" data-costume-set="orbit" tabindex="-1">In orbit</button>
-          <span class="switch-thumb" aria-hidden="true"></span>
-        </div>
-
-        <ul class="flock-stage">
-          <li class="hen" data-hen="baker">
-            <button type="button" class="hen-btn" aria-label="Baker: tap to make her peck">
-              <span class="sprite-strip" data-strip="motion_baker" data-strip-orbit="motion_orbit_baker" data-walk="place" style="--strip:url(/images/v16/art/motion_baker.webp);--strip-orbit:url(/images/v16/art/motion_orbit_baker.webp)"></span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <h3><span class="ground-only">Baker</span><span class="orbit-only">Orbital baker</span></h3>
-            <p><span class="ground-only">Breaks stride to peck.</span><span class="orbit-only">Carries a tray of loaves.</span></p>
-          </li>
-          <li class="hen" data-hen="farmer">
-            <button type="button" class="hen-btn" aria-label="Farmer: tap to make him stop and look">
-              <span class="sprite-strip" data-strip="motion_farmer" data-strip-orbit="motion_orbit_farmer" data-walk="place" style="--strip:url(/images/v16/art/motion_farmer.webp);--strip-orbit:url(/images/v16/art/motion_orbit_farmer.webp)"></span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <h3><span class="ground-only">Farmer</span><span class="orbit-only">Cargo handler</span></h3>
-            <p><span class="ground-only">Keeps to the paths between open tiles.</span><span class="orbit-only">Hauls cargo across the deck.</span></p>
-          </li>
-          <li class="hen" data-hen="scholar">
-            <button type="button" class="hen-btn" aria-label="Scholar: tap to make her inspect">
-              <span class="sprite-strip" data-strip="motion_scholar" data-strip-orbit="motion_orbit_scholar" data-walk="place" style="--strip:url(/images/v16/art/motion_scholar.webp);--strip-orbit:url(/images/v16/art/motion_orbit_scholar.webp)"></span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <h3><span class="ground-only">Scholar</span><span class="orbit-only">Orbital scholar</span></h3>
-            <p><span class="ground-only">Stops to inspect the work.</span><span class="orbit-only">Studies a tablet on the move.</span></p>
-          </li>
-          <li class="hen" data-hen="chick">
-            <button type="button" class="hen-btn" aria-label="Blueprint chick: tap to check the plan">
-              <span class="sprite-strip" data-strip="motion_chick" data-strip-orbit="motion_orbit_chick" data-walk="place" style="--strip:url(/images/v16/art/motion_chick.webp);--strip-orbit:url(/images/v16/art/motion_orbit_chick.webp)"></span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <h3><span class="ground-only">Blueprint chick</span><span class="orbit-only">Orbital planner</span></h3>
-            <p><span class="ground-only">Checks the plan.</span><span class="orbit-only">Never lets go of the blueprint.</span></p>
-          </li>
-        </ul>
-        <p class="flock-note">Tap a chicken. The hold and thrust in each walk comes from the way real birds keep their heads steady while they step. Villagers find their own paths and use the canal bridge.</p>
-      </div>
-    </section>
-
-    <!-- RAID -->
-    <section class="raid" id="raid" data-bed="raid" aria-labelledby="raid-title">
-      <div class="crenel" aria-hidden="true"></div>
-      <div class="wrap">
-        <header class="section-head on-dark">
-          <p class="eyebrow">Raid</p>
-          <h2 id="raid-title">Scout a rival. Send in the flock.</h2>
-          <p>Pick a spot, drop your troops and spells, and watch the base come apart: the cannon, the tower, the watermill, the hall.</p>
-        </header>
-
-        <div class="raid-switch" role="radiogroup" aria-label="Choose a raid">
-          <button type="button" role="radio" aria-checked="true" class="is-active" data-raid="raid14s"><strong>Stage 14</strong> Early campaign</button>
-          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-raid="raid45"><strong>Stage 45</strong> Late campaign</button>
-        </div>
-        <div class="theater">
-          <div class="raid-boards">
-          <div class="board raid-board" data-raid-panel="raid14s">
-            <picture class="poster">
-              <source media="(max-width: 760px)" srcset="images/v16/video/raid14s-720.poster.webp">
-              <img src="images/v16/video/raid14s-1280.poster.webp" alt="King Joe and a flock of chickens landing beside the outer wall of a rival village." width="1280" height="720" loading="lazy">
-            </picture>
-            <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="raid14s" data-captions="raid14s">
-              <source src="images/v16/video/raid14s-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 760px)">
-              <source src="images/v16/video/raid14s-720.mp4" type="video/mp4" media="(max-width: 760px)">
-              <source src="images/v16/video/raid14s-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-              <source src="images/v16/video/raid14s-1280.mp4" type="video/mp4">
-            </video>
-            <p class="caption" aria-live="polite" data-caption-out></p>
-            <span class="board-tag">Stage 14 · captured in-engine</span>
-            <button class="replay" type="button" hidden data-replay>
-              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-replay"></use></svg> Raid replay
-            </button>
-          </div>
-          <div class="board raid-board" data-raid-panel="raid45" hidden>
-            <picture class="poster">
-              <source media="(max-width: 760px)" srcset="images/v16/video/raid45-720.poster.webp">
-              <img src="images/v16/video/raid45-1280.poster.webp" alt="King Joe, Queen Cluck and a heavy army at the yellow wall of a late campaign base, inside a purple Rage ring." width="1280" height="720" loading="lazy">
-            </picture>
-            <video class="clip" muted playsinline preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="raid45" data-captions="raid45">
-              <source src="images/v16/video/raid45-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 760px)">
-              <source src="images/v16/video/raid45-720.mp4" type="video/mp4" media="(max-width: 760px)">
-              <source src="images/v16/video/raid45-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-              <source src="images/v16/video/raid45-1280.mp4" type="video/mp4">
-            </video>
-            <p class="caption" aria-live="polite" data-caption-out></p>
-            <span class="board-tag">Stage 45 · captured in-engine</span>
-            <button class="replay" type="button" hidden data-replay>
-              <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-replay"></use></svg> Raid replay
-            </button>
-          </div>
-          </div>
-          <div class="raid-tracks">
-            <ol class="caption-track" data-caption-track="raid14s">
-              <li data-at="0">King Joe lands with the flock beside the outer wall.</li>
-              <li data-at="1.6">The cannon and the archer tower fall first.</li>
-              <li data-at="3.6">The watermill breaks apart. Its wheel stays in the rubble.</li>
-              <li data-at="8.8">The hall goes next. Every ruin keeps the parts that name it.</li>
-            </ol>
-            <ol class="caption-track" data-caption-track="raid45" hidden>
-              <li data-at="0">King Joe and Queen Cluck lead Ironclad Joes, Chonk Roosters and Ember Drakes to the wall.</li>
-              <li data-at="2">Inside the purple Rage ring everyone hits harder, and the wall gives way.</li>
-              <li data-at="4.6">The camp, the market and the cannons go down in a row.</li>
-              <li data-at="7.2">What’s left is rubble you can still read, coins and all.</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="knock">
-          <div class="knock-copy">
-            <p class="eyebrow on-dark"><span class="new-tag"><!--rel:new16b-->New in 16.4<!--/rel--></span></p>
-            <h3>Everything breaks the way it was built.</h3>
-            <p>Cracks start below two-thirds health. Below a third, the roofline gives way. At zero, the building becomes a ruin you can still recognize, and the shards settle around its footprint.</p>
-            <p class="hint">Tap a building to knock it down. Tap the ruin to rebuild.</p>
-          </div>
-          <ul class="knock-grid">
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_mill"><img class="whole" src="images/v16/art/bldg_corn_press.webp" alt="" width="325" height="247" loading="lazy"><img class="ruined" src="images/v16/art/ruin_mill.webp" alt="" width="400" height="321" loading="lazy"><span class="knock-name">Watermill</span><span class="sr-only">, knock down</span></button></li>
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_tower"><img class="whole" src="images/v16/art/bldg_archer_tower.webp" alt="" width="238" height="325" loading="lazy"><img class="ruined" src="images/v16/art/ruin_tower.webp" alt="" width="420" height="322" loading="lazy"><span class="knock-name">Archer tower</span><span class="sr-only">, knock down</span></button></li>
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_grain"><img class="whole" src="images/v16/art/bldg_corn_silo.webp" alt="" width="296" height="325" loading="lazy"><img class="ruined" src="images/v16/art/ruin_grain.webp" alt="" width="400" height="299" loading="lazy"><span class="knock-name">Corn silo</span><span class="sr-only">, knock down</span></button></li>
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_artillery"><img class="whole" src="images/v16/art/bldg_cannon.webp" alt="" width="305" height="311" loading="lazy"><img class="ruined" src="images/v16/art/ruin_artillery.webp" alt="" width="400" height="301" loading="lazy"><span class="knock-name">Cannon</span><span class="sr-only">, knock down</span></button></li>
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_lab"><img class="whole" src="images/v16/art/bldg_laboratory.webp" alt="" width="316" height="325" loading="lazy"><img class="ruined" src="images/v16/art/ruin_lab.webp" alt="" width="400" height="259" loading="lazy"><span class="knock-name">Laboratory</span><span class="sr-only">, knock down</span></button></li>
-            <li><button type="button" class="knock-card" aria-pressed="false" data-ruin="ruin_orbit"><img class="whole" src="images/v16/art/orbit_goldVault.webp" alt="" width="325" height="228" loading="lazy"><img class="ruined" src="images/v16/art/ruin_orbit.webp" alt="" width="400" height="351" loading="lazy"><span class="knock-name">Orbital habitat</span><span class="sr-only">, knock down</span></button></li>
-          </ul>
-        </div>
-
-        <div class="army" data-army>
-          <div class="army-copy">
-            <p class="eyebrow on-dark"><span class="new-tag"><!--rel:new16d-->New in 16.4<!--/rel--></span></p>
-            <h3>The whole army moves.</h3>
-            <p>Every troop, hero and siege machine now has four poses of its own: a march, a stride, a windup and the hit. They all face their target and stand on their own shadow. Pick one, then tap <strong>Strike</strong>.</p>
-          </div>
-          <div class="army-stage">
-            <div class="army-arena" data-army-arena>
-              <span class="army-unit" data-army-unit aria-hidden="true"></span>
-              <span class="army-shadow" aria-hidden="true"></span>
-              <span class="impact" aria-hidden="true"></span>
-              <button class="btn army-strike" type="button" data-army-strike>Strike</button>
-            </div>
-            <p class="army-card" aria-live="polite"><strong data-army-name>Chonk Rooster</strong> <span data-army-role>Tank that goes for defenses</span> <span class="army-chips" data-army-chips>5 camp spaces</span></p>
-          </div>
-          <ul class="army-pick" role="radiogroup" aria-label="Troops, heroes and siege machines">
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-poses="motion_brawler_pass motion_brawler_stride motion_brawler_ready motion_brawler_strike" data-role="Melee swarm" data-chips="1 camp space" data-sfx="melee_hit"><img src="images/v16/art/unit_brawler_joe.webp" alt="" width="325" height="298" loading="lazy"><span>Brawler Joe</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-poses="motion_archer_pass motion_archer_stride motion_archer_ready motion_archer_strike" data-role="Shoots from behind the wall" data-chips="1 camp space" data-sfx="arrow_twang"><img src="images/v16/art/unit_feather_archer.webp" alt="" width="325" height="312" loading="lazy"><span>Feather Archer</span></button></li>
-              <li><button type="button" role="radio" aria-checked="true" class="is-active" data-strip="motion_chonk_rooster" data-role="Tank that goes for defenses" data-chips="5 camp spaces" data-sfx="melee_hit"><img src="images/v16/art/unit_chonk_rooster.webp" alt="" width="325" height="275" loading="lazy"><span>Chonk Rooster</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_bandit_chick" data-role="Raids storage for double loot" data-chips="1 camp space" data-sfx="swoosh"><img src="images/v16/art/unit_bandit_chick.webp" alt="" width="282" height="284" loading="lazy"><span>Bandit Chick</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_egg_bomber" data-role="Blows holes in walls" data-chips="2 camp spaces" data-sfx="drop_thud"><img src="images/v16/art/unit_egg_bomber.webp" alt="" width="289" height="286" loading="lazy"><span>Egg Bomber</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_rooster_balloon" data-role="Drops bombs on defenses" data-chips="Flies · 5 camp spaces" data-sfx="drop_thud"><img src="images/v16/art/unit_rooster_balloon.webp" alt="" width="279" height="325" loading="lazy"><span>Rooster Balloon</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_pyro_hen" data-role="Fireballs that splash" data-chips="4 camp spaces" data-sfx="tap_magic"><img src="images/v16/art/unit_pyro_hen.webp" alt="" width="325" height="315" loading="lazy"><span>Pyro Hen</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_cluck_cleric" data-role="Heals the army from above" data-chips="Flies · 14 camp spaces" data-sfx="spell_heal"><img src="images/v16/art/unit_cluck_cleric.webp" alt="" width="263" height="345" loading="lazy"><span>Cluck Cleric</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_ember_drake" data-role="Breathes fire from the air" data-chips="Flies · 20 camp spaces" data-sfx="tap_magic"><img src="images/v16/art/unit_ember_drake.webp" alt="" width="325" height="260" loading="lazy"><span>Ember Drake</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_ironclad_joe" data-role="Armored and very hard to stop" data-chips="25 camp spaces" data-sfx="melee_hit"><img src="images/v16/art/unit_ironclad_joe.webp" alt="" width="325" height="315" loading="lazy"><span>Ironclad Joe</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_ram_rider" data-role="Jumps walls to reach defenses" data-chips="Dark troop · 5 camp spaces" data-sfx="wall_crumble"><img src="images/v16/art/unit_ram_rider.webp" alt="" width="311" height="325" loading="lazy"><span>Ram Rider</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_shadow_bat" data-role="Fast dark flier" data-chips="Flies · Dark troop · 2 camp spaces" data-sfx="swoosh"><img src="images/v16/art/unit_shadow_bat.webp" alt="" width="325" height="203" loading="lazy"><span>Shadow Bat</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_valkyrie_hen" data-role="Spins and hits everything around her" data-chips="Dark troop · 8 camp spaces" data-sfx="melee_hit"><img class="strip-thumb" src="images/v16/art/motion_valkyrie_hen.webp" alt="" width="896" height="224" loading="lazy"><span>Valkyrie Hen</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_boulder_boar" data-role="Stone tank that splits when it breaks" data-chips="Dark troop · 25 camp spaces" data-sfx="wall_crumble"><img src="images/v16/art/unit_boulder_boar.webp" alt="" width="325" height="255" loading="lazy"><span>Boulder Boar</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_lava_owl" data-role="Flying tank with fledglings" data-chips="Flies · Dark troop · 30 camp spaces" data-sfx="tap_magic"><img src="images/v16/art/unit_lava_owl.webp" alt="" width="325" height="256" loading="lazy"><span>Lava Owl</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_king_joe" data-role="Hero · leads the front line" data-chips="Ability: Royal Roar" data-sfx="hero_ability"><img src="images/v16/art/unit_king_joe.webp" alt="" width="321" height="325" loading="lazy"><span>King Joe</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_queen_cluck" data-role="Hero · picks off defenses from range" data-chips="Ability: Shadow Plume" data-sfx="arrow_twang"><img src="images/v16/art/unit_queen_cluck.webp" alt="" width="316" height="325" loading="lazy"><span>Queen Cluck</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_timber_ram" data-role="Siege machine · smashes through walls" data-chips="Carries troops" data-sfx="wall_crumble"><img src="images/v16/art/siege_timber_ram.webp" alt="" width="325" height="212" loading="lazy"><span>Timber Ram</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_feather_blimp" data-role="Siege machine · flies over walls" data-chips="Carries troops" data-sfx="drop_thud"><img src="images/v16/art/siege_feather_blimp.webp" alt="" width="325" height="238" loading="lazy"><span>Feather Blimp</span></button></li>
-              <li><button type="button" role="radio" aria-checked="false" tabindex="-1" data-strip="motion_acorn_slammer" data-role="Siege machine · crushes outer defenses" data-chips="Carries troops" data-sfx="drop_thud"><img src="images/v16/art/siege_acorn_slammer.webp" alt="" width="259" height="325" loading="lazy"><span>Acorn Slammer</span></button></li>
-          </ul>
-        </div>
-
-        <div class="roster">
-          <h3 class="roster-title">Nine spells to drop on top.</h3>
-          <div class="marquee" data-marquee>
-            <ul class="marquee-track">
-              <li data-sfx="lightning"><img src="images/v16/art/spell_lightning.webp" alt="" width="259" height="325" loading="lazy"><span>Lightning</span></li>
-              <li data-sfx="spell_heal"><img src="images/v16/art/spell_heal.webp" alt="" width="268" height="325" loading="lazy"><span>Healing</span></li>
-              <li data-sfx="spell_rage"><img src="images/v16/art/spell_rage.webp" alt="" width="257" height="325" loading="lazy"><span>Rage</span></li>
-              <li><img src="images/v16/art/spell_jump.webp" alt="" width="268" height="325" loading="lazy"><span>Jump</span></li>
-              <li data-sfx="spell_freeze"><img src="images/v16/art/spell_freeze.webp" alt="" width="325" height="265" loading="lazy"><span>Freeze</span></li>
-              <li data-sfx="spell_poison"><img src="images/v16/art/spell_poison.webp" alt="" width="266" height="325" loading="lazy"><span>Poison</span></li>
-              <li><img src="images/v16/art/spell_earthquake.webp" alt="" width="272" height="325" loading="lazy"><span>Earthquake</span></li>
-              <li><img src="images/v16/art/spell_haste.webp" alt="" width="267" height="325" loading="lazy"><span>Haste</span></li>
-              <li><img src="images/v16/art/spell_skeleton.webp" alt="" width="191" height="325" loading="lazy"><span>Skeleton</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRACTICE -->
-    <section class="practice" id="practice" aria-labelledby="practice-title">
-      <div class="wrap practice-grid">
-        <div class="practice-copy">
-          <p class="eyebrow">After the raid</p>
-          <h2 id="practice-title">Lost one? Practice it free.</h2>
-          <p>Every scored raid ends with a report: your stars, the next star to aim for and a <strong>Practice this raid</strong> button. Practice gives you the same starting army against the same layout. It spends no troops and changes no trophies.</p>
-          <ul class="figurines" role="list">
-            <li><button type="button" class="figurine" data-sfx="result_rally"><img src="images/v16/art/result_rally.webp" alt="" width="440" height="432" loading="lazy"><strong>Victory</strong><span>A successful attack</span></button></li>
-            <li><button type="button" class="figurine" data-sfx="result_guard"><img src="images/v16/art/result_guard.webp" alt="" width="440" height="438" loading="lazy"><strong>Defended</strong><span>Your village held</span></button></li>
-            <li><button type="button" class="figurine" data-sfx="result_regroup"><img src="images/v16/art/result_regroup.webp" alt="" width="440" height="424" loading="lazy"><strong>Regroup</strong><span>Time for a new plan</span></button></li>
-          </ul>
-          <p class="fine">Each outcome has its own figurine and sound. Tap one to hear it.</p>
-        </div>
-        <figure class="device phone landscape">
-          <div class="device-screen">
-            <img src="images/v16/shots/phone-raid.webp" alt="iPhone raid report showing defeat, zero stars, the next star objective and a Practice this raid button." width="1600" height="736" loading="lazy">
-          </div>
-          <figcaption>Joe Town 15.2 on iPhone</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- POND -->
-    <section class="pond-section" id="pond" data-bed="village" aria-labelledby="pond-title">
-      <div class="wrap pond-grid">
-        <div class="pond-copy">
-          <p class="eyebrow"><span class="new-tag"><!--rel:new16c-->New in 16.4<!--/rel--></span></p>
-          <h2 id="pond-title">Tap the water.</h2>
-          <p>Koi turn through a stone-lined pond, lily pads rest by the bank and a tap sends two rings across the surface and startles the fish. Go on, try it.</p>
-          <p class="fine">Built here from the game’s own pond, koi and lily art.</p>
-          <figure class="inset">
-            <div class="board small-board">
-              <img class="poster-img" src="images/v16/video/pond-720.poster.webp" alt="The stone pond in the game, with koi, a lily pad and cattails beside a garden bed." width="720" height="405" loading="lazy">
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="pond">
-                <source src="images/v16/video/pond-720.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/pond-720.mp4" type="video/mp4">
-              </video>
-            </div>
-            <figcaption>The same pond in the game.</figcaption>
-          </figure>
-        </div>
-        <div class="pond-play">
-          <canvas class="pond-canvas" width="780" height="322" data-pond aria-label="An interactive koi pond. Tap or click the water to make ripples." role="img"></canvas>
-          <img class="pond-fallback" src="images/v16/art/water_pond.webp" alt="" width="480" height="198" aria-hidden="true">
-          <span class="pond-hint" aria-hidden="true" data-pond-hint><span class="pond-hint-ring"></span><span class="pond-hint-label">Tap the water</span></span>
-          <img class="pond-reeds" src="images/v16/art/water_reeds.webp" alt="" width="178" height="224" aria-hidden="true">
-        </div>
-      </div>
-    </section>
-
-    <!-- HEROES -->
-    <section class="heroes" id="heroes" aria-labelledby="heroes-title">
-      <div class="bunting" aria-hidden="true"></div>
-      <div class="wrap heroes-grid">
-        <div class="heroes-copy">
-          <p class="eyebrow">Heroes <span class="new-tag"><!--rel:new16f-->New in 16.4<!--/rel--></span></p>
-          <h2 id="heroes-title">Long live King Joe. And Queen Cluck.</h2>
-          <p>Heroes lead your raids and level up between them. Each has four outfits for the village and for battle, and now every outfit marches, winds up and strikes with poses of its own. Tap a hero to see its ability.</p>
-          <div class="skin-switch" role="radiogroup" aria-label="Hero outfit">
-            <button type="button" role="radio" aria-checked="true" data-skin="classic" class="is-active">Classic</button>
-            <button type="button" role="radio" aria-checked="false" data-skin="sunfire" tabindex="-1">Sunfire</button>
-            <button type="button" role="radio" aria-checked="false" data-skin="frostborn" tabindex="-1">Frostborn</button>
-            <button type="button" role="radio" aria-checked="false" data-skin="shadow" tabindex="-1">Shadow</button>
-          </div>
-          <p class="fine" data-skin-name aria-live="polite">Classic Royal: everyone starts with it.</p>
-        </div>
-        <div class="hero-pair">
-          <figure class="hero-card">
-            <button type="button" class="pedestal" data-hero="king" data-ability="Royal Roar" data-classic="motion_king_joe" data-sunfire="motion_king_sunfire" data-frostborn="motion_king_frostborn" data-shadow="motion_king_shadow" aria-label="King Joe: show Royal Roar">
-              <img class="strip-img" data-skin-img src="images/v16/art/motion_king_joe.webp" alt="" width="896" height="224" loading="lazy">
-              <span class="ability-pop" aria-hidden="true">Royal Roar!</span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <figcaption><strong>King Joe</strong> Leads from the front. <span class="ability-chip">Royal Roar</span></figcaption>
-          </figure>
-          <figure class="hero-card">
-            <button type="button" class="pedestal" data-hero="queen" data-ability="Shadow Plume" data-classic="motion_queen_cluck" data-sunfire="motion_queen_sunfire" data-frostborn="motion_queen_frostborn" data-shadow="motion_queen_shadow" aria-label="Queen Cluck: show Shadow Plume">
-              <img class="strip-img" data-skin-img src="images/v16/art/motion_queen_cluck.webp" alt="" width="896" height="224" loading="lazy">
-              <span class="ability-pop" aria-hidden="true">Shadow Plume!</span>
-              <span class="poof" aria-hidden="true"></span>
-            </button>
-            <figcaption><strong>Queen Cluck</strong> Picks her shots. <span class="ability-chip">Shadow Plume</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEXT: Joe Town 17–20 (markers follow release.json via scripts/launch_state.py) -->
-    <section class="next" id="next" aria-labelledby="next-title">
-      <div class="next-sky" aria-hidden="true"></div>
-      <div class="wrap">
-        <header class="section-head on-dark next-head">
-          <p class="eyebrow on-dark"><span class="new-tag is-test"><!--rel:next-head-->Joe Town 17 to 20 · in testing<!--/rel--></span></p>
-          <h2 id="next-title">Every chicken has a name. Every rival knows the way.</h2>
-          <p><!--rel:next-intro-->Four more updates are in testing, and they arrive free in the same app.<!--/rel--> 17 names the whole flock, 18 keeps its legends, 19 sends rival crews to your gate and 20 opens the Lucky Coop.</p>
-          <ol class="next-index">
-            <li><a href="#legends"><span class="v">17</span> The Flock Remembers</a></li>
-            <li><a href="#hall"><span class="v">18</span> Legends of the Coop</a></li>
-            <li><a href="#gate"><span class="v">19</span> Raiders at the Gate</a></li>
-            <li><a href="#lucky"><span class="v">20</span> The Lucky Coop</a></li>
-          </ol>
-        </header>
-
-        <!-- 17 + 18: named Joes -->
-        <div class="chapter" id="legends">
-          <div class="chapter-copy">
-            <p class="eyebrow on-dark"><span class="new-tag is-test"><!--rel:new17-->New in 17.0 · in testing<!--/rel--></span></p>
-            <h3>Every Joe is somebody.</h3>
-            <p>Every troop you train is now a named Joe with a family name, a trait or two and a record of raids, buildings toppled, stars and MVP awards. Nobody dies. A Joe who falls in a raid rests for twenty minutes, and training never waits for him.</p>
-            <p>In a raid, name tags show who is who. Favorites wear a star, and Heroes and Legends get a gold tag. A live feed calls out who toppled what, and the result card puts the raid’s star in the spotlight.</p>
-          </div>
-          <div class="board-wrap">
-            <div class="board next-board">
-              <picture class="poster">
-                <source media="(max-width: 760px)" srcset="images/v16/video/tags45-720.poster.webp">
-                <img src="images/v16/video/tags45-1280.poster.webp" alt="A late campaign raid: a named squad of Joes, each with a name tag over their head, breaks through a rival wall." width="1280" height="720" loading="lazy">
-              </picture>
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="tags45">
-                <source src="images/v16/video/tags45-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 760px)">
-                <source src="images/v16/video/tags45-720.mp4" type="video/mp4" media="(max-width: 760px)">
-                <source src="images/v16/video/tags45-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/tags45-1280.mp4" type="video/mp4">
-              </video>
-              <span class="board-tag">Name tags in a raid · Joe Town 20.0</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="stroll">
-          <figure class="stroll-board">
-            <div class="board small-board next-board">
-              <img class="poster-img" src="images/v16/video/joes-960.poster.webp" alt="Named Joes strolling between the mill, the cannon and the barracks, with name tags over their heads." width="960" height="540" loading="lazy">
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="joes">
-                <source src="images/v16/video/joes-960.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/joes-960.mp4" type="video/mp4">
-              </video>
-            </div>
-            <figcaption>Between raids, rested Joes stroll the village. A star marks your favorites.</figcaption>
-          </figure>
-          <div class="ranks" role="group" aria-labelledby="ranks-title">
-            <p class="ranks-label" id="ranks-title">Ranks, earned in raids</p>
-            <ol>
-              <li style="--i:0"><strong>Recruit</strong><span>+0%</span></li>
-              <li style="--i:1"><strong>Regular</strong><span>+3%</span></li>
-              <li style="--i:2"><strong>Veteran</strong><span>+6%</span></li>
-              <li style="--i:3" class="is-gold"><strong>Hero</strong><span>+10%</span></li>
-              <li style="--i:4" class="is-gold"><strong>Legend</strong><span>+15%</span></li>
-            </ol>
-            <p class="ranks-note">Bonus health and damage. Two buddies who raid together hit 4% harder.</p>
-          </div>
-        </div>
-
-        <div class="hatch" data-hatch>
-          <div class="hatch-copy">
-            <h3>Hatch a Joe.</h3>
-            <p>These names and traits come from the game’s own name book: 86 first names (Joe turns up most), 48 family names and eight traits. In the game, your village decides them, so every village gets its own cast.</p>
-            <button type="button" class="btn btn-amethyst" data-hatch-go>Hatch a Joe</button>
-            <ul hidden>
-              <li data-hatch-kind-option data-strip="motion_chonk_rooster">Chonk Rooster</li>
-              <li data-hatch-kind-option data-strip="motion_ironclad_joe">Ironclad Joe</li>
-              <li data-hatch-kind-option data-strip="motion_pyro_hen">Pyro Hen</li>
-              <li data-hatch-kind-option data-strip="motion_valkyrie_hen">Valkyrie Hen</li>
-              <li data-hatch-kind-option data-strip="motion_egg_bomber">Egg Bomber</li>
-              <li data-hatch-kind-option data-strip="motion_ram_rider">Ram Rider</li>
-              <li data-hatch-kind-option data-strip="motion_bandit_chick">Bandit Chick</li>
-              <li data-hatch-kind-option data-strip="motion_cluck_cleric">Cluck Cleric</li>
-              <li data-hatch-kind-option data-strip="motion_ember_drake">Ember Drake</li>
-              <li data-hatch-kind-option data-strip="motion_boulder_boar">Boulder Boar</li>
-            </ul>
-          </div>
-          <div class="hatch-card">
-            <button type="button" class="hatch-stage" data-hatch-egg aria-label="Hatch a Joe">
-              <img class="hatch-egg" src="images/v16/art/icon_egg.webp" alt="" width="209" height="256" loading="lazy">
-              <span class="sprite-strip hatch-unit" data-hatch-unit data-walk style="--strip:url(/images/v16/art/motion_chonk_rooster.webp)"></span>
-              <span class="hatch-poof" aria-hidden="true"></span>
-            </button>
-            <div class="hatch-id" aria-live="polite">
-              <p class="hatch-rank">Recruit · Generation 1</p>
-              <p class="hatch-name" data-hatch-name>Hattie Brightwing</p>
-              <p class="hatch-kind" data-hatch-kind>Chonk Rooster</p>
-              <ul class="hatch-traits" data-hatch-traits><li><strong>Brave</strong> +6% damage in battle.</li></ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="screens rail" data-rail aria-label="Screens from Joe Town 20.0" id="hall">
-          <figure class="ui-shot">
-            <img src="images/v16/ui/joe-960.webp" srcset="images/v16/ui/joe-960.webp 960w, images/v16/ui/joe-1600.webp 1600w" sizes="(max-width: 760px) 86vw, 380px" alt="A Joe's own page: Bea the Toppler, Brawler Joe, with her record of raids, buildings toppled, stars and MVP awards, her titles, her buddy, her chick and her story." width="960" height="668" loading="lazy">
-            <figcaption><strong>A page for every Joe.</strong> The record, the titles, the buddy, the chicks and a story that writes itself.</figcaption>
-          </figure>
-          <figure class="ui-shot">
-            <img src="images/v16/ui/legends-960.webp" srcset="images/v16/ui/legends-960.webp 960w, images/v16/ui/legends-1600.webp 1600w" sizes="(max-width: 760px) 86vw, 380px" alt="The Hall of Legends: a row of Legends and titled Joes, then moments such as a crew suing for peace and a Joe toppling a Throne Hall." width="960" height="668" loading="lazy">
-            <figcaption><span class="new-tag is-test"><!--rel:new18-->New in 18.0 · in testing<!--/rel--></span> <strong>The Hall of Legends.</strong> Big raids, a felled Throne Hall, a perfect defense or a hatching save themselves, up to 120 moments. Pin the best and share any of them as a card.</figcaption>
-          </figure>
-          <figure class="ui-shot">
-            <img src="images/v16/ui/peck-960.webp" srcset="images/v16/ui/peck-960.webp 960w, images/v16/ui/peck-1600.webp 1600w" sizes="(max-width: 760px) 86vw, 380px" alt="The Daily Peck, the village paper: a front page about a raccoon chased off by the night watch, with older issues below." width="960" height="668" loading="lazy">
-            <figcaption><strong>The Daily Peck.</strong> One issue a day about what really happened. With Apple Intelligence on, an optional on-device reporter answers questions.</figcaption>
-          </figure>
-        </div>
-
-        <div class="titles">
-          <h3>Eleven titles. Never bought, never lost.</h3>
-          <ul class="title-wall">
-            <li><strong>the Toppler</strong> Topple 25 buildings</li>
-            <li><strong>Hundred-Topple</strong> Topple 100 buildings</li>
-            <li><strong>Thronebreaker</strong> Topple 3 Throne Halls</li>
-            <li><strong>Tower-Tumbler</strong> Topple 15 defenses</li>
-            <li><strong>Star-Catcher</strong> Win 30 stars</li>
-            <li><strong>the Bright</strong> Be raid MVP 5 times</li>
-            <li><strong>the Unbowed</strong> Take 5 tumbles and keep raiding</li>
-            <li><strong>Never-Ruffled</strong> 12 raids without a tumble</li>
-            <li><strong>Night Owl</strong> Keep 10 watches</li>
-            <li><strong>Gate-Keeper</strong> Help a defense stop 20 raiders</li>
-            <li><strong>Old Feathers</strong> Go on 50 raids</li>
-            <li class="is-note">Titles come from a Joe’s own record. Tap one to make it the name a Joe goes by, like Bea the Toppler.</li>
-          </ul>
-        </div>
-
-        <ul class="flock-life">
-          <li><img src="images/v16/art/bldg_nesting_coop.webp" alt="" width="300" height="281" loading="lazy"><h4>Nests</h4><p>Two buddies can start a nest for 500 corn. About four hours later a chick hatches with a trait from each parent.</p></li>
-          <li><img src="images/v16/art/icon_chick.webp" alt="" width="204" height="256" loading="lazy"><h4>The Old Roost</h4><p>Veterans can retire with honors. Each elder makes training 2% faster, up to 10%.</p></li>
-          <li><img src="images/v16/art/icon_petition.webp" alt="" width="256" height="244" loading="lazy"><h4>Petitions</h4><p>About every three hours a Joe asks for something. Nothing expires, and every answer says what it does.</p></li>
-          <li><img src="images/v16/art/icon_town_link.webp" alt="" width="256" height="213" loading="lazy"><h4>Town Links</h4><p>Share your village as a code or a link over Messages or AirDrop. A friend raids a copy on their own device. No accounts, no servers.</p></li>
-        </ul>
-
-        <!-- 19: raids on your village -->
-        <div class="chapter chapter-flip" id="gate">
-          <div class="chapter-copy">
-            <p class="eyebrow on-dark"><span class="new-tag is-test"><!--rel:new19-->New in 19.0 · in testing<!--/rel--></span></p>
-            <h3>Rivals raid while you’re away. They take nothing.</h3>
-            <p>Six rival crews now come for your village while you’re gone. Each raid is a real battle against your village as you left it, fought by your defenses and the Joes keeping watch, and every raid has a replay.</p>
-            <p>Crews remember how it went and adjust their plans. By the Old Barnyard Code, though, a raid can only ever give.</p>
-          </div>
-          <div class="board-wrap">
-            <div class="board next-board">
-              <picture class="poster">
-                <source media="(max-width: 760px)" srcset="images/v16/video/rival-720.poster.webp">
-                <img src="images/v16/video/rival-1280.poster.webp" alt="Honkmaster Greer's crew of rooster balloons and a Lava Owl raiding the player's own village while its cannon fires back." width="1280" height="720" loading="lazy">
-              </picture>
-              <video class="clip" muted playsinline loop preload="none" disableremoteplayback aria-hidden="true" tabindex="-1" data-clip="rival">
-                <source src="images/v16/video/rival-720.av1.webm" type="video/webm; codecs=av01.0.08M.08" media="(max-width: 760px)">
-                <source src="images/v16/video/rival-720.mp4" type="video/mp4" media="(max-width: 760px)">
-                <source src="images/v16/video/rival-1280.av1.webm" type="video/webm; codecs=av01.0.08M.08">
-                <source src="images/v16/video/rival-1280.mp4" type="video/mp4">
-              </video>
-              <span class="board-tag">Greer’s crew at your gate · Joe Town 20.0</span>
-            </div>
-          </div>
-        </div>
-
-        <ol class="code" aria-label="The Old Barnyard Code">
-          <li class="code-held"><img src="images/v16/art/icon_currency_trophy.webp" alt="" width="293" height="325" loading="lazy"><h4>You hold</h4><p>The crew pays a bounty in gold and corn, and your village gains trophies.</p></li>
-          <li class="code-banner"><img src="images/v16/art/bldg_banner_flag.webp" alt="" width="247" height="295" loading="lazy"><h4>They get in</h4><p>They plant a banner and take nothing. You get eight Quiet Hours, and <strong>Payback</strong> opens: a return raid that pays half again the loot.</p></li>
-          <li class="code-peace"><img src="images/v16/art/icon_egg.webp" alt="" width="209" height="256" loading="lazy"><h4>Three holds in a row</h4><p>The crew sues for peace, sends a gift and stays home for five days.</p></li>
-        </ol>
-
-        <ul class="crews rail" data-rail aria-label="The six rival crews">
-          <li><img src="images/v16/art/unit_feather_archer.webp" alt="" width="325" height="312" loading="lazy"><strong>Queen Buzzby</strong><span class="clan">Pollinator Royal Hive</span><span class="style">A swarm from every side</span><q>The hive remembers.</q></li>
-          <li><img src="images/v16/art/unit_chonk_rooster.webp" alt="" width="325" height="275" loading="lazy"><strong>Duke Ramsbottom</strong><span class="clan">Highhorn Legion</span><span class="style">Big tanks with fire behind them</span><q>A minor setback for the Legion.</q></li>
-          <li><img src="images/v16/art/unit_boulder_boar.webp" alt="" width="325" height="255" loading="lazy"><strong>Bristle Tuskworth</strong><span class="clan">Boar Tusk Horde</span><span class="style">Heavy hitters, straight at the walls</span><q>Next time I bring bigger tusks.</q></li>
-          <li><img src="images/v16/art/unit_ram_rider.webp" alt="" width="311" height="325" loading="lazy"><strong>Sylvie Redtail</strong><span class="clan">Fox Fang Pack</span><span class="style">Fast riders for your defenses</span><q>Fine walls. I’ll find the gap.</q></li>
-          <li><img src="images/v16/art/unit_rooster_balloon.webp" alt="" width="279" height="325" loading="lazy"><strong>Honkmaster Greer</strong><span class="clan">Honking Directorate</span><span class="style">Comes in from the sky</span><q>HONK. We will regroup.</q></li>
-          <li><img src="images/v16/art/unit_ember_drake.webp" alt="" width="325" height="260" loading="lazy"><strong>Marshal Ironbeak</strong><span class="clan">Ironbeak Vanguard</span><span class="style">Disciplined lines, then the dragons</span><q>Noted. Adjusting formation.</q></li>
-        </ul>
-        <p class="crews-note">Held lines, as the crews say them in the game.</p>
-
-        <div class="watch-row">
-          <figure class="ui-shot">
-            <img src="images/v16/ui/raids-960.webp" srcset="images/v16/ui/raids-960.webp 960w, images/v16/ui/raids-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 640px" alt="The Watch: one keeper on watch, three raids held and five banners, then each raid with its leader's line, a Watch button and, for banners, a Payback button." width="960" height="668" loading="lazy">
-            <figcaption><strong>The Watch.</strong> Every raid with its replay, the bounty from each hold and a Payback button for each banner.</figcaption>
-          </figure>
-          <figure class="ui-shot ui-shot-card">
-            <img src="images/v16/ui/welcome-640.webp" srcset="images/v16/ui/welcome-640.webp 640w, images/v16/ui/welcome-936.webp 936w" sizes="(max-width: 760px) 80vw, 340px" alt="Welcome Back, Mayor, after a day and a half away: a finished upgrade, then At the Gate with one banner and one hold, and the resources ready to collect." width="640" height="612" loading="lazy">
-            <figcaption><strong>At the Gate.</strong> Welcome Back tells at most two raids, however long you were gone.</figcaption>
-          </figure>
-        </div>
-
-        <!-- 17: the night watch -->
-        <div class="prowl" data-night>
-          <div class="prowl-copy">
-            <h3>Something prowls at night.</h3>
-            <p>Some nights a fox, a weasel, a raccoon or a hawk comes by. The Goose Pen, the Field Scarecrow and the Alarm Bell chase them off for a bounty that grows with your streak. An unguarded night only makes a story. Nothing is ever taken.</p>
-            <button type="button" class="btn btn-crimson" data-night-bell>Ring the Alarm Bell</button>
-            <p class="prowl-out" data-night-out aria-live="polite"></p>
-          </div>
-          <div class="prowl-yard" aria-hidden="true">
-            <span class="prowl-moon"></span>
-            <img class="prowl-bldg pen" src="images/v16/art/bldg_goose_pen.webp" alt="" width="300" height="284" loading="lazy">
-            <img class="prowl-bldg crow" src="images/v16/art/bldg_scarecrow.webp" alt="" width="300" height="371" loading="lazy">
-            <img class="prowl-bldg bell" src="images/v16/art/bldg_alarm_bell.webp" alt="" width="300" height="387" loading="lazy">
-            <img class="prowl-mound" src="images/v16/art/prop_tunnel_mound.webp" alt="" width="256" height="180" loading="lazy">
-            <span class="sprite-strip visitor fox" data-visitor="fox" data-walk style="--strip:url(/images/v16/art/motion_fox_raider.webp)"></span>
-            <span class="sprite-strip visitor raccoon" data-visitor="raccoon" data-walk style="--strip:url(/images/v16/art/motion_raccoon_bandit.webp)"></span>
-            <span class="sprite-strip visitor weasel" data-visitor="weasel" data-walk style="--strip:url(/images/v16/art/motion_weasel_digger.webp)"></span>
-            <span class="sprite-strip visitor hawk" data-visitor="hawk" data-walk style="--strip:url(/images/v16/art/motion_hawk_diver.webp)"></span>
-            <span class="sprite-strip visitor goose" data-walk style="--strip:url(/images/v16/art/motion_goose_guard.webp)"></span>
-          </div>
-        </div>
-
-        <!-- 20: the Lucky Coop -->
-        <div class="chapter lucky" id="lucky">
-          <div class="chapter-copy">
-            <p class="eyebrow on-dark"><span class="new-tag is-test"><!--rel:new20-->New in 20.0 · in testing<!--/rel--></span></p>
-            <h3>The Lucky Coop. Every pull pays.</h3>
-            <p>A three-reel machine by the Wishing Well, played only with Lucky Tokens you earn in play. Pull the lever and the reels stop one by one. Three of a kind pays the big prizes, a pair pays a smaller one, and anything else still pays a handful of feed.</p>
-            <p><strong>Second Chance:</strong> no three of a kind? Hold one or two reels and spin the rest once more for free, or collect what’s showing.</p>
-          </div>
-          <div class="board-wrap">
-            <figure class="board next-board lucky-board">
-              <img class="poster-img" src="images/v16/ui/lucky-1600.webp" srcset="images/v16/ui/lucky-960.webp 960w, images/v16/ui/lucky-1600.webp 1600w" sizes="(max-width: 760px) 92vw, 660px" alt="The Lucky Coop: a red and gold three-reel machine with a lever and a PULL button, nine Lucky Tokens, the Lucky Meter bulbs, the pay table with its odds and the recent pulls." width="1600" height="1112" loading="lazy">
-              <span class="board-tag">The machine in Joe Town 20.0</span>
-            </figure>
-          </div>
-        </div>
-
-        <div class="lucky-grid">
-          <div class="paytable">
-            <h4>The odds, as the machine shows them</h4>
-            <p class="fine">For one pull, from the reel strips that decide it. The reels stop exactly where the pull lands.</p>
-            <table>
-              <thead><tr><th scope="col">Line</th><th scope="col">Chance</th></tr></thead>
-              <tbody>
-                <tr class="is-jackpot"><th scope="row">Three Golden Roosters <span class="jackpot">Jackpot</span></th><td>1 in 4,000</td></tr>
-                <tr><th scope="row">Three Feather Gems</th><td>1 in 1,000</td></tr>
-                <tr><th scope="row">Three Clovers</th><td>1 in 1,000</td></tr>
-                <tr><th scope="row">Three Golden Eggs</th><td>1 in 125</td></tr>
-                <tr><th scope="row">Three Gold Coins</th><td>1 in 64</td></tr>
-                <tr><th scope="row">Three Ears of Corn</th><td>1 in 44</td></tr>
-                <tr><th scope="row">A pair</th><td>47%</td></tr>
-                <tr><th scope="row">Anything else</th><td>A handful of feed</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="meter" data-meter>
-            <h4>The Lucky Meter</h4>
-            <p>Each pull without three of a kind lights a bulb. The tenth pull in a row is always three of a kind. Try it with the game’s own reel strips:</p>
-            <ol class="bulbs" aria-hidden="true"><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb"></li><li class="bulb is-ten"></li></ol>
-            <button type="button" class="btn btn-small" data-meter-pull>Pull</button>
-            <p class="meter-out" data-meter-out aria-live="polite">Ten bulbs to go.</p>
-          </div>
-          <div class="tokens">
-            <img src="images/v16/art/bldg_wishing_well.webp" alt="" width="287" height="309" loading="lazy">
-            <h4>No money goes in</h4>
-            <p>The Coop runs only on Lucky Tokens. They are never sold, and gems never buy them.</p>
-            <ul>
-              <li><strong>3</strong> to start</li>
-              <li><strong>+1</strong> on the house every 6 hours, up to 3</li>
-              <li><strong>+1</strong> for a raid with stars, <strong>+2</strong> for three stars</li>
-              <li><strong>+1</strong> for a held defense or a finished upgrade</li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="next-juice">20.0 also adds feedback across the game. Raid stars land one by one, loot counts up with coin ticks, wins throw confetti and treasury numbers roll to their new values. With Reduce Motion on, every sound and number still arrives, just without the motion.</p>
-      </div>
-    </section>
-
-    <!-- MODES -->
-    <section class="modes" id="modes" aria-labelledby="modes-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Ways to play</p>
-          <h2 id="modes-title">More to do than one chicken could manage.</h2>
-        </header>
-        <div class="campaign">
-          <div class="campaign-copy">
-            <h3>Campaign</h3>
-            <p>Sixty stages wind across ten biomes, from a pollinator meadow to a volcanic rim. Each chapter ends at a boss fortress.</p>
-          </div>
-          <ul class="islands" aria-label="The ten campaign biomes">
-            <li><img src="images/v16/art/biome_pollinator_meadow.webp" alt="Meadow" width="316" height="284" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_fox_glade.webp" alt="Fox glade" width="313" height="291" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_badger_timber.webp" alt="Badger timberland" width="315" height="315" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_honking_marsh.webp" alt="Marsh" width="314" height="305" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_truffle_quarry.webp" alt="Truffle quarry" width="306" height="288" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_boar_steppe.webp" alt="Boar steppe" width="330" height="289" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_highhorn_alpine.webp" alt="Alpine peaks" width="309" height="295" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_owl_twilight.webp" alt="Twilight woods" width="314" height="310" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_raven_crag.webp" alt="Raven crag" width="315" height="321" loading="lazy"></li>
-            <li><img src="images/v16/art/biome_ironbeak_volcano.webp" alt="Volcanic rim" width="316" height="335" loading="lazy"></li>
-          </ul>
-        </div>
-        <ul class="mode-grid rail" data-rail aria-label="Game modes">
-          <li class="mode"><img src="images/v16/art/icon_magic_book.webp" alt="" width="325" height="319" loading="lazy"><h3>Tactical Academy</h3><p>Eight puzzle bases, three hints each and a solution replay when you want to see how it’s done.</p></li>
-          <li class="mode"><img src="images/v16/art/unit_blueprint_chick.webp" alt="" width="275" height="325" loading="lazy"><h3>Edit Base</h3><p>Move every building and wall, save layouts and share them as links.</p></li>
-          <li class="mode"><img src="images/v16/art/portrait_chief_joe.webp" alt="" width="295" height="325" loading="lazy"><h3>Rivals</h3><p>Scout a rival town, raid it, then move on to the next. Rivals adapt to your favorite attacks.</p></li>
-          <li class="mode"><img src="images/v16/art/icon_perk_iron_fortress.webp" alt="" width="263" height="302" loading="lazy"><h3>Endless Siege</h3><p>Hold your town through wave after wave. Pick a perk and rearm between waves.</p></li>
-          <li class="mode"><img src="images/v16/art/icon_league_champion.webp" alt="" width="313" height="325" loading="lazy"><h3>Flock Wars</h3><p>Five-on-five battles against real defenses. Every star counts.</p></li>
-          <li class="mode"><img src="images/v16/art/prop_airship_dock.webp" alt="" width="325" height="255" loading="lazy"><h3>Sky Outpost</h3><p>Restore the airship dock to bring Master Otto aboard as a sixth builder.</p></li>
-          <li class="mode wide"><img src="images/v16/art/classic_bakery.webp" alt="" width="325" height="247" loading="lazy"><h3>The original Joe Town</h3><p>The road-building civilization game is still inside. Lantern Roads and Classic Town are one tap away in Settings → Game Modes, and earlier saves carry forward.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- DEVICES -->
-    <section class="devices" id="devices" aria-labelledby="devices-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">iPhone · iPad · Mac</p>
-          <h2 id="devices-title">One purchase. Every screen you own.</h2>
-        </header>
-        <div class="device-row rail" data-rail aria-label="Joe Town on iPad, Mac and iPhone">
-          <figure class="device ipad">
-            <div class="device-screen"><img src="images/v16/shots/ipad-city.webp" alt="Joe Town on iPad: the city district with the streetcar and the home tray." width="1500" height="1125" loading="lazy"></div>
-            <figcaption><strong>iPad.</strong> Room for the whole base, with trackpad, keyboard and game controller support.</figcaption>
-          </figure>
-          <figure class="device mac">
-            <div class="device-screen"><img src="images/v16/shots/mac-orbit.webp" alt="Joe Town on Mac: the orbital station with the planet in the corner." width="1280" height="800" loading="lazy"></div>
-            <div class="mac-stand" aria-hidden="true"></div>
-            <figcaption><strong>Mac.</strong> A native app with menus, shortcuts and undo in the layout editor. Apple silicon and Intel.</figcaption>
-          </figure>
-          <figure class="device phone landscape small">
-            <div class="device-screen"><img src="images/v16/shots/phone-farm.webp" alt="Joe Town on iPhone: the timber farm in landscape with the home tray." width="1600" height="736" loading="lazy"></div>
-            <figcaption><strong>iPhone.</strong> A two-thumb layout, ProMotion, Game Mode and haptics you can feel.</figcaption>
-          </figure>
-        </div>
-        <ul class="promises">
-          <li><img src="images/v16/art/icon_currency_gold.webp" alt="" width="292" height="325" loading="lazy"><strong>$9.99 once</strong><span>for iPhone, iPad and Mac together</span></li>
-          <li><img src="images/v16/art/icon_currency_gem.webp" alt="" width="281" height="325" loading="lazy"><strong>No in-app purchases</strong><span>Gems are earned, never sold</span></li>
-          <li><img src="images/v16/art/icon_currency_star.webp" alt="" width="236" height="325" loading="lazy"><strong>No ads</strong><span>Not one</span></li>
-          <li><img src="images/v16/art/icon_currency_trophy.webp" alt="" width="293" height="325" loading="lazy"><strong>Plays offline</strong><span>Core play runs on your device</span></li>
-          <li><img src="images/v16/art/icon_currency_relic.webp" alt="" width="325" height="322" loading="lazy"><strong>Saved on your device</strong><span>No account needed</span></li>
-          <li><img src="images/v16/art/icon_currency_corn.webp" alt="" width="232" height="325" loading="lazy"><strong>No gameplay tracking</strong><span>Game Center is optional</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- UPDATES -->
-    <section class="updates" id="updates" aria-labelledby="updates-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">What’s new</p>
-          <h2 id="updates-title">A whole new Joe Town, in nine updates.</h2>
-          <p>All of it arrives in the same app. If you own Joe Town, you won’t pay again.</p>
-        </header>
-        <ol class="timeline">
-          <li class="update">
-            <p class="update-ver">14</p>
-            <div>
-              <!--rel:state14--><p class="update-state">On the App Store</p><!--/rel-->
-              <h3>Wooden miniature towns</h3>
-              <p>A new look for every building, chicken and rival: the timber watermill village, the city and the orbital station.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">15</p>
-            <div>
-              <!--rel:state15--><p class="update-state">On the App Store</p><!--/rel-->
-              <h3>The working village</h3>
-              <p>A canal with a timber crew, a streetcar and a shuttle on its flight deck, plus a roomier action dock.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">15.2</p>
-            <div>
-              <!--rel:state152--><p class="update-state">On the App Store</p><!--/rel-->
-              <h3>Raid reports and free practice</h3>
-              <p>See the next star objective, practice the same raid for free and hear the result. Plus fixes for zero-star results and interrupted defenses.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">16</p>
-            <div>
-              <!--rel:state16--><p class="update-state">iPhone and iPad · Mac in App Review</p><!--/rel-->
-              <h3>The flock, the damage and the water</h3>
-              <p>Walking workers with orbit costumes, combat poses, three stages of building damage with twelve ruins, and a koi pond you can tap.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">16.4</p>
-            <div>
-              <!--rel:state164--><p class="update-state">iPhone and iPad · Mac in App Review</p><!--/rel-->
-              <h3>The whole cast, in one light</h3>
-              <p>Four poses for every troop, hero and siege machine, one light from noon to lantern dusk, sharper walls and toy buttons. Resource counts now fit on every iPhone.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">17</p>
-            <div>
-              <!--rel:state17--><p class="update-state is-test">In testing</p><!--/rel-->
-              <h3><a href="#legends">The Flock Remembers</a></h3>
-              <p>Every troop is a named Joe with traits, a rank and a record. Fallen Joes rest instead of dying. Plus nests, petitions, the Old Roost, the Daily Peck, Town Links and a night watch.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">18</p>
-            <div>
-              <!--rel:state18--><p class="update-state is-test">In testing</p><!--/rel-->
-              <h3><a href="#hall">Legends of the Coop</a></h3>
-              <p>Name tags and a live feed in raids, a spotlight on the result card, eleven titles and the Hall of Legends.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">19</p>
-            <div>
-              <!--rel:state19--><p class="update-state is-test">In testing</p><!--/rel-->
-              <h3><a href="#gate">Raiders at the Gate</a></h3>
-              <p>Six rival crews raid your village while you’re away. They take nothing, by the Old Barnyard Code, and every raid has a replay and a Payback.</p>
-            </div>
-          </li>
-          <li class="update">
-            <p class="update-ver">20</p>
-            <div>
-              <!--rel:state20--><p class="update-state is-test">In testing</p><!--/rel-->
-              <h3><a href="#lucky">The Lucky Coop</a></h3>
-              <p>A three-reel machine played only with earned Lucky Tokens, with Second Chance and a Lucky Meter. Plus feedback across the game.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-wrap">
-        <header class="section-head">
-          <p class="eyebrow">Questions</p>
-          <h2 id="faq-title">Plain answers.</h2>
-        </header>
-        <div class="faq-list">
-          <details open>
-            <summary>Is the new Joe Town on the App Store?</summary>
-            <!--rel:faq--><p>On iPhone and iPad, yes. The App Store sells <strong>Joe Town 16.4</strong>, which adds the walking flock, a fully animated army, breakable buildings and the koi pond. On Mac the Mac App Store sells <strong>Joe Town 15.2</strong>, with the miniature villages, raid reports and free practice, and Joe Town 16.4 for Mac is in App Review. <strong>Joe Town 20.0</strong>, which names every chicken, sends rival crews to your gate and opens the Lucky Coop, is in testing. Every update arrives in the same app at no charge.</p><!--/rel-->
-          </details>
-          <details>
-            <summary>Is the Lucky Coop gambling?</summary>
-            <p>No money ever goes in. The Lucky Coop, new in Joe Town 20.0, runs only on Lucky Tokens you earn by playing: three to start, one on the house every six hours up to three, and more for raids with stars, held defenses and finished upgrades. Tokens are never sold and gems never buy them. Every pull pays something, the odds are printed on the machine, and the tenth pull in a row without three of a kind always lands one.</p>
-          </details>
-          <details>
-            <summary>What happens when rivals raid my village?</summary>
-            <p>From Joe Town 19.0, six rival crews can raid while you’re away for at least 15 minutes, once your Throne Hall is level 2 and you have a defense. Each raid is a real battle against your village as you left it, with a replay. By the Old Barnyard Code nothing is ever taken. Hold, and the crew pays a bounty. Let them in, and you get eight Quiet Hours and a Payback raid worth half again the loot. Welcome Back tells at most two raids per absence.</p>
-          </details>
-          <details>
-            <summary>What kind of game is it?</summary>
-            <p>A base-building strategy game about a town run by chickens. Build and upgrade your town, design its defenses, train a flock army and raid rival towns and sixty campaign stages. Everything runs on your device.</p>
-          </details>
-          <details>
-            <summary>How much does it cost?</summary>
-            <p>$9.99 once in the US. One purchase covers iPhone, iPad and Mac. There are no ads and no in-app purchases.</p>
-          </details>
-          <details>
-            <summary>What happened to the road-building civilization game?</summary>
-            <p>It’s still there. Lantern Roads and Classic Town are in Settings → Game Modes (and the Mac app menu), and earlier saves carry forward.</p>
-          </details>
-          <details>
-            <summary>Do my towns sync between devices?</summary>
-            <p>Each device keeps its own town. You can move a town between devices yourself with a <code>.joetown</code> file, over AirDrop or Files. There is no automatic sync.</p>
-          </details>
-          <details>
-            <summary>Which devices are supported?</summary>
-            <p>iPhone and iPad with iOS or iPadOS 17 or later, and Macs with macOS 14 or later, on Apple silicon or Intel.</p>
-          </details>
-          <details>
-            <summary>Does it need the internet or an account?</summary>
-            <p>No. Core play works offline and there is no account. Your village is saved on your device. Game Center is optional and goes through Apple.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLOSING -->
-    <section class="closing" data-bed="village" aria-labelledby="closing-title">
-      <div class="space" aria-hidden="true"><span class="stars"></span><span class="planet"></span></div>
-      <img class="closing-shuttle" src="images/v16/art/district_shuttle.webp" alt="" width="325" height="295" aria-hidden="true">
-      <div class="wrap closing-inner">
-        <img class="closing-icon" src="images/v16/app-icon-512.webp" alt="" width="120" height="120">
-        <h2 id="closing-title">Take your flock to orbit.</h2>
-        <p><!--rel:cta-->$9.99 once for iPhone, iPad and Mac. Every update arrives in the same app at no charge.<!--/rel--></p>
-        <a class="btn btn-gold btn-store" href="https://apps.apple.com/app/id6790244910" data-store="closing">
-          <svg class="icon apple" aria-hidden="true"><use href="images/icons.svg#i-apple"></use></svg>
-          <span><small>Download on the</small>App Store</span>
-        </a>
-      </div>
-      <div class="closing-flock" aria-hidden="true">
-        <span class="sprite-strip" data-strip="motion_orbit_chick" data-walk="lane" style="--strip:url(/images/v16/art/motion_orbit_chick.webp)"></span>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#top"><img src="images/v16/app-icon-512.webp" alt="" width="32" height="32"><span>Joe Town</span></a>
-      <p class="footer-status"><!--rel:footer-->iPhone and iPad: Joe Town 16.4 · Mac App Store: 15.2, 16.4 in App Review · In testing: 20.0<!--/rel--></p>
-      <nav aria-label="Footer">
-        <a href="press.html">Press kit</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="https://www.design-prism.com/contact">Support</a>
-      </nav>
-      <p class="footer-fine">© 2026 Design Prism. Footage, sprites and sounds come from the game. Apple, iPhone, iPad and Mac are trademarks of Apple Inc.</p>
-    </div>
-  </footer>
-
-  <aside class="dock" aria-label="Get Joe Town" data-dock>
-    <img class="dock-icon" src="images/v16/app-icon-512.webp" alt="" width="44" height="44">
-    <p class="dock-text"><strong>Joe Town</strong><span>$9.99 once</span></p>
-    <a class="dock-play" href="images/v16/video/trailer-1280.mp4" data-trailer aria-label="Watch the trailer">
-      <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-play"></use></svg>
-    </a>
-    <a class="btn btn-gold dock-get" href="https://apps.apple.com/app/id6790244910" data-store="dock">
-      <svg class="icon apple" aria-hidden="true"><use href="images/icons.svg#i-apple"></use></svg>
-      <span>App Store</span>
-    </a>
-  </aside>
-
-  <dialog class="trailer" aria-label="Joe Town trailer" data-trailer-dialog>
-    <div class="trailer-frame">
-      <video controls playsinline preload="none" poster="images/v16/video/trailer.poster.jpg" data-trailer-video>
-        <source src="images/v16/video/trailer-1280.mp4" type="video/mp4">
-      </video>
-      <button class="trailer-close" type="button" aria-label="Close trailer" data-trailer-close>
-        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#i-close"></use></svg>
-      </button>
-    </div>
-    <p class="trailer-hint">Turn your phone sideways to watch full screen.</p>
-  </dialog>
-
-  <script src="js/main.js?v=20261211-n1" defer></script>
+    <p id="caption" class="caption" aria-live="polite">Starflight · Mac 24.0 · 29 seconds</p>
+  </div>
+</section>
+<section id="flock" class="friends">
+ <div class="chapter wrap">
+  <div class="words">
+   <p class="kicker">Meet the flock</p>
+   <h2>Which Joe are you?</h2>
+   <p>Give a Joe a nickname. Share a treat at the picnic. That little recruit in the straw hat could be your next legend.</p>
+   <p class="note"><!--rel:wardrobe-->Picnics are on Mac. The new 3D looks and feeding animations are in testing.<!--/rel--></p>
+   <div class="looks" role="group" aria-label="Choose a look">
+    <button aria-label="Straw hat" title="Straw hat" aria-pressed="true" data-look="0"><img src="images/sunrise/friend0.webp" width="540" height="540" alt="" loading="lazy"></button>
+    <button aria-label="Wizard" title="Wizard" aria-pressed="false" data-look="1"><img src="images/sunrise/friend1.webp" width="540" height="540" alt="" loading="lazy"></button>
+    <button aria-label="Cowboy" title="Cowboy" aria-pressed="false" data-look="2"><img src="images/sunrise/friend2.webp" width="540" height="540" alt="" loading="lazy"></button>
+    <button aria-label="Flower crown" title="Flower crown" aria-pressed="false" data-look="3"><img src="images/sunrise/friend3.webp" width="540" height="540" alt="" loading="lazy"></button>
+    <button aria-label="Golden chick" title="Golden chick" aria-pressed="false" data-look="4"><img src="images/sunrise/friend4.webp" width="540" height="540" alt="" loading="lazy"></button>
+    <button aria-label="Chef" title="Chef" aria-pressed="false" data-look="5"><img src="images/sunrise/friend5.webp" width="540" height="540" alt="" loading="lazy"></button>
+   </div>
+  </div>
+  <div class="studio">
+   <div class="turn" tabindex="0" role="slider" aria-label="Rotate Joe" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="Facing forward">
+    <img src="images/sunrise/friend0.webp" width="540" height="540" alt="" loading="lazy" draggable="false"><span></span><b hidden aria-live="polite"></b>
+   </div>
+   <div class="turn-controls"><button class="round" aria-label="Rotate left">↶</button><p aria-live="polite">Straw hat</p><button class="round" aria-label="Rotate right">↷</button></div>
+   <p class="caption">Drag to turn or use the arrows</p>
+   <button class="btn gold" id="treat">Give a treat</button>
+  </div>
+ </div>
+</section>
+<section id="starflight" class="night">
+ <div class="chapter wrap">
+  <div class="words">
+   <p class="kicker">Starflight</p>
+   <h2>Next stop,<br>the World Egg.</h2>
+   <p>Launch from a rooftop and chart a course through ten worlds. Fly through gates, collect stars and cut the wait for your next Hall upgrade.</p>
+   <p class="note"><!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel--></p>
+   <a class="btn cream" data-movie="mac" href="images/sunrise/starflight.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch Starflight</a>
+  </div>
+  <div class="worlds">
+   <div class="orbit"><button class="round" aria-label="Previous world">←</button>
+    <img src="images/sunrise/hall11.webp" width="520" height="520" alt="Sunwind Throne Hall" loading="lazy">
+    <button class="round" aria-label="Next world">→</button></div>
+   <label for="route">Hall 11 · Sunwind</label>
+   <input id="route" aria-label="Explore Starflight worlds" type="range" min="11" max="20" value="11" step="1">
+   <p class="caption" aria-live="polite">Stages 61–66 · Sunfoil Loft</p>
+  </div>
+ </div>
+</section>
+<section class="faq wrap" id="faq">
+ <div><p class="kicker">Good to know</p><h2>Before you hatch.</h2>
+ <a class="inline" href="playground.html">Explore the playground →</a></div>
+ <div class="answers">
+  <details open id="versions"><summary>What can I play today?</summary><p><!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 29.1 is in testing.<!--/rel--></p></details>
+  <details><summary>Do I pay for each device?</summary><p>No. One $9.99 purchase in the US covers iPhone, iPad and Mac with the same Apple Account. Prices vary by region. There are no ads or in-app purchases.</p></details>
+  <details><summary>Can I play offline?</summary><p>Yes. Core play works offline and needs no game account. Game Center is optional.</p></details>
+  <details><summary>Which devices can run Joe Town?</summary><p>You’ll need iOS 17, iPadOS 17 or macOS 14 or later.</p></details>
+  <details><summary>Can I move my town between devices?</summary><p>Export a .joetown file and send it using AirDrop or Files. The destination needs a compatible game version. There is no automatic sync.</p></details>
+  <details><summary>Where are Classic Town and Lantern Roads?</summary><p>Open Settings and choose Game Modes. On Mac you can also switch modes in the app menu.</p></details>
+ </div>
+</section>
+<section class="closing">
+ <h2>Bring your flock home.</h2>
+ <p>One purchase. Three devices. No ads or in-app purchases.</p>
+ <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="closing"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get on the App Store</span></a>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="images/v16/app-icon-512.webp" alt="" width="48" height="48">Joe Town</a><nav aria-label="Footer"><a href="press.html">Press kit</a><a href="privacy.html">Privacy</a><a href="https://www.design-prism.com/contact">Support</a></nav><small>© 2026 Design Prism</small></div></footer>
+<aside class="dock" hidden aria-label="Download"><span>Joe Town <small>$9.99 once</small></span><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="dock"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>App Store</span></a></aside>
+<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button><nav aria-label="Mobile"></nav></dialog>
+<dialog id="player" aria-labelledby="film-title">
+ <div><h2 id="film-title">Joe Town</h2><button class="round close" aria-label="Close video"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
+ <video controls playsinline preload="none"></video>
+ <p id="description"></p>
+</dialog>
+<noscript><style>.tools button,.picks,.looks,.turn-controls,.studio .caption,.worlds input,.worlds button{display:none}.mascot{pointer-events:none}.mast nav{display:flex;flex-wrap:wrap;justify-content:center}.mast{flex-wrap:wrap;position:relative}.tools{display:none}</style></noscript>
 </body>
 </html>
