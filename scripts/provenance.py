@@ -19,6 +19,7 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
 
 HEADER = {
     "generated": "2026-12-12",
+    "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
     "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
     "game_repository": GAME,
     "game_source_commit": COMMIT,
@@ -46,6 +47,18 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/candy/"):
+        if stem.startswith(("hello", "look", "turn", "thumb", "lead", "badge")):
+            return "JoeRig 31.0", "scripts/footage/candy/Cast.swift and export.cjs"
+        if stem in {"town", "tailor", "village", "fitting"}:
+            return "Creator-provided in-engine media", "Candy Village and The Tailor. See docs/CANDY.md"
+        if stem in {"logo", "share", "valley", "glen"}:
+            return "Website composition", "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)"
+        if stem.startswith("hall"):
+            stem = "cosmos_" + stem
+        if stem in {"meadow", "barn", "ocean", "velvet", "sunset", "night"}:
+            stem = "wardrobe_backdrop_" + stem
+        return "game-sprite 31.0", f"VillageSprites/{stem}.png"
     if rel.startswith("images/sunrise/"):
         if stem.startswith(("spin", "friend", "joe", "chick", "wave", "treat")):
             return "JoeRig 29.1", "scripts/footage/Portraits.swift"

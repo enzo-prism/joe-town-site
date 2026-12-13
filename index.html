@@ -6,10 +6,10 @@
   <title>Joe Town — Build a village, raise a flock</title>
   <meta name="description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
   <link rel="canonical" href="https://gojoetown.com/">
-  <meta name="theme-color" content="#9fdcff">
+  <meta name="theme-color" content="#5fcaff">
   <meta name="apple-mobile-web-app-title" content="Joe Town">
 
-  <!-- GA4 automatic scrolls are off. The homepage measures traversal in sunrise.js. -->
+  <!-- GA4 automatic scrolls are off. The homepage measures traversal in candy.js. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XJQL5PVS1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -24,17 +24,17 @@
   <meta property="og:title" content="Joe Town — Build a village, raise a flock">
   <meta property="og:description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
   <meta property="og:url" content="https://gojoetown.com/">
-  <meta property="og:image" content="https://gojoetown.com/images/sunrise/share.jpg">
-  <meta property="og:image:secure_url" content="https://gojoetown.com/images/sunrise/share.jpg">
+  <meta property="og:image" content="https://gojoetown.com/images/candy/share.jpg">
+  <meta property="og:image:secure_url" content="https://gojoetown.com/images/candy/share.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A straw-hat Joe and two friends outside the flower-covered Throne Hall.">
+  <meta property="og:image:alt" content="Joe and two friends in the candy-colored village.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Joe Town — Build a village, raise a flock">
   <meta name="twitter:description" content="Build a village run by chickens, train your flock and raid rival towns. One purchase for iPhone, iPad and Mac. Play offline with no ads or in-app purchases.">
-  <meta name="twitter:image" content="https://gojoetown.com/images/sunrise/share.jpg">
-  <meta name="twitter:image:alt" content="A straw-hat Joe and two friends outside the flower-covered Throne Hall.">
+  <meta name="twitter:image" content="https://gojoetown.com/images/candy/share.jpg">
+  <meta name="twitter:image:alt" content="Joe and two friends in the candy-colored village.">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
@@ -43,10 +43,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" as="font" href="fonts/lilita.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/fredoka.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/nunito.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/sunrise.css">
-  <script src="js/sunrise.js" defer></script>
+  <link rel="stylesheet" href="css/candy.css">
+  <script src="js/catalog.js" defer></script>
+  <script src="js/candy.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +84,7 @@
     "iPad",
     "Mac"
   ],
-  "image": "https://gojoetown.com/images/sunrise/share.jpg",
+  "image": "https://gojoetown.com/images/candy/share.jpg",
   "url": "https://gojoetown.com/",
   "author": {
     "@type": "Organization",
@@ -160,127 +161,80 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
-  <a href="#top" class="brand"><img src="images/v16/app-icon-512.webp" alt="" width="48" height="48">Joe Town</a>
-  <nav aria-label="Main"><a href="#game">The game</a><a href="#flock">The flock</a><a href="#starflight">Starflight</a><a href="playground.html">Playground</a><a href="#faq">FAQ</a></nav>
+  <a href="#top" class="brand"><img src="images/candy/badge.webp" alt="" width="48" height="48">Joe Town</a>
+  <nav aria-label="Main"><a href="#game">Village</a><a href="#flock">The Tailor</a><a href="#starflight">Starflight</a><a href="playground.html">Playground</a><a href="#faq">FAQ</a></nav>
   <div class="tools">
+    <button class="round" id="night" aria-label="Night sky" aria-pressed="false" title="Night sky"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21 14.2A9.5 9.5 0 0 1 9.8 3a9.5 9.5 0 1 0 11.2 11.2M17 2l1.3 3.8L22 7l-3.7 1.2L17 12l-1.3-3.8L12 7l3.7-1.2Z"/></svg></button>
     <button class="round" id="sound" aria-label="Game sound" title="Game sound" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-sound-off"></use></svg></button>
     <button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-pause"></use></svg></button>
     <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="header"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get Joe Town</span></a>
     <button class="round menu" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
   </div>
 </header>
+
 <main id="main">
 <section class="hero" aria-labelledby="title">
-  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="land" aria-hidden="true"></div>
-  <div class="scene">
-    <picture><source media="(max-width:760px)" srcset="images/sunrise/village-sm.webp">
-      <img src="images/sunrise/village.webp" width="1500" height="1260" alt="A chick in its rooftop nest watches over the flower-covered Throne Hall." fetchpriority="high">
-    </picture>
-    <button class="mascot" aria-label="Say hello to Joe" title="Say hello to Joe"><img src="images/sunrise/joe.webp" width="560" height="560" alt="" ><span></span><b hidden aria-live="polite"></b></button>
-    <img src="images/sunrise/chick4.webp" width="290" height="290" alt="" class="chick"><img src="images/sunrise/chick5.webp" width="290" height="290" alt="" class="chef">
-    <img src="images/sunrise/butterfly.webp" width="96" height="96" alt="" class="fly">
-  </div>
-  <div class="pitch">
-    <h1 id="title"><img src="images/sunrise/wordmark.svg" width="560" height="424" alt="Joe Town" fetchpriority="high"></h1>
-    <p class="hook">Tiny chickens. Big plans.</p>
-    <p class="intro">Build a village, raise a flock and lead your chickens all the way to space.</p>
-    <div class="actions"><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="hero"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get on the App Store</span></a><a class="btn cream" data-movie="picnic" href="images/sunrise/preview.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch preview</a></div>
-    <p class="price">$9.99 once <span>·</span> iPhone, iPad &amp; Mac</p>
-    <a class="versions-link" href="#versions">Check device availability</a>
-  </div>
-  <div class="foreground" aria-hidden="true"></div>
-  <a href="#game" class="down" aria-label="Explore the game">⌄</a>
-</section>
-<section id="game" class="chapter wrap">
-  <div class="words">
-    <p class="kicker">Inside Joe Town</p>
-    <h2>It starts with<br>one little coop.</h2>
-    <p>Build a corn press by the canal. Put the builders to work. Before long you’ll have a city to defend and a whole flock to train.</p>
-    <p>Scout a rival village, pick your crew and try a practice raid for free. Change the plan and go again.</p>
-    <a class="inline" href="playground.html#raid">Try the raid demo <span>→</span></a>
-  </div>
-  <div class="album">
-    <div class="frame"><a data-movie="mac" href="images/sunrise/starflight.mp4">
-      <img src="images/sunrise/mac0.webp" width="1440" height="900" alt="Play the Joe Town 24.0 Mac trailer." loading="lazy">
-      <span class="play"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg></span></a></div>
-    <div class="picks" role="group" aria-label="Choose game footage">
-      <button data-film="mac" aria-pressed="true">Mac 24</button><button data-film="ios" aria-pressed="false">Village 16</button><button data-film="picnic" aria-pressed="false">Preview</button>
-    </div>
-    <p id="caption" class="caption" aria-live="polite">Starflight · Mac 24.0 · 29 seconds</p>
-  </div>
-</section>
-<section id="flock" class="friends">
- <div class="chapter wrap">
-  <div class="words">
-   <p class="kicker">Meet the flock</p>
-   <h2>Which Joe are you?</h2>
-   <p>Give a Joe a nickname. Share a treat at the picnic. That little recruit in the straw hat could be your next legend.</p>
-   <p class="note"><!--rel:wardrobe-->Picnics are on Mac. The new 3D looks and feeding animations are in testing.<!--/rel--></p>
-   <div class="looks" role="group" aria-label="Choose a look">
-    <button aria-label="Straw hat" title="Straw hat" aria-pressed="true" data-look="0"><img src="images/sunrise/friend0.webp" width="540" height="540" alt="" loading="lazy"></button>
-    <button aria-label="Wizard" title="Wizard" aria-pressed="false" data-look="1"><img src="images/sunrise/friend1.webp" width="540" height="540" alt="" loading="lazy"></button>
-    <button aria-label="Cowboy" title="Cowboy" aria-pressed="false" data-look="2"><img src="images/sunrise/friend2.webp" width="540" height="540" alt="" loading="lazy"></button>
-    <button aria-label="Flower crown" title="Flower crown" aria-pressed="false" data-look="3"><img src="images/sunrise/friend3.webp" width="540" height="540" alt="" loading="lazy"></button>
-    <button aria-label="Golden chick" title="Golden chick" aria-pressed="false" data-look="4"><img src="images/sunrise/friend4.webp" width="540" height="540" alt="" loading="lazy"></button>
-    <button aria-label="Chef" title="Chef" aria-pressed="false" data-look="5"><img src="images/sunrise/friend5.webp" width="540" height="540" alt="" loading="lazy"></button>
-   </div>
-  </div>
-  <div class="studio">
-   <div class="turn" tabindex="0" role="slider" aria-label="Rotate Joe" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="Facing forward">
-    <img src="images/sunrise/friend0.webp" width="540" height="540" alt="" loading="lazy" draggable="false"><span></span><b hidden aria-live="polite"></b>
-   </div>
-   <div class="turn-controls"><button class="round" aria-label="Rotate left">↶</button><p aria-live="polite">Straw hat</p><button class="round" aria-label="Rotate right">↷</button></div>
-   <p class="caption">Drag to turn or use the arrows</p>
-   <button class="btn gold" id="treat">Give a treat</button>
-  </div>
+ <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <picture><source media="(max-aspect-ratio: 11/10)" srcset="images/candy/glen.webp"><img class="land" fetchpriority="high" src="images/candy/valley.webp" width="2200" height="940" alt=""></picture>
+ <div class="headline">
+ <h1 id="title"><img src="images/candy/logo.svg" width="1270" height="327" alt="Joe Town" fetchpriority="high"></h1>
+ <p>Build a village. Raise a flock. <span>Reach the stars.</span></p>
  </div>
+ <div class="cast"><button class="bird bird0" data-id="0" aria-label="Twirl with the pilot"><img src="images/candy/lead0.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird1" data-id="1" aria-label="Wave to Joe"><img src="images/candy/lead1.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird2" data-id="2" aria-label="Bow with the gardener"><img src="images/candy/lead2.webp" alt="" width="820" height="820"><span></span></button></div>
+ <div class="buy"><div class="actions"><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="hero"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg>Get on the App Store</a><a class="btn" data-movie="town" href="images/candy/town.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch preview</a></div>
+ <p>$9.99 once <b>·</b> iPhone, iPad &amp; Mac</p><a class="versions-link" href="#versions"><!--rel:art-->31.1 preview<!--/rel--> · Check device versions</a></div>
+ <a class="down" href="#game" aria-label="Explore the village">⌄</a>
 </section>
-<section id="starflight" class="night">
- <div class="chapter wrap">
-  <div class="words">
-   <p class="kicker">Starflight</p>
-   <h2>Next stop,<br>the World Egg.</h2>
-   <p>Launch from a rooftop and chart a course through ten worlds. Fly through gates, collect stars and cut the wait for your next Hall upgrade.</p>
-   <p class="note"><!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel--></p>
-   <a class="btn cream" data-movie="mac" href="images/sunrise/starflight.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch Starflight</a>
-  </div>
-  <div class="worlds">
-   <div class="orbit"><button class="round" aria-label="Previous world">←</button>
-    <img src="images/sunrise/hall11.webp" width="520" height="520" alt="Sunwind Throne Hall" loading="lazy">
-    <button class="round" aria-label="Next world">→</button></div>
-   <label for="route">Hall 11 · Sunwind</label>
-   <input id="route" aria-label="Explore Starflight worlds" type="range" min="11" max="20" value="11" step="1">
-   <p class="caption" aria-live="polite">Stages 61–66 · Sunfoil Loft</p>
-  </div>
- </div>
-</section>
-<section class="faq wrap" id="faq">
- <div><p class="kicker">Good to know</p><h2>Before you hatch.</h2>
- <a class="inline" href="playground.html">Explore the playground →</a></div>
- <div class="answers">
-  <details open id="versions"><summary>What can I play today?</summary><p><!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 29.1 is in testing.<!--/rel--></p></details>
+<section class="village" id="game"><div class="wrap split">
+ <div><span class="tag">The village</span><h2>From farm<br>to orbit.</h2>
+ <p>Your chickens run the whole town. Build a corn press, harvest the fields and train a flock. Who stays to guard the village? Who leads the next raid?</p>
+ <p>Keep building and the little farm grows into a city with streetcars, then a station in orbit.</p>
+ <a class="textlink" href="playground.html">Explore the original playground →</a></div>
+ <div class="cinema"><a data-movie="town" href="images/candy/town.mp4"><img width="1566" height="720" loading="lazy" src="images/candy/village.webp" alt="Watch the candy village preview"><span><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg></span></a>
+ <div class="reel"><a href="images/candy/town.mp4" data-movie="town">Village <small>30 · Preview</small></a><a data-movie="tailor" href="images/candy/tailor.mp4">Tailor <small>31 · Preview</small></a><a data-movie="mac" href="images/sunrise/starflight.mp4">Mac <small>24 · Game</small></a><a data-movie="ios" href="images/v16/video/trailer-1280.mp4">Tour <small>16 · Archive</small></a></div>
+ </div></div></section>
+<section class="tailor" id="flock"><div class="wrap split">
+ <div class="boutique"><span class="tag" id="tailor">The Tailor · Preview</span><h2>Dress a Joe.</h2>
+ <p>Pick one of the Tailor’s 18 looks. Give your Joe a name and take home a card.</p>
+ <div id="rack" aria-label="Outfits" role="group"></div>
+ <div class="namebox"><label for="name">Name</label><input id="name" maxlength="16" dir="auto" value="Joe" autocomplete="off" spellcheck="false"><button class="btn" id="shuffle" title="Shuffle outfit and name"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-sparkle"></use></svg>Surprise me</button></div>
+ <small>Your card stays on this device until you share it.</small></div>
+ <div class="studio"><div class="card">
+ <div class="print"><img class="backdrop" src="images/candy/barn.webp" width="384" height="381" alt="" loading="lazy">
+ <div id="model" tabindex="0" role="slider" aria-label="Rotate Joe" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0"><img src="images/candy/look0.webp" width="820" height="820" loading="lazy" alt="Joe in Apple Picking" draggable="false"><span></span></div>
+ <strong id="number">01 / 18</strong><img src="images/candy/logo.svg" class="stamp" loading="lazy" alt="Joe Town">
+ <button class="round prev" aria-label="Rotate left">‹</button><button class="round next" aria-label="Rotate right">›</button></div>
+ <div aria-live="polite"><strong id="who" dir="auto">Joe</strong><span id="look">Apple Picking</span></div></div>
+ <small>Drag to spin</small><button class="btn gold" id="save">↓ &nbsp; Save card</button><small role="status" id="saved"></small></div>
+ </div></section>
+<section class="space" id="starflight"><div class="wrap split">
+ <div class="mission"><span class="tag">Play Starflight</span><h2>Plot a course <br>for the stars.</h2>
+ <p>Tap a glowing tile or use the arrow keys. Pick up a star and fly to the flag. Can you get all three?</p>
+ <div class="planet"><img src="images/candy/hall11.webp" width="155" height="155" loading="lazy" alt=""><div><label for="route">Choose a route</label><select id="route"></select><p id="log"></p></div></div>
+ <small><!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel--> All ten routes are unlocked here. Web scores stay on this page.</small></div>
+ <div class="console"><div class="meters"><span id="fuel"></span><span id="stars"></span></div><div id="board" aria-label="Starflight puzzle" role="group"></div>
+ <div id="status" role="status"></div><div id="best"></div>
+ <div class="controls"><button id="undo" class="btn">↶ Undo</button><button id="restart" class="btn"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-reset"></use></svg>Reset</button><button id="dock" class="btn gold" disabled>Dock</button></div></div>
+ </div></section>
+<section id="faq" class="wrap split">
+ <div><span class="tag">FAQ</span><h2>Before you<br>fly in.</h2><img class="hall" src="images/candy/cosmos_hall1.webp" width="520" height="427" loading="lazy" alt=""></div>
+ <div class="answers"><details open id="versions"><summary>What can I play today?</summary><p><!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 31.1 is in testing.<!--/rel--></p></details>
   <details><summary>Do I pay for each device?</summary><p>No. One $9.99 purchase in the US covers iPhone, iPad and Mac with the same Apple Account. Prices vary by region. There are no ads or in-app purchases.</p></details>
   <details><summary>Can I play offline?</summary><p>Yes. Core play works offline and needs no game account. Game Center is optional.</p></details>
   <details><summary>Which devices can run Joe Town?</summary><p>You’ll need iOS 17, iPadOS 17 or macOS 14 or later.</p></details>
   <details><summary>Can I move my town between devices?</summary><p>Export a .joetown file and send it using AirDrop or Files. The destination needs a compatible game version. There is no automatic sync.</p></details>
   <details><summary>Where are Classic Town and Lantern Roads?</summary><p>Open Settings and choose Game Modes. On Mac you can also switch modes in the app menu.</p></details>
- </div>
-</section>
-<section class="closing">
- <h2>Bring your flock home.</h2>
- <p>One purchase. Three devices. No ads or in-app purchases.</p>
- <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="closing"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get on the App Store</span></a>
-</section>
+ <details><summary>What’s new in 31.1?</summary><p><!--rel:preview-->Joe Town 31.1 is in testing.<!--/rel--> The flock uses all 14 friends’ names before repeating one. Open Settings and choose Mute all sound to quiet every game mode on that device.</p></details>
+ <details><summary>What’s in the preview?</summary><p><!--rel:wardrobe-->Picnics are on Mac. The candy village is in testing. The Tailor and its 18 outfits are in testing.<!--/rel--> The Tailor lets you compare an outfit with what your Joe is wearing and see its cost in game currency before you choose.</p></details>
+ </div></section>
+<section class="closing"><img src="images/candy/badge.webp" width="110" height="110" loading="lazy" alt=""><h2>Your flock awaits.</h2><p>Pay once. Play offline. No ads or in-app purchases.</p><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="closing"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg>Get Joe Town · $9.99</a></section>
 </main>
-<footer><div class="wrap"><a href="#top" class="brand"><img src="images/v16/app-icon-512.webp" alt="" width="48" height="48">Joe Town</a><nav aria-label="Footer"><a href="press.html">Press kit</a><a href="privacy.html">Privacy</a><a href="https://www.design-prism.com/contact">Support</a></nav><small>© 2026 Design Prism</small></div></footer>
-<aside class="dock" hidden aria-label="Download"><span>Joe Town <small>$9.99 once</small></span><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="dock"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>App Store</span></a></aside>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="images/candy/badge.webp" alt="" width="48" height="48">Joe Town</a><nav aria-label="Footer"><a href="playground.html">Playground</a><a href="press.html">Press kit</a><a href="privacy.html">Privacy</a><a href="https://www.design-prism.com/contact">Support</a></nav><small>© 2026 Design Prism</small></div></footer>
 <dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button><nav aria-label="Mobile"></nav></dialog>
 <dialog id="player" aria-labelledby="film-title">
  <div><h2 id="film-title">Joe Town</h2><button class="round close" aria-label="Close video"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
- <video controls playsinline preload="none"></video>
- <p id="description"></p>
+ <video controls muted playsinline preload="none"></video>
+ <p id="description"></p><nav class="reel" aria-label="Other films"></nav>
 </dialog>
-<noscript><style>.tools button,.picks,.looks,.turn-controls,.studio .caption,.worlds input,.worlds button{display:none}.mascot{pointer-events:none}.mast nav{display:flex;flex-wrap:wrap;justify-content:center}.mast{flex-wrap:wrap;position:relative}.tools{display:none}</style></noscript>
-</body>
-</html>
+<noscript><style>.tools button,.namebox,.studio button,.studio small,.console,.planet{display:none}.bird{pointer-events:none}.space .split{display:block}.mast nav{display:flex;flex-wrap:wrap;justify-content:center}.mast{flex-wrap:wrap;position:relative}.tools{display:none}</style></noscript>
+</body></html>

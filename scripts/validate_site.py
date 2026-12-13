@@ -15,8 +15,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html")
-CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "sunrise.css")
-JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "sunrise.js")
+CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "candy.css")
+JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "candy.js", ROOT / "js" / "catalog.js")
 GA_ID = "G-3XJQL5PVS1"
 
 
@@ -210,8 +210,8 @@ def main() -> int:
     # main.js sends scroll after a real one.
     if not re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js', index):
         fail(errors, "index.html: load gtag.js with async, as in Google's snippet")
-    if "track('scroll', { percent_scrolled: 90 })" not in (ROOT / "js" / "sunrise.js").read_text(encoding="utf-8"):
-        fail(errors, "js/sunrise.js: must send scroll at 90% (GA4 enhanced scrolls are off)")
+    if "track('scroll', { percent_scrolled: 90 })" not in (ROOT / "js" / "candy.js").read_text(encoding="utf-8"):
+        fail(errors, "js/candy.js: must send scroll at 90% (GA4 enhanced scrolls are off)")
 
     # Search and social basics on every page.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -332,10 +332,11 @@ def main() -> int:
         fail(errors, f"{extra}: shipped file has no provenance record (run scripts/provenance.py)")
     sources = "\n".join(p.read_text(encoding="utf-8") for p in (*HTML_FILES, *CSS_FILES, *JS_FILES))
     unused_ok = {"images/icon.png", "images/icon-512.png", "images/favicon-16.png"}
-    for prefix, levels in (("hall", range(11,21)), ("spin", range(6)), ("treat", range(6))):
+    for prefix, levels in (("hall", range(11,21)), ("hello", range(3)), ("look", range(18)),
+                           ("thumb", range(18)), ("turn", range(18))):
         for n in levels:
             name = f"{prefix}{n}.webp"
-            if "images/sunrise/" + name not in on_disk:
+            if "images/candy/" + name not in on_disk:
                 fail(errors, f"Missing interactive frame sheet or Hall: {name}")
             sources += "\n" + name
     for rel in sorted(on_disk):
@@ -367,7 +368,7 @@ def main() -> int:
             if "autoplay" in values:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
-    budgets.update({"starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
+    budgets.update({"town.mp4": 4_000_000, "tailor.mp4": 4_000_000, "starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
     for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
@@ -376,18 +377,15 @@ def main() -> int:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
     # Conservative upper bound for a cold homepage, including the delayed wave,
     # fonts and decorative backgrounds. Track both responsive image variants.
-    base = {"index.html", "css/sunrise.css", "js/sunrise.js", "images/icons.svg",
-            "images/v16/app-icon-512.webp", "images/sunrise/wave.webp",
-            "images/sunrise/mac0.webp", "fonts/lilita.woff2", "fonts/nunito.woff2"}
-    hero = index.split('<section class="hero"')[1].split('</section>')[0]
-    base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', hero))
-    base.update("images/sunrise/" + path.name for path in (ROOT / "images/sunrise").glob("friend*.webp"))
-    base.update(path.relative_to(ROOT).as_posix() for match in css_url.finditer(CSS_FILES[1].read_text())
-                if (path := (CSS_FILES[1].parent / match.group(2)).resolve()).exists())
-    for skip, budget in (("village.webp", 1_600_000), ("village-sm.webp", 1_800_000)):
+    base = {"index.html", "css/candy.css", "js/candy.js", "js/catalog.js", "images/icons.svg",
+            "images/candy/hello1.webp", "fonts/fredoka.woff2", "fonts/nunito.woff2",
+            "images/candy/district_shuttle.webp", "images/candy/result_star_gold.webp"}
+    base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', index.split("<footer>")[0]))
+    base.update(f"images/candy/thumb{i}.webp" for i in range(18))
+    for skip, budget in (("valley.webp", 1_600_000), ("glen.webp", 1_800_000)):
         weight = sum((ROOT / rel).stat().st_size for rel in base if not rel.endswith("/"+skip))
         if weight > budget:
-            fail(errors, f"Sunrise first view exceeds {budget:,} bytes ({weight:,})")
+            fail(errors, f"Candy first view exceeds {budget:,} bytes ({weight:,})")
     if 'preload="auto"' in index or re.search(r'<video[^>]*autoplay', index):
         fail(errors, "Only load homepage movies on request")
 

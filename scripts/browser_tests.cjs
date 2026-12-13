@@ -3,7 +3,7 @@ const pw = require('playwright'),
 const base = process.env.BASE || 'http://127.0.0.1:8317/';
 // Playwright with optional AXE=1 axe-core checks. Stub analytics on all origins.
 async function run(engine, width, height, mode) {
-  const b = await pw[engine].launch();
+  const b = await pw[engine].launch(engine === 'chromium' ? { args: ['--mute-audio'] } : {});
   try {
     const p = await b.newPage({
       viewport: { width, height },
@@ -29,6 +29,13 @@ async function run(engine, width, height, mode) {
         hits.push([r.url().replace(base, ''), (await r.sizes()).responseBodySize]);
       } catch {}
     });
+    await p.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        this.volume = 0;
+        return play.call(this);
+      };
+    });
     await p.goto(base, { timeout: 20000 });
     await p.waitForTimeout(450);
     let sizes = await p.evaluate(() => [
@@ -49,61 +56,115 @@ async function run(engine, width, height, mode) {
     assert.equal(sizes[0], width);
     assert.equal(sizes.length, 3);
     assert.deepEqual(issues, []);
+    assert(
+      await p.evaluate(() => {
+        const rect = (s) => document.querySelector(s).getBoundingClientRect();
+        const center = rect('.bird1');
+        return (
+          rect('.headline').bottom < center.y + center.height * 0.12 &&
+          rect('.actions').top > center.y + center.height * 0.85
+        );
+      }),
+      'Hero must leave clearance above and below the central character',
+    );
     if (mode === 'nojs' || mode === 'layout') {
       assert(await p.locator('.actions a').first().isVisible());
       return;
     }
-    if (mode === 'normal') {
-      await p.locator('.mascot').click();
-      await p.waitForFunction(() =>
-        document.querySelector('.mascot span').style.backgroundImage.includes('wave'),
-      );
-      await p.waitForTimeout(1550);
-    }
-    if (width < 900) {
-      await p.locator('.menu').click();
-      await p.locator('#menu a[href="#faq"]').click();
-      await p.waitForTimeout(1000);
-      assert.equal(await p.evaluate(() => window.dataLayer.some((x) => x[1] === 'scroll')), false);
-      assert(!(await p.locator('#menu').isVisible()));
-      await p.locator('.mast .brand').click();
-      await p.waitForTimeout(1000);
-    }
+    assert(!hits.some(([url]) => /\.(mp4|m4a|webm)$/.test(url)));
     const click = async (s) => p.locator(s).first().click();
-    await click('.actions [data-movie]');
-    await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
-    await click('#player .close');
-    await click('#sound');
-    await p.waitForTimeout(250);
-    await click('#sound');
-    for (let id of ['mac', 'ios', 'picnic']) {
-      await click('[data-film=' + id + ']');
-      await click('.frame a');
-      await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
-      await click('#player .close');
-    }
-    await click('[data-look="1"]');
-    await click('.turn-controls button:last-child');
-    await p.waitForFunction(() =>
-      document.querySelector('.turn span').style.backgroundImage.includes('spin1'),
-    );
-    await p.locator('.turn').press('ArrowLeft');
-    assert.equal(await p.locator('.turn').getAttribute('aria-valuenow'), '15');
-    await click('#treat');
-    if (mode !== 'reduced')
+    if (mode === 'normal') {
+      await click('.bird1');
       await p.waitForFunction(() =>
-        document.querySelector('.turn span').style.backgroundImage.includes('treat1'),
+        document.querySelector('.bird1 span').style.backgroundImage.includes('hello1'),
       );
-    else assert.equal(await p.locator('.turn span').evaluate((s) => s.style.backgroundImage), '');
-    await click('.orbit button:first-child');
-    assert.equal(await p.locator('#route').inputValue(), '20');
-    await click('.orbit button:last-child');
-    assert.equal(await p.locator('#route').inputValue(), '11');
-    await click('#motion');
-    let off = mode !== 'reduced';
-    assert.equal(await p.evaluate(() => window.dataLayer.some((x) => x[1] === 'motion_toggle')), false);
-    await p.reload();
-    assert.equal(await p.evaluate(() => !document.documentElement.classList.contains('moving')), off);
+      await click('#night');
+      assert(await p.locator('html.dark').count());
+      await click('#night');
+      await click('#motion');
+    }
+    assert(!(await p.locator('html.moving').count()));
+    if (width < 900) {
+      await click('.menu');
+      await click('#menu a[href="#faq"]');
+      assert(!(await p.locator('#menu').isVisible()));
+      assert.equal(await p.evaluate(() => window.dataLayer.some((x) => x[1] === 'scroll')), false);
+      await click('.mast .brand');
+    }
+    await click('#sound');
+    assert.equal(await p.locator('#sound').getAttribute('aria-pressed'), 'true');
+    await click('#sound');
+    await click('.actions [data-movie]');
+    for (let film of ['town', 'tailor', 'mac', 'ios']) {
+      if (film !== 'town') await click('#player [data-movie="' + film + '"]');
+      await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
+      assert(await p.locator('video').evaluate((v) => v.muted));
+    }
+    await p.keyboard.press('Escape');
+    await p.waitForFunction(() => !document.querySelector('video').hasAttribute('src'));
+    assert.equal(await p.locator('#rack button').count(), 18);
+    await click('#rack button:last-child');
+    await click('.next');
+    await p.waitForFunction(() =>
+      document.querySelector('#model span').style.backgroundImage.includes('turn17'),
+    );
+    await p.locator('#model').press('ArrowLeft');
+    assert.equal(await p.locator('#model').getAttribute('aria-valuenow'), '0');
+    const names = new Set();
+    for (let i = 0; i < 14; i++) {
+      await click('#shuffle');
+      names.add(await p.locator('#name').inputValue());
+    }
+    assert.equal(names.size, 14);
+    await p.locator('#name').fill('PrivateName');
+    await click('#rack button:last-child');
+    const [download] = await Promise.all([p.waitForEvent('download'), click('#save')]);
+    const png = require('node:fs').readFileSync(await download.path());
+    assert.equal(png.readUInt32BE(16), 1000);
+    assert.equal(png.readUInt32BE(20), 1250);
+    assert(!(await p.evaluate(() => JSON.stringify(window.dataLayer).includes('PrivateName'))));
+    await p.locator('#board .ship').press('ArrowRight');
+    assert.match(await p.locator('#fuel').textContent(), /13/);
+    await click('#undo');
+    assert.match(await p.locator('#fuel').textContent(), /14/);
+    await click('#board button:nth-child(2)');
+    await click('#restart');
+    assert(await p.locator('#undo').isDisabled());
+    // Independently solve all ten boards, then replay every move through the buttons.
+    const results = await p.evaluate(() => {
+      function solve({ map, fuel }) {
+        const queue = [[0, '', []]],
+          seen = new Set();
+        while (queue.length) {
+          const [at, stars, path] = queue.shift();
+          const key = at + ':' + stars;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (map[at] === 'E' && stars.split(',').filter(Boolean).length === 3) return path;
+          if (path.length === fuel) continue;
+          for (const n of [at + 1, at - 1, at + 6, at - 6]) {
+            if (!map[n] || map[n] === '#' || Math.abs((n % 6) - (at % 6)) > 1) continue;
+            const next = map[n] === 'O' ? [...map].findIndex((s, i) => s === 'O' && n !== i) : n;
+            let collected = stars;
+            if (map[n] === '*') collected = [...new Set([...stars.split(','), String(n)])].sort().join(',');
+            queue.push([next, collected, [...path, n]]);
+          }
+        }
+        throw Error('Unsolvable ' + map);
+      }
+      return window.catalog.ages.map((age) => {
+        const path = solve(age);
+        for (const i of path) document.querySelector('#board').children[i].click();
+        const result = document.querySelector('#status').textContent;
+        document.querySelector('#dock').click();
+        return result;
+      });
+    });
+    assert.match(await p.locator('#best').textContent(), /All 30 stars/);
+    assert.equal(results.length, 10);
+    results.forEach((text) => assert.match(text, /Docked at .* with 3 stars!/));
+    await p.reload({ timeout: 20000 });
+    assert(!(await p.locator('html.moving').count()));
     if (engine === 'chromium' && process.env.AXE) {
       await p.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
       assert.deepEqual(
@@ -145,6 +206,9 @@ async function run(engine, width, height, mode) {
       ['chromium', 320, 640, 'layout'],
       ['webkit', 820, 1180, 'layout'],
       ['chromium', 844, 390, 'layout'],
+      ['webkit', 1024, 768, 'layout'],
+      ['chromium', 768, 768, 'layout'],
+      ['chromium', 600, 800, 'layout'],
     ],
   ])
     await Promise.all(

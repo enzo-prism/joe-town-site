@@ -2,16 +2,17 @@
 
 > Joe Town is a base-building strategy game by Design Prism. Build a chicken village, train the flock, plan raids and grow into a spacefaring town.
 
-- <!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 29.1 is in testing.<!--/rel-->
+- <!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 31.1 is in testing.<!--/rel-->
 - <!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel-->
 - One $9.99 purchase in the US covers iPhone, iPad and Mac. No ads or in-app purchases. Prices vary by region.
 - Requires iOS 17, iPadOS 17 or macOS 14 or later. Core play works offline. No game account or gameplay tracking. Game Center is optional.
 - Each device keeps a local town. Transfer .joetown files manually between compatible versions. There is no automatic sync.
+- <!--rel:wardrobe-->Picnics are on Mac. The candy village is in testing. The Tailor and its 18 outfits are in testing.<!--/rel-->
 - The website includes artwork and gameplay previews from newer builds. See the platform summary before describing a feature as released.
 
 ## Pages
 
-- [Joe Town](https://gojoetown.com/) — game overview and availability.
+- [Joe Town](https://gojoetown.com/) — game overview, 18-look fitting room, ten playable Starflight routes and availability.
 - [Playground](https://gojoetown.com/playground.html) — interactive scenes from versions 16.4 through 20.
 - [Press kit](https://gojoetown.com/press.html) — footage, screenshots, art and press contact.
 - [Privacy](https://gojoetown.com/privacy.html) — game and website data practices.

@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-12",
+  "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
   "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
   "game_repository": "enzo-prism/joe-town",
   "game_source_commit": "97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, built at 8830286). Sprites, the 17-20 footage and the in-game screens come from this commit; earlier art re-exported from it is byte-identical. The 16.4 footage was captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).",
@@ -198,6 +199,622 @@
       "bytes": 55380
     },
     {
+      "path": "images/candy/badge.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "5d214ac89215ea5ac2dfe65ce09cb51ed2ac4bea4be7f9e7ffa6e2543e1459bc",
+      "bytes": 6808
+    },
+    {
+      "path": "images/candy/barn.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_barn.png",
+      "sha256": "5314ac75a170b781115bf23902ae96cd68da71b17263071e2ccae79fc45930ed",
+      "bytes": 33014
+    },
+    {
+      "path": "images/candy/cosmos_hall1.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall1.png",
+      "sha256": "5bf67a5838845f7078d3e07b786bd3531bb2057e49d2cc8bef978ac042c460b4",
+      "bytes": 40884
+    },
+    {
+      "path": "images/candy/district_shuttle.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/district_shuttle.png",
+      "sha256": "130dd29233eebc0a149708c049bd050953c6398d53b42929dd7b2313fff14209",
+      "bytes": 30868
+    },
+    {
+      "path": "images/candy/fitting.webp",
+      "kind": "Creator-provided in-engine media",
+      "source": "Candy Village and The Tailor. See docs/CANDY.md",
+      "sha256": "804ddc8599806731be2b4e044145dc1cf689bb2964b20116f272f9c43cd0b5a0",
+      "bytes": 84586
+    },
+    {
+      "path": "images/candy/glen.webp",
+      "kind": "Website composition",
+      "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
+      "sha256": "791566eb141ca3b7ccd4778bf8b2943eea75171056ef1bf461ec74bfca74da96",
+      "bytes": 129184
+    },
+    {
+      "path": "images/candy/hall11.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall11.png",
+      "sha256": "041fc09752b3828580d3d9bdcdf55a76af2071cb3967d7d7a46b94098c902214",
+      "bytes": 53216
+    },
+    {
+      "path": "images/candy/hall12.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall12.png",
+      "sha256": "8b6204cba0ea8d4ec653bfd3cee368e0a9c1844f87919db330b9e677fa633d1e",
+      "bytes": 50394
+    },
+    {
+      "path": "images/candy/hall13.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall13.png",
+      "sha256": "46142f7c5cbcfb359f204dbafa60ee361e78715c829b07e97625dc49483a1e2f",
+      "bytes": 45068
+    },
+    {
+      "path": "images/candy/hall14.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall14.png",
+      "sha256": "6d19afd919472005c191780e57ae9827a8600fa0bba7ae8142f627890b6bcacc",
+      "bytes": 55296
+    },
+    {
+      "path": "images/candy/hall15.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall15.png",
+      "sha256": "b946db89f4d5553ceed09811a7d9ae60119d81675db9610a3add23ecfd1ec1f9",
+      "bytes": 55854
+    },
+    {
+      "path": "images/candy/hall16.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall16.png",
+      "sha256": "0cc43443903bb49992a0702b4b9ee8fee252c6f1dcdc071d480ce8049e03048c",
+      "bytes": 56322
+    },
+    {
+      "path": "images/candy/hall17.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall17.png",
+      "sha256": "4ab84b22bb0e29ac7fcfa14337f3210839567d654ff90da5850625718306a2f3",
+      "bytes": 66748
+    },
+    {
+      "path": "images/candy/hall18.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall18.png",
+      "sha256": "317e46b598083d5294f11b19744f00ba877bc2f54a176f516c56d76c75fa876e",
+      "bytes": 45142
+    },
+    {
+      "path": "images/candy/hall19.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall19.png",
+      "sha256": "b5030b4e95a0de49beb442d1cb919d061749bd724e9f8f1dae3b2e678f969125",
+      "bytes": 61688
+    },
+    {
+      "path": "images/candy/hall20.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/cosmos_hall20.png",
+      "sha256": "97e5512d3b94538863278b4b7fd58e82135d308fea0768ebbec38d8c9d618491",
+      "bytes": 57208
+    },
+    {
+      "path": "images/candy/hello0.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "d1d71d73225fa42f3d462d47f127190b67316b5512ea6d0544404d9f0209ed8d",
+      "bytes": 296358
+    },
+    {
+      "path": "images/candy/hello1.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "68dd27512120de20b0c6f3476326fc7384c1388277f97e1abdef67e98771589f",
+      "bytes": 386576
+    },
+    {
+      "path": "images/candy/hello2.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "48088a3d871957231fe34e033ab3b28c784dcc0b7feeda22dada1e457c8c9a1c",
+      "bytes": 295400
+    },
+    {
+      "path": "images/candy/lead0.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "1e627f42671cdc5bb4e72e758f1e873526e58592659d079c7a575a760c1d558b",
+      "bytes": 37134
+    },
+    {
+      "path": "images/candy/lead1.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "ce470e5433836f6287fa3521c1ff172d4c101ce2636367cadd985efa53f67ee0",
+      "bytes": 40110
+    },
+    {
+      "path": "images/candy/lead2.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "5a04b628925aa8e57c274a4e059be73ef546f8701d9e4f15ada46aff3a8ed560",
+      "bytes": 35960
+    },
+    {
+      "path": "images/candy/logo.svg",
+      "kind": "Website composition",
+      "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
+      "sha256": "ea71c2a005ae24ab614a472637e7bb86b90a54eb352be412696296185d2e20e8",
+      "bytes": 8459
+    },
+    {
+      "path": "images/candy/look0.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "a2a13c4e01e7fbd889983ecb44863b7142daf61dabb3c89f336fa2cb82fd0479",
+      "bytes": 34062
+    },
+    {
+      "path": "images/candy/look1.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "2023fb6d2e50d35f7280a0b92fc5934d041441505c0f3e2b57e4d209c59abaa3",
+      "bytes": 31984
+    },
+    {
+      "path": "images/candy/look10.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "671b87be2be8e9b8a945250708531ee0f3736d37bf18b94939903682248cc066",
+      "bytes": 27184
+    },
+    {
+      "path": "images/candy/look11.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "baab80d42e0fa009cc2f92ff8aca4bbaa7be3a3edec421d63d34ea344d230bd2",
+      "bytes": 27840
+    },
+    {
+      "path": "images/candy/look12.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "65f9d995ea696f6b71ed7a686a17d48283ddacb1832f25ee73ddf3a363ed61a3",
+      "bytes": 32974
+    },
+    {
+      "path": "images/candy/look13.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "d06bdd678ed8cc974151264bf7356a4779478b40fb2cc41df8a97fdfa14c5aa7",
+      "bytes": 33766
+    },
+    {
+      "path": "images/candy/look14.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "60d64d23e612896980a2da47a2a3843e0904f017d7544d33a089c6a336e7968b",
+      "bytes": 32158
+    },
+    {
+      "path": "images/candy/look15.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "5419f027ff4fc49e995216794595424390abd6c1e0a8b67fc777c3fd1394f600",
+      "bytes": 30644
+    },
+    {
+      "path": "images/candy/look16.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "742adca4ba7bef1aff6c5b8af56da7ef25ba5df9a95d0765784f720330cc26e8",
+      "bytes": 36716
+    },
+    {
+      "path": "images/candy/look17.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "68a9ed4ee789d60d794ba08cb5b0c31e944c63b0817ca87f5b97a2f630daf071",
+      "bytes": 28948
+    },
+    {
+      "path": "images/candy/look2.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "9f944a77d553ea37e610e868598f3e43dc710b188518e8ed86d18fd52d4231d5",
+      "bytes": 32744
+    },
+    {
+      "path": "images/candy/look3.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "d1e892a5f8f215d079170c1314c8d5ea0f5f2ff563b41d5162a899c7a6211e2a",
+      "bytes": 27592
+    },
+    {
+      "path": "images/candy/look4.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "8c3112cec6d176913997a6ee03f8b4a9906f9141adde512a9b98c8bca0c5db91",
+      "bytes": 30432
+    },
+    {
+      "path": "images/candy/look5.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "9875edf019482cef4711963270a53625ca4fd6c6aa72ce95c377bcf4cc99c8e6",
+      "bytes": 30552
+    },
+    {
+      "path": "images/candy/look6.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "07200d3676c40ab3cb382c9c7953209fe256bf49e6bf288656d4fe8835556425",
+      "bytes": 33598
+    },
+    {
+      "path": "images/candy/look7.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "e783e1048d79f1dd14e4c77260b029a01567ff2a73e4e3457e04a6435b9b6137",
+      "bytes": 26402
+    },
+    {
+      "path": "images/candy/look8.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "e9028b6ed752b6fada44e6c6505c2d204ac448b9a3a1553b773f688f0ae777ce",
+      "bytes": 30540
+    },
+    {
+      "path": "images/candy/look9.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "283ca49decf66e914b0bb5f4c808d0583c44fb123fee1e003a9fe51ceffc3192",
+      "bytes": 32250
+    },
+    {
+      "path": "images/candy/meadow.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_meadow.png",
+      "sha256": "47cb32dcc477fb553736494c173c3a59746448314162afe7efae8fd509afbcad",
+      "bytes": 35380
+    },
+    {
+      "path": "images/candy/night.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_night.png",
+      "sha256": "c2cf1b6dff9188421b953cd507ebd85cd163c79ccf8c81197aff3c5eeab1e9cd",
+      "bytes": 26580
+    },
+    {
+      "path": "images/candy/ocean.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_ocean.png",
+      "sha256": "ebda686ffa49452642b432f55c5d75c752fb7d9014d745ca1c0268bf7fca9f1d",
+      "bytes": 37662
+    },
+    {
+      "path": "images/candy/result_star_gold.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/result_star_gold.png",
+      "sha256": "cc102738f20e41e7dda0209b0fa7369babbdddfc3dbc4b24bd3d41f556506ecc",
+      "bytes": 12678
+    },
+    {
+      "path": "images/candy/share.jpg",
+      "kind": "Website composition",
+      "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
+      "sha256": "15cdb9912caaa1fcb664db0975e9d8b501a8aab3e58e12f95c1d3ecef2ea9c42",
+      "bytes": 267239
+    },
+    {
+      "path": "images/candy/sunset.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_sunset.png",
+      "sha256": "a0189ded2e72fc22bcca38bfa3513b758a060e4085e5c1c0c0966b64fe087f21",
+      "bytes": 34674
+    },
+    {
+      "path": "images/candy/tailor.mp4",
+      "kind": "Creator-provided in-engine media",
+      "source": "Candy Village and The Tailor. See docs/CANDY.md",
+      "sha256": "22d3abd011f83bd856daed9d2cae677e4488161c306b4c950d1f68a155886ad9",
+      "bytes": 3293873
+    },
+    {
+      "path": "images/candy/thumb0.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "7725e18e7ed8d2a85277e5af209c29f3f8d85526823a43f17a2b643f104ebd18",
+      "bytes": 5292
+    },
+    {
+      "path": "images/candy/thumb1.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "2ab8f628f96fd9cfd9250e100787a6436392c7c5f9f0084a7b933c2fc15a86cb",
+      "bytes": 4956
+    },
+    {
+      "path": "images/candy/thumb10.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "385ba674ef9ffddc14e528ab49f231edb3deecf59c4299f2a1d67c3d29b3fb88",
+      "bytes": 4626
+    },
+    {
+      "path": "images/candy/thumb11.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "b6768687674c423fc3032471475cbd79adaa36dfc0e22a33836e408c58da56d5",
+      "bytes": 4730
+    },
+    {
+      "path": "images/candy/thumb12.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "d18f3ab34eb3343711090c2a5640aee54ba8818c4fa64c5b617b4c4d4adbc930",
+      "bytes": 4930
+    },
+    {
+      "path": "images/candy/thumb13.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "78a039bc559362f03174e65b23e06d6a3dfe5682668036b0736bacdacfc8a1d5",
+      "bytes": 5012
+    },
+    {
+      "path": "images/candy/thumb14.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "209731c8f9725748627afac2a11ba8c0e6f2a7a3bc10bfdbe814ee08c2315e03",
+      "bytes": 4968
+    },
+    {
+      "path": "images/candy/thumb15.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "0de99549df593b3bb495cebbaf6943e7307b13f3bd3b465016245c219f581084",
+      "bytes": 4812
+    },
+    {
+      "path": "images/candy/thumb16.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "36e8c68a1fb4bdcd4b9171caea19abad473288f04464967f68b19594d6af546b",
+      "bytes": 5538
+    },
+    {
+      "path": "images/candy/thumb17.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "4c1ccf9d80db7688ddbb2ba4e5833fc84980fa095fe605c6a05120a181286540",
+      "bytes": 4612
+    },
+    {
+      "path": "images/candy/thumb2.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "315b4882faa57f584b8f20d7aa001077f2f28234dce3b0a7157816823a089a0b",
+      "bytes": 5122
+    },
+    {
+      "path": "images/candy/thumb3.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "e0f108131f24a426c4c07c8950a3e2b86488b85030d8553a5a0a01c42bb84ca1",
+      "bytes": 4562
+    },
+    {
+      "path": "images/candy/thumb4.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "cea434f87dcf47a7b1706e3f13639560a1dc4ad304d4aca47c74911450b66b67",
+      "bytes": 4768
+    },
+    {
+      "path": "images/candy/thumb5.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "3549b7d239906fa56ef283be91910cc0bc44a528df36e040907d1cb392181a00",
+      "bytes": 4838
+    },
+    {
+      "path": "images/candy/thumb6.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "696b09c2f29c192e5b2f0bc9eec407f2903f67bb85a39e0bf14a6edbce1728a1",
+      "bytes": 5292
+    },
+    {
+      "path": "images/candy/thumb7.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "dc814d3568b23ad7e5c250b3eaba26fd052df9d22a35dba04d3a33effab482ae",
+      "bytes": 4374
+    },
+    {
+      "path": "images/candy/thumb8.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "90afc9909e6a31a0814c5faa4e0177618102ca2e91f8d985b77e668297790c31",
+      "bytes": 4864
+    },
+    {
+      "path": "images/candy/thumb9.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "79ca334295fa8479ccdb79f1d79e764e642f1867e978dd76cb2c841c02ff5e05",
+      "bytes": 5040
+    },
+    {
+      "path": "images/candy/town.mp4",
+      "kind": "Creator-provided in-engine media",
+      "source": "Candy Village and The Tailor. See docs/CANDY.md",
+      "sha256": "9e66f97f5c4efbae1de96ca23b29811a81c8b61df77d1badb753d4786ed45394",
+      "bytes": 3661627
+    },
+    {
+      "path": "images/candy/turn0.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "0859cf3437c0fb5bdc628a8efbfd5d4688ef1e23949f7f729f02300cfa3714f7",
+      "bytes": 330054
+    },
+    {
+      "path": "images/candy/turn1.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "ce233accdba41523b6e291a1c6f4835952b9f0b83dc6b68a226a4d108c92896c",
+      "bytes": 314852
+    },
+    {
+      "path": "images/candy/turn10.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "f6a73ac65782b9bf4182c93e7b829418f2f29a043e3f7aeed08dd678253a6467",
+      "bytes": 274580
+    },
+    {
+      "path": "images/candy/turn11.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "f1a062fe6dea343407688b425796a4fd2befbfdceddb20dc633e60a386d5f38c",
+      "bytes": 282624
+    },
+    {
+      "path": "images/candy/turn12.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "e7de924a9b733e6cbd84dcd47a114f0cc1f2c970dfed950b15add2afec07b530",
+      "bytes": 327156
+    },
+    {
+      "path": "images/candy/turn13.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "a608ae85f1bfbb5baa429e0767fa43f647bfec646c268077fb54f01160b5226d",
+      "bytes": 311202
+    },
+    {
+      "path": "images/candy/turn14.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "5a7f71749fe4e451e0bd5a67badf8c0e48274d6103501590ffcd8a32273777cb",
+      "bytes": 319980
+    },
+    {
+      "path": "images/candy/turn15.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "8c8391934cb4566c41b2d03afb5df7db4c548e138621aabd036444db7a9fc915",
+      "bytes": 293632
+    },
+    {
+      "path": "images/candy/turn16.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "af8ce78b1eef7b0a398f148fb398cf87e4d3912b676d113322079a9cf5ce15c7",
+      "bytes": 361780
+    },
+    {
+      "path": "images/candy/turn17.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "ca635c13e62a47ea946ab380b6a628b52a073d470ff4caadf70c30abb51b54d2",
+      "bytes": 287742
+    },
+    {
+      "path": "images/candy/turn2.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "d269d7a647cdcded6ea38e333b39134a480ad5e177e34cfaa0ebb342b93cf58f",
+      "bytes": 321178
+    },
+    {
+      "path": "images/candy/turn3.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "3187bd261fbfbbe1ebfd43369529e4f4ae769eebf43731882944d90ca4fa2d10",
+      "bytes": 280122
+    },
+    {
+      "path": "images/candy/turn4.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "5e64eca0d24a2a3b381b0854e900b6de12702215e0e35693b90ddefefec57e08",
+      "bytes": 294372
+    },
+    {
+      "path": "images/candy/turn5.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "007b0982fb57b3ef2d4d960fa200fd3af0e005e203ca779b46ed9efd096fb837",
+      "bytes": 316686
+    },
+    {
+      "path": "images/candy/turn6.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "bd7ace12dd4b2f755aa9279fc02491ad9af9c7a1ee95fa2382f4501aab7ca62e",
+      "bytes": 332742
+    },
+    {
+      "path": "images/candy/turn7.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "211b7a2203a120118b827da5a35d6cbcbd4753d45103297ba6ef7aeba2cb0396",
+      "bytes": 270286
+    },
+    {
+      "path": "images/candy/turn8.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "feb3d5ce62fe30ba73e3c691c417c67b9021a80d818fd4ee17288c8e42655cbe",
+      "bytes": 299984
+    },
+    {
+      "path": "images/candy/turn9.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "e7c6893c384b4e375c5ea42883ffbf1a0929af79b304f42e1bc89d376bb93c5d",
+      "bytes": 309792
+    },
+    {
+      "path": "images/candy/valley.webp",
+      "kind": "Website composition",
+      "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
+      "sha256": "5173b1229d21052b57df8146e4197940bc4a2bd100a4e99290d9a4abc2a22c2c",
+      "bytes": 254060
+    },
+    {
+      "path": "images/candy/velvet.webp",
+      "kind": "game-sprite 31.0",
+      "source": "VillageSprites/wardrobe_backdrop_velvet.png",
+      "sha256": "5fff13d813f38b3ae342f957a667a5d7480c8382c4f3332a547c8bd39628593d",
+      "bytes": 30042
+    },
+    {
+      "path": "images/candy/village.webp",
+      "kind": "Creator-provided in-engine media",
+      "source": "Candy Village and The Tailor. See docs/CANDY.md",
+      "sha256": "fcb3e5b7832aeb012b99618ce247429710cf5b5b1a8be2e924d187bb241b6c73",
+      "bytes": 195090
+    },
+    {
       "path": "images/favicon-16.png",
       "kind": "app-icon",
       "source": "AppIcon icon_1024.png",
@@ -247,34 +864,6 @@
       "bytes": 189564
     },
     {
-      "path": "images/sunrise/bldg_flower_patch.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/bldg_flower_patch.png",
-      "sha256": "92e5227fde27e368f0f2a5f71b3bf1b7d3a6b887f4f18954989d82820a09d628",
-      "bytes": 12158
-    },
-    {
-      "path": "images/sunrise/butterfly.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/prop_butterfly.png",
-      "sha256": "8cc5e1f04f171db82a01c15bc12a82b5731ed83876f374d341b54755da04d5fe",
-      "bytes": 2466
-    },
-    {
-      "path": "images/sunrise/chick4.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "9f3c3d5fdd23d1989d51e5cb68c5b9942d66347e725a159315675d2cc5c8f222",
-      "bytes": 10502
-    },
-    {
-      "path": "images/sunrise/chick5.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "336feee1e4470d54464e7d26093990bdff32080ea37ea6ec43485ef0bd75444b",
-      "bytes": 11014
-    },
-    {
       "path": "images/sunrise/city.webp",
       "kind": "in-engine 29.1",
       "source": "Village snapshot, roof regression capture",
@@ -282,130 +871,11 @@
       "bytes": 166100
     },
     {
-      "path": "images/sunrise/friend0.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "7cfb1f84750e74a1f0dc42228fc8eb587954a891d28e7aaeec6d100b067ae816",
-      "bytes": 26042
-    },
-    {
-      "path": "images/sunrise/friend1.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "e701005d3f34dbde14b55cb8eae6190be07b9a405d278aebfab4aaf519a8f04c",
-      "bytes": 26710
-    },
-    {
-      "path": "images/sunrise/friend2.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "163a2c77160fe6963a22a0e4a316631381c833de208e1c39402b4cd6b2e47e24",
-      "bytes": 25220
-    },
-    {
-      "path": "images/sunrise/friend3.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "ed6ac7718da8e1807ed115ef98e48d0ad7b8b2ccbbc614ebc43f3f54b7c6dda4",
-      "bytes": 27516
-    },
-    {
-      "path": "images/sunrise/friend4.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "7cfd17b56bb45a3248ab24d30bcc37c93e082dcccf1c7c57064d7018072f3a38",
-      "bytes": 21666
-    },
-    {
-      "path": "images/sunrise/friend5.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "18bf467d1f5683cc5f67fcd418fb1132883c5254d1b45c55303d57f56329fbae",
-      "bytes": 21418
-    },
-    {
-      "path": "images/sunrise/hall11.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall11.png",
-      "sha256": "93377290e54fbf763e08d2c9aabd4c4f0fcd135cbc12c5ab09a3f01d030f39d5",
-      "bytes": 55282
-    },
-    {
-      "path": "images/sunrise/hall12.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall12.png",
-      "sha256": "375564b4037b6be8b53da911577a25c6ac1124ffc800c7872086b92cab330259",
-      "bytes": 50982
-    },
-    {
-      "path": "images/sunrise/hall13.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall13.png",
-      "sha256": "10dec426d40d12ad10a2d1ddddfee0b708dcf3c4c3855b945ff9f25fb6306cdc",
-      "bytes": 49498
-    },
-    {
-      "path": "images/sunrise/hall14.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall14.png",
-      "sha256": "bae0c3032bb6db6f86ea7c36e3edd8e515f6a55a25bf904454816f2a1a07c9df",
-      "bytes": 56754
-    },
-    {
-      "path": "images/sunrise/hall15.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall15.png",
-      "sha256": "10fd299a01cdc73b4bdf18581fa65069a32578537a6c2eaecfa56cefa5564bcd",
-      "bytes": 59282
-    },
-    {
-      "path": "images/sunrise/hall16.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall16.png",
-      "sha256": "7b815bcb818fc76f48f8b3e6720b1cb6e59f6ce85df5e0e8d96c959ffe8e1d33",
-      "bytes": 60114
-    },
-    {
-      "path": "images/sunrise/hall17.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall17.png",
-      "sha256": "ea7f10f96e0e552e992e3d52eeb59f9368e9e3c78b9034d24e4ef2ca0255a316",
-      "bytes": 69202
-    },
-    {
-      "path": "images/sunrise/hall18.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall18.png",
-      "sha256": "2701f7948435bf486494de0093e607657da0076f4e3682e695857f49b8f053fe",
-      "bytes": 46490
-    },
-    {
-      "path": "images/sunrise/hall19.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall19.png",
-      "sha256": "2fec63fd1c3ffda7ed746a868d31f36a5660e502d91fb9e1588a24e19d26646d",
-      "bytes": 63258
-    },
-    {
-      "path": "images/sunrise/hall20.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/cosmos_hall20.png",
-      "sha256": "57c4bb57bd85d1b16279fdf97ce886c9c2508c82f225c3bdae9de21bc152be6f",
-      "bytes": 61198
-    },
-    {
       "path": "images/sunrise/home.webp",
       "kind": "in-engine 29.1",
       "source": "Village snapshot, roof regression capture",
       "sha256": "31f1b7c48bb3eb3014b3d1526e46e3112207d89bec74d348ef1fe478e5df4b5c",
       "bytes": 187720
-    },
-    {
-      "path": "images/sunrise/joe.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "68afc8473d5b8907670bc22451858d880aa55dab87425efb3372298335160b92",
-      "bytes": 25526
     },
     {
       "path": "images/sunrise/mac0.webp",
@@ -450,13 +920,6 @@
       "bytes": 3270053
     },
     {
-      "path": "images/sunrise/share.jpg",
-      "kind": "site artwork",
-      "source": "docs/SUNRISE.md",
-      "sha256": "1262c391c3f2aa9f8769377ebd1c8ebeeaf0ca9bdd6b26d6fb7da83b98900d5b",
-      "bytes": 183480
-    },
-    {
       "path": "images/sunrise/space.webp",
       "kind": "in-engine 29.1",
       "source": "Village snapshot, roof regression capture",
@@ -464,151 +927,11 @@
       "bytes": 200216
     },
     {
-      "path": "images/sunrise/spin0.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "62ba2b4e3694f982f10dbfe937d32f8263bea0ebf28cdec05219ec6534a4bc21",
-      "bytes": 299528
-    },
-    {
-      "path": "images/sunrise/spin1.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "61319365a5e94241e41f8b9df7ec3b865e00b1788ed40037378122fadbf0c19d",
-      "bytes": 303544
-    },
-    {
-      "path": "images/sunrise/spin2.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "e218c3815f6352cbf381192792d8acfc308d11142d1d947b8cbdb2dea5062239",
-      "bytes": 295200
-    },
-    {
-      "path": "images/sunrise/spin3.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "31fd42ca268c42afbd0143b4fac9113070454f214b7a44effeaf639a73d97ed5",
-      "bytes": 309024
-    },
-    {
-      "path": "images/sunrise/spin4.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "2cf5fe2ecaa8c48a666eb780aee106f63838486cf85deb8107866fec72221125",
-      "bytes": 251862
-    },
-    {
-      "path": "images/sunrise/spin5.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "515b7987176043c0f62fd6b9996a1019c102cc33fb20a66a0bbdfaf38b1c6809",
-      "bytes": 253090
-    },
-    {
       "path": "images/sunrise/starflight.mp4",
       "kind": "gameplay 24.0",
       "source": "Mac store capture set, build 116",
       "sha256": "e4befba0533b0c7aaecadc0516b46e151d5932fa27c5d0b2cbf54a33b0eda8df",
       "bytes": 3887363
-    },
-    {
-      "path": "images/sunrise/treat0.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "7c584e996563a6f1619d92a8eb9526c0d907143a30ecb3d313f9222f1e4710b2",
-      "bytes": 197312
-    },
-    {
-      "path": "images/sunrise/treat1.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "71223b96703874bbe909be4118fa619a00c971347a95ae636826d0973f219856",
-      "bytes": 206532
-    },
-    {
-      "path": "images/sunrise/treat2.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "15a93b810c0fb1a14a2fde97c28cb92b84446b209ba09482ce291b38cbc2c630",
-      "bytes": 192466
-    },
-    {
-      "path": "images/sunrise/treat3.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "6fd5c4984f511de564217325a3e364f3dd4258c2d077b6e97137a32aa20d4358",
-      "bytes": 216632
-    },
-    {
-      "path": "images/sunrise/treat4.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "bb9e612258a77dced5db8da8958b9ce067cadabc1147ac02dd4d482a9093b48a",
-      "bytes": 154282
-    },
-    {
-      "path": "images/sunrise/treat5.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "a3410add9870d23de5bc8a438307896804d4b3900c2160f52bb9033f1c4779d3",
-      "bytes": 150688
-    },
-    {
-      "path": "images/sunrise/valley_berry.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/valley_berry.png",
-      "sha256": "ab8bcfd4e98e21e6ce7c52b554b2a841ff0c23602c46ccc8fe039888c9767b7d",
-      "bytes": 22826
-    },
-    {
-      "path": "images/sunrise/valley_caps.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/valley_caps.png",
-      "sha256": "1e0b227fad0580e93363ff708c9db32f4bdd12bae848b9c17681c486000cf6d7",
-      "bytes": 13636
-    },
-    {
-      "path": "images/sunrise/valley_cherry.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/valley_cherry.png",
-      "sha256": "20b77e6ae13a717ddeab775093c0a3bd38ceade49e3bfc1d70baeb4c2f172221",
-      "bytes": 35736
-    },
-    {
-      "path": "images/sunrise/valley_oak.webp",
-      "kind": "game-sprite 29.1",
-      "source": "VillageSprites/valley_oak.png",
-      "sha256": "64ee901aeb0d3b495c569e14e1bba74e4325525713f9d3744dd7f12dae81d9bc",
-      "bytes": 37480
-    },
-    {
-      "path": "images/sunrise/village-sm.webp",
-      "kind": "site artwork",
-      "source": "docs/SUNRISE.md",
-      "sha256": "27b3dd470ddf36c4b903d2e76eca8908d1fbb7023021b038195410321da31f07",
-      "bytes": 86330
-    },
-    {
-      "path": "images/sunrise/village.webp",
-      "kind": "site artwork",
-      "source": "docs/SUNRISE.md",
-      "sha256": "760d76267c56ca798f05ea1e980f4bcb831c56d2e31620b2a44058b0e2b37671",
-      "bytes": 199748
-    },
-    {
-      "path": "images/sunrise/wave.webp",
-      "kind": "JoeRig 29.1",
-      "source": "scripts/footage/Portraits.swift",
-      "sha256": "7336456237e7418fa31e09f5ccd1aaa1a762f508b76f76f79e6f6929ad4f49c1",
-      "bytes": 475282
-    },
-    {
-      "path": "images/sunrise/wordmark.svg",
-      "kind": "site artwork",
-      "source": "docs/SUNRISE.md",
-      "sha256": "fa6b9b3f1edfbd25444cb9052d44944ab935924411db874dee14d412e8f86353",
-      "bytes": 8431
     },
     {
       "path": "images/v16/app-icon-512.webp",

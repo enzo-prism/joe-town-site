@@ -1,6 +1,6 @@
 # Joe Town marketing site
 
-Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage uses the latest village art and lets visitors try the wardrobe, picnic and Starflight. Historic 16.4–20 scenes are on the playground. See [Sunrise media and checks](docs/SUNRISE.md) and [design notes](DESIGN.md).
+Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage uses the latest village art and lets visitors try 18 outfits and ten Starflight puzzles. Historic 16.4–20 scenes are on the playground. See [Candy Village media and checks](docs/CANDY.md) and [design notes](DESIGN.md).
 
 ## Validate a change
 
@@ -16,12 +16,12 @@ In a second terminal run `node scripts/browser_tests.cjs` with Playwright, Chrom
 
 1. Check each platform in App Store Connect and its public listing. Edit `release.json` with the two current versions, the optional internal beta and any versions awaiting review. Omit a platform from the review object when its review is over.
 2. Run `python3 scripts/launch_state.py --verify-apple --apply` on a Mac with authenticated asc. The read-only Apple check verifies both store versions, review entries and the listed beta. Check separately for newer builds. It cannot decide which preview to promote.
-3. Review the diff to index.html, press.html and llms.txt. Keep version labels on recordings tied to capture dates. Review the trailer copy in js/sunrise.js and platform requirements before each release. Update sitemap.xml dates for changed pages.
+3. Review the diff to index.html, press.html and llms.txt. Keep version labels on recordings tied to capture dates. Review the trailer copy in js/candy.js and platform requirements before each release. Update sitemap.xml dates for changed pages.
 4. After media changes, record the source in scripts/provenance.py and run it. Run validation and browser checks before publishing. CI checks local consistency without Apple credentials.
 
 ## Analytics
 
-GA4 loads asynchronously on the homepage only. The main conversion is `app_store_click` with a placement of header, hero, dock or closing. Trailer, character and destination interactions are separate events. The custom 90% scroll event excludes direct anchor jumps. It measures page traversal, never completed reading or installs. Motion preference stays local. For the original property configuration see docs/ANALYTICS_SEO_2026_12_11.md.
+GA4 loads asynchronously on the homepage only. The main conversion is `app_store_click` with a placement of header, hero or closing. Trailer, character, card and flight interactions are separate events. Card names stay in the browser. The custom 90% scroll event excludes direct anchor jumps. It measures page traversal, never completed reading or installs. Motion preference stays local. For the original property configuration see docs/ANALYTICS_SEO_2026_12_11.md.
 
 ## Production
 

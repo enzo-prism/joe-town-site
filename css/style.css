@@ -1937,3 +1937,18 @@ html:not(.js) [data-meter-pull] { display: none; }
 
 .hero-title.playground-title { font-size: clamp(37px, 6vw, 88px); }
 .hero-lede a { text-decoration: underline; }
+
+/* Shared Candy navigation and editorial pages. Keep the historic game scenes intact. */
+@font-face { font-family: Fredoka; font-weight: 300 700; font-display: swap; src: url(../fonts/fredoka.woff2) format("woff2"); }
+.brand, .sub-page :is(h1,h2,h3,.btn,dt), .site-nav { font-family: Fredoka, ui-rounded, sans-serif; font-weight: 600; }
+.brand img { box-shadow: none; border-radius: 0; }
+.site-header, .sub-page { --ink:#192450; --ink-2:#353d6a; --ink-3:#494d72; --cream:#fffae9; --wood:#192450; --wood-deep:#192450; }
+.sub-header { background: #83d9ff; }
+.sub-header .btn { border: 3px solid var(--ink); background:#fff9e8; box-shadow:0 4px var(--ink); color:var(--ink); }
+.sub-page { background: linear-gradient(#83d9ff, #d5faff 255px, #fffae9 535px) no-repeat #fffae9; }
+.sub-page h1, .sub-page h2 { font-weight:700; letter-spacing:-.03em; color:#192450; }
+.sub-page .eyebrow { color: #263467; }
+.sub-page .press-key { border:4px solid var(--ink); box-shadow:0 7px var(--ink), 0 16px #19245022; }
+.sub-page .facts > div { background:#fffdf5; border-radius:20px; border:2px solid var(--ink); box-shadow:0 4px var(--ink); }
+.sub-page .facts dt { color:#a4354b; }
+.site-footer { background:#192450; color:#fff9ee; }

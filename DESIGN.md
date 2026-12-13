@@ -1,10 +1,10 @@
-# Joe Town · Sunrise
+# Joe Town · Candy Village
 
-The first screen is a sunny village. The chicken-shaped Hall sits behind a straw-hat Joe and the flock, with the game name over open sky. The message, primary purchase and film appear together. Phones stack the logo, village and pitch. Keep type clear of the characters and preserve the centered composition on small screens.
+The front page is a title screen for the game. The logo, three Joes and two primary actions share the center line. The scenery frames them on both sides. Use the portrait valley when the viewport is near square or taller. Keep the comb clear of the headline and the feet above the store buttons.
 
-- Use the game's own village assets and 3D poses for illustrations. Label marketing compositions separately from gameplay. The hero and social card are artwork, the camera move and store clips are gameplay, and the rotating previews use the actual game model.
-- Use Lilita One for display, Nunito for reading, brown outlines on cream, gold for purchasing and cream for secondary actions. Keep control names readable in the accessibility tree, including icon-only controls.
-- The hero preview comes from 29.0–29.1. The film picker also gives visitors the released Mac trailer and an older village tour. Date recordings independently from store availability. The wardrobe is a six-look sample. The final ten Halls are a browsable collection in their actual order, with the campaign stage range and landmark beside each one.
-- No audio before an explicit user action. Pause music behind a film. Respect reduced motion, data saving and local motion preference. A still Joe, readable labels and manual controls must work without animation.
-- Keep the full historical demos in playground.html. The main journey should fit in about six phone screens including the FAQ. On phones the dock steps aside for interactive controls, the inline purchase and the footer.
-- Keep store text in the release markers and approval state separate for each platform. Never label a test build as purchasable. The game is sold once with no ads or in-app purchases.
+- The logo is custom lettering based on Titan One. Set headings and controls in Fredoka, body text in Nunito. Use deep blue outlines, cream surfaces and a gold lip on primary actions.
+- The title screen and social card are site compositions using JoeRig and VillageSprites. Press materials and movie choices identify recordings by capture version. Show the platform-specific releases separately from the preview.
+- The Tailor uses real preset looks. Keep manual rotation available when motion is off. Never include a visitor’s chosen name in a URL, analytics event or download filename.
+- The game gives Starflight a strategic role. The web version lets visitors try every route and tally their best results for this page visit. Keep boards, fuel and route stories in sync with GameCore. The demo never writes to a game save.
+- Start quietly. Visitors can enable game audio. Pause it behind a film and when the page is hidden. Respect reduced motion, data saving and the local motion choice.
+- Keep the original playground usable and its historic art intact. Retain its deep links. Make the purchase, footage, FAQ and release summary accessible even if scripts are unavailable.
