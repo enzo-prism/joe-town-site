@@ -59,19 +59,22 @@ async function run(engine, width, height, mode) {
     assert(
       await p.evaluate(() => {
         const rect = (s) => document.querySelector(s).getBoundingClientRect();
-        const center = rect('.bird1');
-        if (matchMedia('(min-width:540px) and (max-width:980px) and (max-height:500px)').matches)
-          return (
-            rect('.headline').right < center.left &&
-            rect('.headline').bottom < rect('.actions').top &&
-            rect('.actions').bottom < innerHeight
-          );
+        const header = rect('.mast');
+        const title = rect('h1 img');
+        const copy = rect('.intro p');
+        const actions = rect('.actions');
+        const foot = rect('.hero-foot');
         return (
-          rect('.headline').bottom < center.y + center.height * 0.12 &&
-          rect('.actions').top > center.y + center.height * 0.85
+          header.bottom < title.top &&
+          title.left > 0 &&
+          title.right < innerWidth &&
+          title.bottom < copy.top &&
+          copy.bottom < actions.top &&
+          (foot.height === 0 || actions.bottom < foot.top) &&
+          [...document.querySelectorAll('.actions .btn')].every((el) => el.scrollWidth <= el.clientWidth + 1)
         );
       }),
-      'Hero must leave clearance above and below the central character',
+      'The header, title, copy, actions and scene controls need separate space',
     );
     if (mode !== 'nojs') {
       assert(
@@ -98,47 +101,39 @@ async function run(engine, width, height, mode) {
         'Header controls and labels must fit on one line above the wordmark',
       );
     }
-    // Rasterize the source artwork once, independently of its displayed size.
-    if (engine === 'chromium' && width === 1440) {
-      for (const selector of ['h1 img', '.mast .brand img']) {
-        const clearEdges = await p.locator(selector).evaluate(async (img) => {
-          await img.decode();
-          const canvas = document.createElement('canvas');
-          const { naturalWidth: w, naturalHeight: h } = img;
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          const pixels = ctx.getImageData(0, 0, w, h).data;
-          let painted = false;
-          for (let i = 0; i < w * h; i++) {
-            if (!pixels[4 * i + 3]) continue;
-            if (i < w || i >= w * (h - 1) || i % w === 0 || i % w === w - 1) return false;
-            painted = true;
-          }
-          return painted;
-        });
-        assert(clearEdges, selector + ' must have transparent padding on every edge');
-      }
-    }
     if (mode === 'nojs' || mode === 'layout') {
       assert(await p.locator('.actions a').first().isVisible());
-      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 20);
+      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 21);
       return;
     }
     assert(!hits.some(([url]) => /\.(mp4|m4a|webm)$/.test(url)));
+    assert(
+      !hits.some(([url]) => /orbit\/(settlement|launch)(-square)?\.webp$/.test(url)),
+      'Defer the other campaign scenes',
+    );
     const click = async (s) => p.locator(s).first().click();
+    for (const [button, scene] of [
+      ['.forward', 'settlement'],
+      ['.forward', 'launch'],
+      ['.forward', 'commander'],
+      ['.back', 'launch'],
+    ]) {
+      await click(button);
+      const src = await p.locator('.scene img').evaluate(async (img) => {
+        await img.decode();
+        return img.currentSrc;
+      });
+      assert(src.endsWith(scene + (width <= 700 ? '-square' : '') + '.webp'));
+    }
     if (mode === 'normal') {
+      await click('.roster summary');
       await click('.bird1');
       await p.waitForFunction(() =>
         document.querySelector('.bird1 span').style.backgroundImage.includes('hello1'),
       );
-      if (width <= 700) await click('.menu');
-      await click('#night');
-      assert(await p.locator('html.dark').count());
-      await click('#night');
+      if (width <= 1050) await click('.menu');
       await click('#motion');
-      if (width <= 700) await click('#menu .close');
+      if (width <= 1050) await click('#menu .close');
     }
     assert(!(await p.locator('html.moving').count()));
     if (width < 900) {
@@ -152,13 +147,16 @@ async function run(engine, width, height, mode) {
     assert.equal(await p.locator('#sound').getAttribute('aria-pressed'), 'true');
     await click('#sound');
     const clips = await p.locator('.shelf a').evaluateAll((links) => links.map((link) => link.dataset.movie));
-    assert.equal(clips.length, 20);
-    assert.equal(new Set(clips).size, 20);
+    assert.equal(clips.length, 21);
+    assert.equal(new Set(clips).size, 21);
     await click('.actions [data-movie]');
     await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
     assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
     await click('#previous-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'island');
+    await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), clips.at(-1));
+    await click('#next-film');
     await click('#next-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
     if (width === 1440) {
@@ -203,6 +201,40 @@ async function run(engine, width, height, mode) {
       await click('#guide .pager button:last-child');
       await p.waitForFunction(() => document.querySelector('.pages').scrollLeft < 2);
     }
+    for (const button of await p.locator('.era-links button').all()) {
+      await button.click();
+      assert(await p.locator('#' + (await button.getAttribute('aria-controls'))).isVisible());
+      assert.equal(await p.locator('.eras article:not([hidden])').count(), 1);
+    }
+    if (width > 700) {
+      await click('.topics button:last-child');
+      assert(await p.locator('#topic-7').isVisible());
+      await click('.topics button:first-child');
+    }
+    // A single World Egg rank fits a Nova Ram or two Fold Foxes.
+    const draft = p.locator('.draft');
+    await p.locator('#rank').selectOption('1');
+    await draft.nth(2).locator('button:last-child').click();
+    assert.match(await p.locator('#usage').textContent(), /16 . 16 spaces.*Full/);
+    assert.equal(await p.locator('.draft button:last-child:enabled').count(), 0);
+    await click('#clear-squad');
+    const fox = draft.nth(3).locator('button:last-child');
+    await fox.click();
+    await fox.click();
+    assert.match(await p.locator('#usage').textContent(), /16 . 16 spaces.*Full/);
+    await p.locator('#rank').selectOption('3');
+    await draft.nth(4).locator('button:last-child').click();
+    await draft.nth(1).locator('button:last-child').click();
+    assert.match(await p.locator('#usage').textContent(), /48 . 48 spaces.*Full/);
+    await p.locator('#rank').selectOption('2');
+    assert.match(await p.locator('#usage').textContent(), /Over by 16/);
+    await click('#clear-squad');
+    await draft.first().locator('button:last-child').click();
+    assert.match(await p.locator('#usage').textContent(), /5 . 32 spaces/);
+    await click('#squad [data-movie]');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'squad');
+    await click('#try-it');
+    await p.waitForFunction(() => location.hash === '#squad');
     await click('#films-4 a');
     assert.equal(await p.locator('#clip-list').inputValue(), 'mac');
     await click('#try-it');
@@ -217,10 +249,24 @@ async function run(engine, width, height, mode) {
       await click('#arcade #board button:nth-child(2)');
       await p.setViewportSize({ width: height, height: width });
       assert.match(await p.locator('#arcade #fuel').textContent(), /13/);
+      assert(
+        await p
+          .locator('#arcade')
+          .evaluate((el) => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1),
+        'Landscape flight board must fit',
+      );
       await p.setViewportSize({ width, height });
       await click('#arcade .close');
       await click('#starflight #undo');
       await click('.modes .expand');
+      await p.setViewportSize({ width: 568, height: 320 });
+      assert(
+        await p
+          .locator('#arcade')
+          .evaluate((el) => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1),
+        'Landscape road board must fit',
+      );
+      await p.setViewportSize({ width, height });
     }
     await click('#lanes button');
     if (width <= 700) await click('#arcade .close');

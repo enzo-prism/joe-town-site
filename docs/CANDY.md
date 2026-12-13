@@ -1,5 +1,7 @@
 # Candy Village website · December 12, 2026
 
+This is a historical record. See [From island to orbit](../DESIGN.md) for the current site and [campaign production notes](ORBIT.md) for the revised trailer.
+
 The game review covered 31.1 at 6522e27e649b23d3c62bd2d6321766014aaa8f2f. Apple listed internal builds 135 for iOS and 136 for Mac. The US store offered iPhone and iPad 16.4 and Mac 24.0 for $9.99. The iOS 24.0 submission was waiting for review. Use release.json and the Apple verification command in README.md to refresh this snapshot.
 
 ## Why these interactions

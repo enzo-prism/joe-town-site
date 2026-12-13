@@ -41,9 +41,9 @@ def copy(data):
     flight = f'Starflight is {available("24.0")}. It expands the campaign from 60 to 120 stages across 20 Hall levels.'
     wardrobe = (f'Picnics are {available("23.0")}. '
                 f'The candy village is {available("30.0")}. The Tailor and its 18 outfits are {available("31.0")}.')
-    label = "31.1 preview" if available("31.1") == "in testing" else "Joe Town 31.1"
+    label = "31.2 preview" if available("31.2") == "in testing" else "Joe Town 31.2"
     return {"art": label, "versions": facts, "flight": flight, "wardrobe": wardrobe,
-            "preview": "Joe Town 31.1 is " + available("31.1") + "."}
+            "preview": "Joe Town 31.2 is " + available("31.2") + "."}
 
 
 def verify(data):

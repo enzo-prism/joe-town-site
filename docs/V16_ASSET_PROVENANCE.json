@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-13",
+  "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
   "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
   "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
   "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
@@ -872,6 +873,118 @@
       "bytes": 4412
     },
     {
+      "path": "images/orbit/commander-square.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "01e5a0e9d90798522aa83010d17f44d4d771d80b9615a09724138445a874f9e0",
+      "bytes": 156028
+    },
+    {
+      "path": "images/orbit/commander.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "29de551f85dc61b2fc8cefce59a2d22c7e98980a5c343983b06e54ea0714fa5b",
+      "bytes": 294994
+    },
+    {
+      "path": "images/orbit/crest.svg",
+      "kind": "Website identity",
+      "source": "Original vector paths for the campaign crest and wordmark",
+      "sha256": "4ce13951987d8195701ca4092ce0167554eff4b91f0d6e916590c1e3ec66d457",
+      "bytes": 305
+    },
+    {
+      "path": "images/orbit/island.mp4",
+      "kind": "31.2 in-engine footage and poster",
+      "source": "Joe Town - Island to Orbit.mp4, H.264 transcode and still at 19 seconds",
+      "sha256": "dc0b14b25a88d3c76a4627c4f901e2100f3b6e5da6a7074b596a93dd82b8abde",
+      "bytes": 6415458
+    },
+    {
+      "path": "images/orbit/island.webp",
+      "kind": "31.2 in-engine footage and poster",
+      "source": "Joe Town - Island to Orbit.mp4, H.264 transcode and still at 19 seconds",
+      "sha256": "59832ae33fef882053d8781feac99ec9273fd8cc8e27f167cc3aec40083679db",
+      "bytes": 71164
+    },
+    {
+      "path": "images/orbit/launch-square.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "665bec187a1e11624bbc41f3b3563c2371117a620d624a8020c6528ebf133bae",
+      "bytes": 131488
+    },
+    {
+      "path": "images/orbit/launch.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "0e9cd09b408681668708569c6ea76bd4919a9cbb221636e6b9b2ff9fce652212",
+      "bytes": 257054
+    },
+    {
+      "path": "images/orbit/novaRam.webp",
+      "kind": "31.2 Starflight recruit",
+      "source": "VillageSprites/cosmos_novaRam.png, scripts/footage/orbit/recruits.cjs",
+      "sha256": "1008d5160cae950e672962247e685ac95cb6e96dcdae3bbcb3163c31c6ff7647",
+      "bytes": 16426
+    },
+    {
+      "path": "images/orbit/quasarHen.webp",
+      "kind": "31.2 Starflight recruit",
+      "source": "VillageSprites/cosmos_quasarHen.png, scripts/footage/orbit/recruits.cjs",
+      "sha256": "0c6a3940e08a361d7acf3b067d16f528edae1707116c05e7ce549392446d8eb3",
+      "bytes": 17024
+    },
+    {
+      "path": "images/orbit/riftRunner.webp",
+      "kind": "31.2 Starflight recruit",
+      "source": "VillageSprites/cosmos_riftRunner.png, scripts/footage/orbit/recruits.cjs",
+      "sha256": "b85d344ae909b9b01dbb243fb1685fce7b5a02318e0433069f1683855494311d",
+      "bytes": 15046
+    },
+    {
+      "path": "images/orbit/sailChick.webp",
+      "kind": "31.2 Starflight recruit",
+      "source": "VillageSprites/cosmos_sailChick.png, scripts/footage/orbit/recruits.cjs",
+      "sha256": "6f9277bafffd8aa217a5a35ecfc0c268d97045439a6111171e73b54c55e75c38",
+      "bytes": 15124
+    },
+    {
+      "path": "images/orbit/settlement-square.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "d25b76bfb6afa16bbbfe9b21f79e7430419d931e187b248c53420db562b4b472",
+      "bytes": 210384
+    },
+    {
+      "path": "images/orbit/settlement.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports",
+      "sha256": "d1479a0ea5822beb55c8c9573efa1aad76cb6ebbbbdf8bbfe8922b7382416e79",
+      "bytes": 335308
+    },
+    {
+      "path": "images/orbit/share.jpg",
+      "kind": "Campaign social card",
+      "source": "scripts/footage/orbit/card.cjs from the website hero",
+      "sha256": "e9538b5e1d915c52a58e34befb52c5023a476f4e8e5fd78f5a33c0ed55b4999b",
+      "bytes": 237053
+    },
+    {
+      "path": "images/orbit/tideMedic.webp",
+      "kind": "31.2 Starflight recruit",
+      "source": "VillageSprites/cosmos_tideMedic.png, scripts/footage/orbit/recruits.cjs",
+      "sha256": "784b61f56d8d3a1656aeb61f90d4a863e52980a3783d4643776f223f8230466a",
+      "bytes": 16028
+    },
+    {
+      "path": "images/orbit/title.svg",
+      "kind": "Website identity",
+      "source": "Original vector paths for the campaign crest and wordmark",
+      "sha256": "8fcd39b62fab0501d372d14c81c479b342ac816011fde88b05fcb59e830f7464",
+      "bytes": 1011
+    },
+    {
       "path": "images/sunrise/battle.webp",
       "kind": "in-engine 29.1",
       "source": "Village snapshot, roof regression capture",
@@ -1000,9 +1113,9 @@
     {
       "path": "images/tour/gameplay.mp4",
       "kind": "40-second site trailer",
-      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.1 and village-peace-excerpt.",
-      "sha256": "eaf7e5f1bd7d0cb10cf29e75985aa3f518dfe464a1fd8b6581c82694d50b4cd5",
-      "bytes": 7314607
+      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.2, campaign end card and village-peace-excerpt.",
+      "sha256": "a200cc28d680e593fa898092d5184ae3ead330c06abe3ccf5df98a20b231c560",
+      "bytes": 6665482
     },
     {
       "path": "images/tour/hills.webp",

@@ -19,6 +19,7 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
 
 HEADER = {
     "generated": "2026-12-13",
+    "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
     "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
     "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
     "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
@@ -48,11 +49,21 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/orbit/"):
+        if stem in ("sailChick", "tideMedic", "novaRam", "riftRunner", "quasarHen"):
+            return "31.2 Starflight recruit", f"VillageSprites/cosmos_{stem}.png, scripts/footage/orbit/recruits.cjs"
+        if stem == "island":
+            return "31.2 in-engine footage and poster", "Joe Town - Island to Orbit.mp4, H.264 transcode and still at 19 seconds"
+        if stem == "share":
+            return "Campaign social card", "scripts/footage/orbit/card.cjs from the website hero"
+        if name.endswith(".svg"):
+            return "Website identity", "Original vector paths for the campaign crest and wordmark"
+        return "Campaign illustration", "OpenAI image generation, scripts/footage/orbit/art.cjs responsive exports"
     if rel.startswith("images/tour/"):
         if stem.endswith("-small"):
             return "31.1 game UI thumbnail", "scripts/footage/tour/assets.cjs from " + stem[:-6] + ".png"
         if stem == "gameplay":
-            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.1 and village-peace-excerpt."
+            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.2, campaign end card and village-peace-excerpt."
         if stem in {"lamp", "hills", "tree", "flowers"}:
             return "Lantern Roads art", "31.1 game resources. See docs/CANDY.md"
         if stem in {"peck", "watch", "legends", "joe", "raising", "nests", "friends", "lucky"}:

@@ -1938,17 +1938,25 @@ html:not(.js) [data-meter-pull] { display: none; }
 .hero-title.playground-title { font-size: clamp(37px, 6vw, 88px); }
 .hero-lede a { text-decoration: underline; }
 
-/* Shared Candy navigation and editorial pages. Keep the historic game scenes intact. */
-@font-face { font-family: Fredoka; font-weight: 300 700; font-display: swap; src: url(../fonts/fredoka.woff2) format("woff2"); }
-.brand, .sub-page :is(h1,h2,h3,.btn,dt), .site-nav { font-family: Fredoka, ui-rounded, sans-serif; font-weight: 600; }
-.brand img { box-shadow: none; border-radius: 0; }
-.site-header, .sub-page { --ink:#192450; --ink-2:#353d6a; --ink-3:#494d72; --cream:#fffae9; --wood:#192450; --wood-deep:#192450; }
-.sub-header { background: #83d9ff; }
-.sub-header .btn { border: 3px solid var(--ink); background:#fff9e8; box-shadow:0 4px var(--ink); color:var(--ink); }
-.sub-page { background: linear-gradient(#83d9ff, #d5faff 255px, #fffae9 535px) no-repeat #fffae9; }
-.sub-page h1, .sub-page h2 { font-weight:700; letter-spacing:-.03em; color:#192450; }
-.sub-page .eyebrow { color: #263467; }
-.sub-page .press-key { border:4px solid var(--ink); box-shadow:0 7px var(--ink), 0 16px #19245022; }
-.sub-page .facts > div { background:#fffdf5; border-radius:20px; border:2px solid var(--ink); box-shadow:0 4px var(--ink); }
-.sub-page .facts dt { color:#a4354b; }
-.site-footer { background:#192450; color:#fff9ee; }
+/* Keep the original game boards inside the campaign archive. */
+@font-face {font-family:Barlow;src:url(../fonts/condensed.woff2) format('woff2');font-weight:700;font-display:swap}
+.site-header,.site-footer {background:#090c10;color:#f6f6f1}
+.header-inner::before,.hero .sky {display:none}
+.brand,.site-header .brand,.site-footer .brand,.hero .playground-title {font:700 28px/1 Barlow,sans-serif;color:#f6f6f1;text-transform:uppercase;letter-spacing:.02em;text-shadow:none}
+.brand img {box-shadow:none;border-radius:0}
+.hero {background:linear-gradient(110deg,#070b10 8%,#081323de 58%,#070b1066),url(../images/orbit/settlement.webp) center/cover}
+.hero .playground-title {font-size:clamp(46px,6.2vw,105px)}
+.hero .hero-lede,.hero .hero-meta,.site-footer .footer-status {color:#e0e6ed}
+.hero .hero-lede a,.hero .hud-chip {color:#ff8043}
+.hero .hud-chip {background:none;padding:0;box-shadow:none;border:0}
+.site-header .header-get,.hero .btn-gold,.hero .btn-cream {background:#ff702c;color:#090c10;border-radius:0;box-shadow:none;border:0}
+.hero .btn-cream {background:#eef1f4}
+@media(min-width:961px){.site-header .nav-links a{color:white}.site-header .nav-links a:hover{color:#ff8043;background:#090c10}}
+
+.site-header .sound-toggle,.site-header .nav-toggle,.js .dock,.dock-play{background:#101720;color:#fff;border:1px solid #45505d;border-radius:0;box-shadow:none}
+.site-header .sound-toggle[aria-pressed=true]{color:#ff8043}
+.site-header .nav-toggle-bars,.site-header .nav-toggle-bars::before,.site-header .nav-toggle-bars::after{background:#fff}
+.site-header .nav-toggle[aria-expanded=true] .nav-toggle-bars{background:transparent}
+.dock-text span{color:#c4d0dd}
+.dock .dock-get{border:0;border-radius:0;color:#090c10;background:#ff702c;box-shadow:none}
+.hero .btn::before,.site-header .btn::before,.dock .btn::before{display:none}

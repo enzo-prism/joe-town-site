@@ -19,8 +19,7 @@
   let motion,
     sound = false,
     music,
-    preference,
-    waveTimer;
+    preference;
   try {
     preference = localStorage.getItem('jt-motion');
   } catch {}
@@ -30,10 +29,10 @@
     root.classList.toggle('moving', motion);
     toggleIcon($('#motion'), motion ? 'pause' : 'play');
     const name = motion ? 'Pause motion' : 'Play motion';
+    $('#motion span').textContent = name;
     $('#motion').title = name;
     $('#motion').setAttribute('aria-label', name);
     if (!motion) {
-      clearTimeout(waveTimer);
       all('.bird').forEach(stop);
     }
   }
@@ -73,36 +72,32 @@
   $('#sound').onclick = () => {
     sound = !sound;
     press($('#sound'), sound);
-    toggleIcon($('#sound'), sound ? 'sound-on' : 'sound-off');
+    $('#sound').setAttribute('aria-label', sound ? 'Sound on' : 'Sound off');
+    $('#sound b').textContent = sound ? 'on' : 'off';
     syncMusic();
     track('sound_toggle', { on: sound });
   };
   document.addEventListener('visibilitychange', syncMusic);
-  // Reuse the same settings, so changing orientation never resets a preference.
-  function placeSettings() {
-    const night = $('#night'),
-      pause = $('#motion');
-    if (phone.matches) $('.settings').append(night, pause);
-    else {
-      $('#sound').before(night);
-      $('#sound').after(pause);
-    }
-  }
-  placeSettings();
-  phone.addEventListener('change', placeSettings);
-  const destinations = all('.shortcuts a').map((a) => a.cloneNode(true));
-  for (const [index, target, icon] of [
-    [2, '#guide', 'result_star_gold'],
-    [5, '#faq', 'badge'],
+  const routes = all('.mast nav a').map((link) => link.cloneNode(true));
+  for (const [href, title, index] of [
+    ['#squad', 'Squad planner', 4],
+    ['#guide', 'Field guide', 5],
+    ['#modes-guide', 'Lantern Roads', 7],
+    ['#versions', 'Versions', 9],
   ]) {
-    const link = $('.mast a[href="' + target + '"]').cloneNode(true);
-    const img = new Image(48, 48);
-    img.alt = '';
-    img.src = art(icon + '.webp');
-    link.prepend(img);
-    destinations.splice(index, 0, link);
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = title;
+    routes.splice(index, 0, link);
   }
-  $('#menu nav').replaceChildren(...destinations);
+  $('#menu nav').replaceChildren(...routes);
+  const narrow = matchMedia('(max-width: 1050px)');
+  function controls() {
+    $(narrow.matches ? '.settings' : 'footer .wrap').append($('#motion'));
+    if (!narrow.matches) menu.close();
+  }
+  controls();
+  narrow.addEventListener('change', controls);
   $('.menu').onclick = () => menu.showModal();
   all('#menu a').forEach((a) => (a.onclick = () => menu.close()));
   for (const dialog of [menu, player, $('#screen'), $('#arcade')]) {
@@ -111,7 +106,60 @@
       if (e.target === dialog && dialog.id !== 'arcade') dialog.close();
     };
   }
-  matchMedia('(max-width:980px)').addEventListener('change', () => menu.close());
+  // Browsers can preload offscreen images before stylesheets establish section heights.
+  // Keep secondary artwork inert until the section approaches the viewport.
+  function reveal(section) {
+    const art = section.querySelector('template');
+    art.replaceWith(art.content);
+  }
+  const backdropSections = all('.space, .closing');
+  if ('IntersectionObserver' in window) {
+    const backgrounds = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          backgrounds.unobserve(entry.target);
+          reveal(entry.target);
+        }
+      },
+      { rootMargin: '450px 0px' },
+    );
+    backdropSections.forEach((section) => backgrounds.observe(section));
+  } else backdropSections.forEach(reveal);
+
+  // Select artwork manually. Only the chosen panorama is requested.
+  const scenes = [
+    ['commander', 'Orbital command', 'A chicken commander overlooking an orbital capital'],
+    ['settlement', 'First settlement', 'A lone settler looking down at a mountain village'],
+    ['launch', 'First launch', 'A shuttle lifting off over the island'],
+  ];
+  let currentScene = 0;
+  function scene(direction) {
+    currentScene = (currentScene + direction + scenes.length) % scenes.length;
+    const [slug, name, alt] = scenes[currentScene];
+    const path = 'images/orbit/' + slug;
+    $('.scene source').srcset = path + '-square.webp';
+    $('.scene img').src = path + '.webp';
+    $('.scene img').alt = 'Campaign art. ' + alt;
+    $('.scene-label b').textContent = '0' + (currentScene + 1);
+    $('.scene-label span').textContent = name;
+  }
+  $('.back').onclick = () => scene(-1);
+  $('.forward').onclick = () => scene(1);
+  $('.scenes').hidden = false;
+  const milestones = all('.era-links button');
+  function selectHall(button) {
+    for (const entry of milestones) {
+      press(entry, entry === button);
+      document.getElementById(entry.getAttribute('aria-controls')).hidden = entry !== button;
+    }
+  }
+  milestones.forEach((button) => (button.onclick = () => selectHall(button)));
+  selectHall(milestones[0]);
+  $('.era-links').hidden = false;
+  const links = all('.mast nav a');
+  const sections = links.map((link) => $(link.hash));
+  let activeLink;
 
   let jumping = false,
     queued = false,
@@ -120,7 +168,13 @@
     walked = 0;
   function position() {
     queued = false;
-    root.classList.toggle('scrolled', scrollY > 65);
+    const threshold = $('.mast').offsetHeight + 12;
+    const active = sections.findLastIndex((section) => section.getBoundingClientRect().top <= threshold);
+    if (active !== activeLink) {
+      links[activeLink]?.removeAttribute('aria-current');
+      activeLink = active;
+      links[active]?.setAttribute('aria-current', 'location');
+    }
     // A single anchor jump must not count as reading the whole page.
     const delta = scrollY - last;
     if (!jumping && delta > 0 && delta <= innerHeight) walked += delta;
@@ -192,9 +246,10 @@
   addEventListener('hashchange', oldLinks);
   oldLinks();
 
-  all('.versions-link').forEach(
+  all('.versions-link, #menu a[href="#versions"]').forEach(
     (link) =>
       (link.onclick = () => {
+        menu.close();
         $('#versions').open = true;
       }),
   );
@@ -247,53 +302,16 @@
     });
   }
   updateMotion();
-  $('#night').onclick = () => press($('#night'), root.classList.toggle('dark'));
-  const greeting = $('.greeting');
-  let greetingTimer;
-  greeting.onclick = () => $('.bird1').click();
-  // Reserve space for the comb and the speech bubble even with browser bars or a notch.
-  const title = $('.headline');
-  const lead = $('.bird1');
-  function fitGreeting() {
-    const bird = lead.getBoundingClientRect();
-    const gap = bird.top + bird.height * 0.1 - title.getBoundingClientRect().bottom;
-    greeting.hidden = !phone.matches || gap < 68;
-    if (!greeting.hidden) {
-      const offset = $('.cast').getBoundingClientRect().top - title.getBoundingClientRect().bottom;
-      greeting.style.bottom = 'calc(100% + ' + (offset - gap / 2) + 'px)';
-    }
-  }
-  const layout = new ResizeObserver(fitGreeting);
-  for (const el of [$('.hero'), title, lead]) layout.observe(el);
-  const hello = (id) => (portrait.matches && id === '1' ? 'hello1-phone' : 'hello' + id);
   all('.bird').forEach(
     (b) =>
       (b.onclick = () => {
-        clearTimeout(waveTimer);
-        if (phone.matches) {
-          greeting.textContent = ['Ready for takeoff!', 'Hi, I’m Joe!', 'Look what I grew!'][b.dataset.id];
-          greeting.dataset.id = b.dataset.id;
-          clearTimeout(greetingTimer);
-          greetingTimer = setTimeout(() => {
-            greeting.textContent = 'Tap a Joe!';
-            delete greeting.dataset.id;
-          }, 2300);
-        }
         track('flock_tap', { hen: b.dataset.id });
-        if (!motion) {
-          b.classList.toggle('greet');
-          return;
-        }
-        b.classList.remove('greet');
         cue('chicken_cluck');
-        animate(b, hello(b.dataset.id), 52);
+        if (!motion) return b.classList.toggle('greet');
+        animate(b, portrait.matches && b.dataset.id === '1' ? 'hello1-phone' : 'hello' + b.dataset.id, 52);
       }),
   );
-  if (motion)
-    waveTimer = setTimeout(() => {
-      if (!scrollY && !$('dialog[open]') && !document.hidden) animate($('.bird1'), hello('1'), 52);
-    }, 2400);
-  // The HTML is also the no-script catalog. Only the chosen film gets a video source.
+  // The markup doubles as a complete no-script film catalog.
   const shelves = all('.shelf');
   const films = all('.shelf [data-movie]');
   const groups = all('.genres button');
@@ -376,17 +394,36 @@
     );
     observer.observe(guide);
   }
-  function arrangeGuide() {
-    for (const article of all('.pages article')) {
-      const snapshot = article.querySelector('.snapshot');
-      snapshot.setAttribute('aria-label', 'Enlarge ' + snapshot.querySelector('img').alt);
-      article.querySelector('summary').textContent = phone.matches ? 'How it works' : 'See in game';
-      if (phone.matches) article.prepend(snapshot);
-      else article.querySelector('details').append(snapshot);
-    }
+  const stories = all('.pages article');
+  const topicList = document.createElement('div');
+  topicList.className = 'topics';
+  topicList.setAttribute('role', 'group');
+  topicList.setAttribute('aria-label', 'Field guide topics');
+  guide.before(topicList);
+  const topics = stories.map((article, i) => {
+    const button = document.createElement('button');
+    article.id = 'topic-' + i;
+    button.textContent = article.querySelector('small').textContent;
+    button.setAttribute('aria-controls', article.id);
+    const snapshot = article.querySelector('.snapshot');
+    snapshot.setAttribute('aria-label', 'Enlarge ' + snapshot.querySelector('img').alt);
+    article.prepend(snapshot);
+    article.querySelector('summary').textContent = 'How it works';
+    button.onclick = () => {
+      $('#guide select').value = String(i);
+      openTopic(i);
+    };
+    topicList.append(button);
+    return button;
+  });
+  function openTopic(index) {
+    stories.forEach((article, i) => {
+      article.hidden = !phone.matches && i !== index;
+      press(topics[i], i === index);
+    });
   }
-  phone.addEventListener('change', arrangeGuide);
-  arrangeGuide();
+  openTopic(0);
+  phone.addEventListener('change', () => openTopic(Number($('#guide select').value)));
   function browse(index) {
     shelves.forEach((el, i) => {
       movieControls[i].hidden = el.hidden = i !== index;
@@ -416,7 +453,8 @@
     const link = films[(index + films.length) % films.length];
     const id = link.dataset.movie;
     playlist.value = id;
-    const [target, label] = related[shelves.indexOf(link.closest('.shelf'))];
+    const [target, label] =
+      id === 'squad' ? ['#squad', 'Draft a squad'] : related[shelves.indexOf(link.closest('.shelf'))];
     $('#try-it').href = target;
     $('#try-it').textContent = label + ' →';
     $('#film-title').textContent = link.querySelector('strong').textContent;
@@ -500,14 +538,6 @@
     $('#number').textContent = String(i + 1).padStart(2, '0') + ' / 18';
     all('#rack button').forEach((button, j) => press(button, i === j));
     $('#saved').textContent = '';
-    const rack = $('#rack');
-    if (rack.scrollWidth > rack.clientWidth) {
-      const thumb = rack.children[i].getBoundingClientRect();
-      rack.scrollBy({
-        left: thumb.left + thumb.width / 2 - rack.getBoundingClientRect().left - rack.clientWidth / 2,
-        behavior: motion ? 'smooth' : 'instant',
-      });
-    }
     cue('tap_magic');
   }
   looks.forEach(({ name }, i) => {
@@ -602,7 +632,7 @@
       const [scene, joe, logo] = await Promise.all(
         [looks[i].stage + '.webp', 'look' + i + '.webp', 'logo.svg'].map(async (file) => {
           const img = new Image();
-          img.src = art(file);
+          img.src = file === 'logo.svg' ? 'images/orbit/title.svg' : art(file);
           await img.decode();
           return img;
         }),
@@ -618,28 +648,28 @@
         c.roundRect(x, y, w, h, r);
         c.fill();
       }
-      box(0, 0, 1000, 1250, 75, '#192450');
-      box(12, 12, 976, 1226, 64, '#fff9e9');
+      box(0, 0, 1000, 1250, 16, '#ff762b');
+      box(12, 12, 976, 1226, 9, '#0d131b');
       c.save();
-      box(40, 40, 920, 920, 44, '#a0e4ff');
+      box(40, 40, 920, 920, 8, '#0d131b');
       c.clip();
       c.drawImage(scene, 40, 40, 920, 920);
       c.drawImage(joe, 40, 92, 920, 920);
       c.restore();
-      c.drawImage(logo, 64, 70, 375, 97);
-      box(742, 77, 181, 63, 29, '#192450');
+      c.drawImage(logo, 64, 70, 375, 80);
+      box(742, 77, 181, 63, 3, '#0d131b');
       c.textAlign = 'center';
       c.fillStyle = '#fff';
-      c.font = '600 36px Fredoka';
+      c.font = '600 36px Inter';
       c.fillText(no, 832, 120);
-      c.fillStyle = '#192450';
-      c.font = '700 100px Fredoka';
+      c.fillStyle = '#f5f4ed';
+      c.font = '700 100px Inter';
       c.fillText(who, 500, 1075, 880);
-      c.fillStyle = '#a13751';
-      c.font = '600 50px Fredoka';
+      c.fillStyle = '#ff762b';
+      c.font = '600 50px Inter';
       c.fillText(looks[i].name, 500, 1148);
-      c.fillStyle = '#192450';
-      c.font = '600 30px Fredoka';
+      c.fillStyle = '#f5f4ed';
+      c.font = '600 30px Inter';
       c.fillText('gojoetown.com', 500, 1210);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('PNG export failed');
@@ -664,6 +694,57 @@
       $('#save').disabled = false;
     }
   };
+
+  // Draft only the additional spaces granted by the World Egg, independent of camp size.
+  const rank = $('#rank');
+  const clearSquad = $('#clear-squad');
+  const recruits = all('.recruits article').map((row) => {
+    const [less, more] = row.querySelectorAll('button');
+    const unit = {
+      less,
+      more,
+      cost: Number(row.querySelector('b').textContent),
+      count: 0,
+      label: row.querySelector('.draft span'),
+    };
+    less.onclick = () => {
+      unit.count--;
+      updateDraft();
+    };
+    more.onclick = () => {
+      unit.count++;
+      updateDraft();
+    };
+    row.querySelector('.draft').hidden = false;
+    return unit;
+  });
+  function updateDraft() {
+    const limit = 16 * Number(rank.value);
+    const used = recruits.reduce((sum, unit) => sum + unit.count * unit.cost, 0);
+    const remaining = limit - used;
+    const usage = $('#usage');
+    usage.textContent =
+      used +
+      ' / ' +
+      limit +
+      ' spaces' +
+      (remaining < 0 ? ' · Over by ' + -remaining : remaining === 0 ? ' · Full' : '');
+    $('.capacity meter').max = limit;
+    $('.capacity meter').value = used;
+    for (const unit of recruits) {
+      unit.less.disabled = unit.count === 0;
+      unit.more.disabled = remaining < unit.cost;
+      unit.label.textContent = unit.count;
+    }
+    clearSquad.disabled = used === 0;
+  }
+  clearSquad.onclick = () => {
+    for (const unit of recruits) unit.count = 0;
+    updateDraft();
+  };
+  rank.onchange = updateDraft;
+  $('.allocation').hidden = false;
+  updateDraft();
 
   // Starflight mirrors GameCore’s move, portal, fuel and star rules.
   const route = $('#route'),

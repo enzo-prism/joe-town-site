@@ -1,6 +1,6 @@
 # Joe Town marketing site
 
-Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage offers 20 gameplay films, an illustrated guide, 18 outfits, ten Starflight puzzles and four Lantern Roads maps. Historic 16.4–20 scenes are on the playground. See [Candy Village media and checks](docs/CANDY.md) and [design notes](DESIGN.md).
+Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage follows a chicken civilization from one coop to an orbital capital. It includes 21 gameplay films, four campaign milestones, ten Starflight routes, a World Egg squad planner, an eight-topic field guide, an 18-look Tailor and four Lantern Roads puzzles. Historic 16.4–20 scenes remain in the Playground. See the [design notes](DESIGN.md) and [campaign media guide](docs/ORBIT.md).
 
 ## Validate a change
 
@@ -16,7 +16,7 @@ In a second terminal run `node scripts/browser_tests.cjs` with Playwright, Chrom
 
 1. Check each platform in App Store Connect and its public listing. Edit `release.json` with the two current versions, the optional internal beta and any versions awaiting review. Omit a platform from the review object when its review is over.
 2. Run `python3 scripts/launch_state.py --verify-apple --apply` on a Mac with authenticated asc. The read-only Apple check verifies both store versions, review entries and the listed beta. Check separately for newer builds. It cannot decide which preview to promote.
-3. Review the diff to index.html, press.html and llms.txt. Keep version labels on recordings tied to capture dates. Review the trailer copy in js/candy.js and platform requirements before each release. Update sitemap.xml dates for changed pages.
+3. Review the diff to index.html, press.html and llms.txt. Keep version labels on recordings tied to capture dates. Review the trailer copy in index.html and press.html and platform requirements before each release. Update sitemap.xml dates for changed pages.
 4. After media changes, record the source in scripts/provenance.py and run it. Run validation and browser checks before publishing. CI checks local consistency without Apple credentials.
 
 ## Analytics
@@ -27,6 +27,6 @@ GA4 loads asynchronously on the homepage only. The main conversion is `app_store
 
 Canonical: https://gojoetown.com/ • GitHub: enzo-prism/joe-town-site • Vercel: joe-town-site.
 
-The existing Vercel Git integration deploys **main** to production. The `prod` branch mirrors the released source; it does not change the configured Vercel production branch. Do not manually deploy unless the integration fails, and never create a replacement Vercel project.
+The existing Vercel Git integration deploys **main** to production. The `prod` branch mirrors the released source. Do not manually deploy unless the integration fails, and never create a replacement Vercel project.
 
-After pushing, verify the deployment is READY for the exact main commit, then check the canonical HTML, CSS, JavaScript, social image and privacy page on the live domain. A Git push alone is not release confirmation; record receipts in the release doc.
+After pushing, verify the deployment is READY for the exact main commit, then check the canonical HTML, CSS, JavaScript, social image and privacy page on the live domain. A Git push alone is not release confirmation. Record receipts in the release doc.

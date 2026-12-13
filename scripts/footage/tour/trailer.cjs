@@ -6,7 +6,7 @@ const dir = process.env.CAP;
 const shots = [
   ['tour/orchard', 0.4, 4, 'Build a village for chickens'],
   ['sunrise/picnic', 0.7, 3, 'Sweep up the harvest'],
-  ['tour/stroll', 2, 3, 'Find your favorite Joe'],
+  ['orbit/island', 2, 3, 'Survey the whole island'],
   ['candy/tailor', 2, 3.5, 'Choose from 18 looks'],
   ['sunrise/picnic', 7.4, 3.5, 'Make friends over a picnic'],
   ['tour/street', 3, 3, 'Bring the streetcars to town'],
@@ -14,7 +14,7 @@ const shots = [
   ['tour/launch', 0.6, 3.5, 'Take off for orbit'],
   ['sunrise/starflight', 7.8, 4.5, 'Plot a course through the stars'],
   ['tour/world', 1.4, 4, 'Raise the World Egg'],
-  ['candy/share', 0, 3, ''],
+  ['orbit/share', 0, 3, ''],
 ];
 async function build() {
   const b = await chromium.launch();
@@ -24,9 +24,9 @@ async function build() {
   await p.route(/google/, (r) => r.abort());
   await p.goto(pathToFileURL(process.cwd() + '/index.html').href);
   await p.setContent(`<style>
- @font-face{font-family:Fredoka;src:url('${pathToFileURL(process.cwd() + '/fonts/fredoka.woff2')}');font-weight:300 700}
- body{margin:0;text-align:center;font:650 47px Fredoka;color:#172353;letter-spacing:-1px}
- b{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 34px 14px;background:#fffbee;border:5px solid;border-radius:30px;box-shadow:inset 0 -7px #ffda73,0 6px #172353,0 13px 16px #17235345}
+ @font-face{font-family:Barlow;src:url('${pathToFileURL(process.cwd() + '/fonts/condensed.woff2')}');font-weight:700}
+ body{margin:0;text-align:center;font:700 44px Barlow;color:white;letter-spacing:1px;text-transform:uppercase}
+ b{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 28px 14px;background:#080d14ed;border-left:8px solid #ff702c;clip-path:polygon(0 0,100% 0,100% 83%,97% 100%,0 100%)}
  </style><b>Joe Town</b>`);
   await p.evaluate(() => document.fonts.ready);
   let parts = '';
@@ -46,7 +46,7 @@ async function build() {
     const input = 2 * i;
     const fit = last
       ? 'scale=1372:720,crop=1280:720'
-      : 'scale=1280:-2,pad=1280:720:0:(oh-ih)/2:color=0x192450';
+      : 'scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0x080c10';
     filters.push(`[${input}:v]fps=24,${fit},setsar=1,format=yuv420p,setpts=PTS-STARTPTS[v${i}]`);
     if (!last) {
       flags.push('-i', dir + '/' + i + '.png');
@@ -84,7 +84,7 @@ async function build() {
       '-preset',
       'slow',
       '-crf',
-      '27',
+      '28',
       '-c:a',
       'aac',
       '-b:a',
