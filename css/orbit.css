@@ -10,6 +10,15 @@
   font-weight: 700;
   font-display: swap;
 }
+/* Match the condensed headings while the remote font is loading or unavailable. */
+@font-face {
+  font-family: Compact;
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 74%;
+}
 @font-face {
   font-family: Plex;
   src: url(../fonts/mono.woff2) format('woff2');
@@ -25,7 +34,7 @@
   --slate: #111720;
   --ink: #0a1018;
   --line: #ffffff26;
-  --display: Barlow, 'Arial Narrow', sans-serif;
+  --display: Barlow, Compact, 'Arial Narrow', sans-serif;
   --mono: Plex, monospace;
   --bar: clamp(72px, 5.75vw, 92px);
   --gutter: max(5.55vw, calc((100vw - 1610px) / 2));
@@ -2015,7 +2024,7 @@ dialog h2,
     margin-bottom: 0;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 400px) {
   .mast .btn .icon {
     display: none;
   }
@@ -2023,6 +2032,8 @@ dialog h2,
     font-size: 14px;
     padding-inline: 8px;
   }
+}
+@media (max-width: 370px) {
   .brand {
     font-size: 20px;
   }
@@ -2157,7 +2168,7 @@ dialog h2,
 }
 @media (max-width: 370px) {
   .mast .wrap {
-    margin-inline: 3vw;
+    margin-inline: 2.6vw;
     gap: 0;
   }
   .tools {

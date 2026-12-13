@@ -36,6 +36,7 @@ async function run(engine, width, height, mode) {
         return play.call(this);
       };
     });
+    if (mode === 'offline-fonts') await p.route(/\.woff2$/, (route) => route.abort());
     await p.goto(base, { timeout: 20000 });
     await p.waitForTimeout(450);
     let sizes = await p.evaluate(() => [
@@ -101,7 +102,7 @@ async function run(engine, width, height, mode) {
         'Header controls and labels must fit on one line above the wordmark',
       );
     }
-    if (mode === 'nojs' || mode === 'layout') {
+    if (mode === 'nojs' || mode === 'layout' || mode === 'offline-fonts') {
       assert(await p.locator('.actions a').first().isVisible());
       if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 21);
       return;
@@ -387,6 +388,8 @@ async function run(engine, width, height, mode) {
       ['chromium', 375, 667, 'reduced'],
       ['webkit', 390, 844, 'nojs'],
       ['chromium', 320, 640, 'layout'],
+      ['chromium', 390, 844, 'offline-fonts'],
+      ['webkit', 320, 640, 'offline-fonts'],
       ['webkit', 820, 1180, 'layout'],
       ['chromium', 844, 390, 'layout'],
       ['webkit', 568, 320, 'layout'],
