@@ -11,7 +11,7 @@ async function write(src, name, width, q = 88) {
     .webp({ quality: q })
     .toFile(out + name + '.webp');
 }
-async function frames(name, n) {
+async function frames(name, n, dest = name) {
   const cells = [];
   for (let i = 0; i < 24; i++)
     cells.push({
@@ -25,12 +25,14 @@ async function frames(name, n) {
   await sharp({ create: { width: n * 6, height: n * 4, channels: 4, background: '#0000' } })
     .composite(cells)
     .webp({ quality: 84 })
-    .toFile(out + name + '.webp');
+    .toFile(out + dest + '.webp');
 }
 (async () => {
+  await frames('hello1', 228, 'hello1-phone');
+  if (process.argv.includes('--phone')) return frames('hello1', 372);
   for (let i = 0; i < 3; i++) {
     await write(rig + 'lead' + i + '.png', 'lead' + i, i === 1 ? 820 : 580, 94);
-    await frames('hello' + i, i === 1 ? 420 : 320);
+    await frames('hello' + i, i === 1 ? 372 : 320);
   }
   await sharp(rig + 'lead3.png')
     .extract({ left: 40, top: 72, width: 680, height: 680 })

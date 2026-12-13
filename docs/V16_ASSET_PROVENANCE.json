@@ -242,6 +242,13 @@
       "bytes": 129184
     },
     {
+      "path": "images/candy/grove.webp",
+      "kind": "Website composition",
+      "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
+      "sha256": "e6114858f4fa5a701d2b54fe6fa42b7bdfd07375182edf611291fba001a3581f",
+      "bytes": 116596
+    },
+    {
       "path": "images/candy/hall11.webp",
       "kind": "game-sprite 31.0",
       "source": "VillageSprites/cosmos_hall11.png",
@@ -319,11 +326,18 @@
       "bytes": 296358
     },
     {
+      "path": "images/candy/hello1-phone.webp",
+      "kind": "JoeRig 31.0",
+      "source": "scripts/footage/candy/Cast.swift and export.cjs",
+      "sha256": "ee6eb2219050ed62be19bf29539db2be3f46031b4f2e2d5c317ba595ce705efb",
+      "bytes": 190902
+    },
+    {
       "path": "images/candy/hello1.webp",
       "kind": "JoeRig 31.0",
       "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "68dd27512120de20b0c6f3476326fc7384c1388277f97e1abdef67e98771589f",
-      "bytes": 386576
+      "sha256": "0d83d44683cbd9303703260e03faed2a78ac3e9888bb4072181779913438ca01",
+      "bytes": 337286
     },
     {
       "path": "images/candy/hello2.webp",
@@ -970,6 +984,13 @@
       "bytes": 10122
     },
     {
+      "path": "images/tour/friends-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from friends.png",
+      "sha256": "e11f12e6b8732c4cf041a84712af2e9e277c94138cf81d729a91aea8fed6e48f",
+      "bytes": 17420
+    },
+    {
       "path": "images/tour/friends.webp",
       "kind": "31.1 game UI",
       "source": "JoeTown --village-sheet --tab friends --size 1100x780",
@@ -989,6 +1010,13 @@
       "source": "31.1 game resources. See docs/CANDY.md",
       "sha256": "20fba9c2d1e121701707e94a9ee5f285cc398ba8fe916c414a1d3d9798fd510a",
       "bytes": 42440
+    },
+    {
+      "path": "images/tour/joe-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from joe.png",
+      "sha256": "0cd4737aa4a15916202331ba8ca11688efa6a91cfd71b28561ae6f2d84c8f628",
+      "bytes": 24312
     },
     {
       "path": "images/tour/joe.webp",
@@ -1019,6 +1047,13 @@
       "bytes": 110166
     },
     {
+      "path": "images/tour/legends-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from legends.png",
+      "sha256": "11046696fe9a0e36a6c40a43ff690b4b6b26c79e8ba3c4034f9d4d129625cb06",
+      "bytes": 26992
+    },
+    {
       "path": "images/tour/legends.webp",
       "kind": "31.1 game UI",
       "source": "JoeTown --village-sheet --tab legends --size 1100x780",
@@ -1026,11 +1061,25 @@
       "bytes": 107912
     },
     {
+      "path": "images/tour/lucky-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from lucky.png",
+      "sha256": "d28232a1e16f6348e3281d79fdf6f0692efadd901fb83f2c431ba42989bccf1d",
+      "bytes": 30112
+    },
+    {
       "path": "images/tour/lucky.webp",
       "kind": "31.1 game UI",
       "source": "JoeTown --village-sheet --tab lucky --size 1100x780",
       "sha256": "cd79bacbe76cb0b7b779458be422b8a575b8e0927b0e5dfbaaf972a82474c7fc",
       "bytes": 118636
+    },
+    {
+      "path": "images/tour/nests-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from nests.png",
+      "sha256": "9385a4e567cefc7cf9a1b8193e525017c5f384762a29ec27087954186ba262fd",
+      "bytes": 12618
     },
     {
       "path": "images/tour/nests.webp",
@@ -1054,6 +1103,13 @@
       "bytes": 108554
     },
     {
+      "path": "images/tour/peck-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from peck.png",
+      "sha256": "34d7831f4eafd178ff931c6990b878b24541562a98d47850fe7e722b7ef8e208",
+      "bytes": 24768
+    },
+    {
       "path": "images/tour/peck.webp",
       "kind": "31.1 game UI",
       "source": "JoeTown --village-sheet --tab peck --size 1100x780",
@@ -1073,6 +1129,13 @@
       "source": "preview.mp4. See scripts/footage/tour/encode.sh",
       "sha256": "de2d477a9dfe34828785e6f5a1d5211a297714ff9d7837cce9e246eaf4ff77ac",
       "bytes": 29374
+    },
+    {
+      "path": "images/tour/raising-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from raising.png",
+      "sha256": "f16bd438e2540a29174f2d282f9fd273053479010267750a0edfc95c176c8401",
+      "bytes": 30620
     },
     {
       "path": "images/tour/raising.webp",
@@ -1143,6 +1206,13 @@
       "source": "31.1 game resources. See docs/CANDY.md",
       "sha256": "216a695a5f9be686778562bfe65c77dfcc8a56df0c18fd67d95ee060e7cb6138",
       "bytes": 9574
+    },
+    {
+      "path": "images/tour/watch-small.webp",
+      "kind": "31.1 game UI thumbnail",
+      "source": "scripts/footage/tour/assets.cjs from watch.png",
+      "sha256": "499c3e746e2ccef20c8c43e14ac84619bb56e476b60b7555f95bd48e5c2fc203",
+      "bytes": 23188
     },
     {
       "path": "images/tour/watch.webp",

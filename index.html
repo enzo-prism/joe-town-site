@@ -168,7 +168,7 @@
     <button class="round" id="night" aria-label="Night sky" aria-pressed="false" title="Night sky"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21 14.2A9.5 9.5 0 0 1 9.8 3a9.5 9.5 0 1 0 11.2 11.2M17 2l1.3 3.8L22 7l-3.7 1.2L17 12l-1.3-3.8L12 7l3.7-1.2Z"/></svg></button>
     <button class="round" id="sound" aria-label="Game sound" title="Game sound" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-sound-off"></use></svg></button>
     <button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-pause"></use></svg></button>
-    <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="header"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get Joe Town</span></a>
+    <a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="header" aria-label="Get Joe Town on the App Store"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span>Get<span class="wide"> Joe Town</span></span></a>
     <button class="round menu" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -176,14 +176,20 @@
 <main id="main">
 <section class="hero" aria-labelledby="title">
  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
- <picture><source media="(max-aspect-ratio: 11/10)" srcset="images/candy/glen.webp"><img class="land" fetchpriority="high" src="images/candy/valley.webp" width="2200" height="940" alt=""></picture>
+ <picture><source media="(max-width: 700px) and (max-aspect-ratio: 4/5)" srcset="images/candy/grove.webp"><source media="(max-aspect-ratio: 11/10)" srcset="images/candy/glen.webp"><img class="land" fetchpriority="high" src="images/candy/valley.webp" width="2200" height="940" alt=""></picture>
  <div class="headline">
  <h1 id="title"><img src="images/candy/logo.svg" width="1330" height="342" alt="Joe Town" fetchpriority="high"></h1>
  <p>Build a village. Raise a flock. <span>Reach the stars.</span></p>
  </div>
- <div class="cast"><button class="bird bird0" data-id="0" aria-label="Twirl with the pilot"><img src="images/candy/lead0.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird1" data-id="1" aria-label="Wave to Joe"><img src="images/candy/lead1.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird2" data-id="2" aria-label="Bow with the gardener"><img src="images/candy/lead2.webp" alt="" width="820" height="820"><span></span></button></div>
- <div class="buy"><div class="actions"><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="hero"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg>Get on the App Store</a><a class="btn" data-movie="gameplay" href="images/tour/gameplay.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg>Watch trailer</a></div>
+ <div class="cast"><button class="greeting" hidden aria-live="polite">Tap a Joe!</button><button class="bird bird0" data-id="0" aria-label="Twirl with the pilot"><img src="images/candy/lead0.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird1" data-id="1" aria-label="Wave to Joe"><img src="images/candy/lead1.webp" alt="" width="820" height="820"><span></span></button><button class="bird bird2" data-id="2" aria-label="Bow with the gardener"><img src="images/candy/lead2.webp" alt="" width="820" height="820"><span></span></button></div>
+ <div class="buy"><div class="actions"><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="hero" aria-label="Get on the App Store"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg><span><span class="wide">Get on the </span>App Store</span></a><a class="btn" data-movie="gameplay" href="images/tour/gameplay.mp4"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-play"></use></svg><span>Watch trailer</span></a></div>
  <p>$9.99 once <b>·</b> iPhone, iPad &amp; Mac</p><a class="versions-link" href="#versions"><!--rel:art-->31.1 preview<!--/rel--> · Check device versions</a></div>
+ <nav class="shortcuts" aria-label="Quick links">
+  <a href="#game"><img src="images/candy/cosmos_hall1.webp" width="520" height="427" alt="">Gameplay</a>
+  <a href="#flock"><img src="images/candy/thumb2.webp" width="145" height="145" alt="">The Tailor</a>
+  <a href="#starflight"><img src="images/candy/district_shuttle.webp" width="325" height="295" alt="">Starflight</a>
+  <a href="#modes-guide"><img src="images/tour/lamp.webp" width="180" height="319" alt="">Lantern Roads</a>
+ </nav>
  <a class="down" href="#game" aria-label="Explore gameplay">⌄</a>
 </section>
 <section class="movies wrap" id="game" aria-labelledby="movie-title">
@@ -302,67 +308,68 @@
  <strong id="number">01 / 18</strong><img src="images/candy/logo.svg" class="stamp" loading="lazy" alt="Joe Town">
  <button class="round prev" aria-label="Rotate left">‹</button><button class="round next" aria-label="Rotate right">›</button></div>
  <div aria-live="polite"><strong id="who" dir="auto">Joe</strong><span id="look">Apple Picking</span></div></div>
- <small>Drag to spin</small><button class="btn gold" id="save">↓ &nbsp; Save card</button><small role="status" id="saved"></small></div>
+ <small>Drag to spin</small><div class="card-actions"><button class="btn gold" id="save">↓ &nbsp; Save card</button><button class="btn" id="share-card" hidden>Share card</button></div><small role="status" id="saved"></small></div>
  </div></section>
 <section class="guide" id="guide" aria-labelledby="guide-title"><div class="wrap">
  <span class="tag">Village guide</span>
  <h2 id="guide-title">Every Joe has a story.</h2>
  <p>See how friendships, family trees and rival crews shape your village. Screens show the 31.1 preview. <a href="#versions" class="versions-link">See device versions</a></p>
- <div class="pages"><article>
+ <div class="pages" id="stories"><article>
  <img src="images/v16/art/unit_brawler_joe.webp" alt="" loading="lazy" width="325" height="298">
  <small>Friendship</small><h3>A nickname at two hearts</h3><p>Give a Joe a treat at a picnic. At two hearts you can pick a nickname. At ten, they become your Best Friend and get a boost in raids.</p>
  <details><summary>See in game</summary><p>Open a profile to choose talents as your Joe ranks up. Clothing changes their look. Kit upgrades change how they perform.</p>
- <a class="snapshot" href="images/tour/joe.webp"><img loading="lazy" width="1650" height="1170" alt="McTavish’s friendship, raid history and talent choices" src="images/tour/joe.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/joe.webp"><img loading="lazy" width="726" height="515" alt="McTavish’s friendship, raid history and talent choices" src="images/tour/joe-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/bldg_nesting_coop.webp" alt="" loading="lazy" width="300" height="281">
  <small>Family trees</small><h3>Hatch the next generation</h3><p>Two buddies can start a nest. Their chick inherits a trait from each parent. Retired veterans move to the Old Roost.</p>
  <details><summary>See in game</summary><p>Pair up two buddies for 500 corn. A chick hatches in about four hours. Each elder helps train the next generation faster.</p>
- <a class="snapshot" href="images/tour/nests.webp"><img loading="lazy" width="1650" height="1170" alt="The nests and elders page with Jacob in the Old Roost" src="images/tour/nests.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/nests.webp"><img loading="lazy" width="726" height="515" alt="The nests and elders page with Jacob in the Old Roost" src="images/tour/nests-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/icon_petition.webp" alt="" loading="lazy" width="256" height="244">
  <small>The Daily Peck</small><h3>Your town makes the news</h3><p>A new outfit, a surprise visitor or a promotion can make the front page. Your newspaper draws its stories from the flock’s own history.</p>
  <details><summary>See in game</summary><p>Open Flock → Daily Peck and pick a story to share as a newspaper card. After a long break, there’s one fresh issue waiting.</p>
- <a class="snapshot" href="images/tour/peck.webp"><img loading="lazy" width="1650" height="1170" alt="The Daily Peck reporting on new clothes and a visitor" src="images/tour/peck.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/peck.webp"><img loading="lazy" width="726" height="515" alt="The Daily Peck reporting on new clothes and a visitor" src="images/tour/peck-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/icon_currency_trophy.webp" alt="" loading="lazy" width="293" height="325">
  <small>Hall of Legends</small><h3>Remember the MVP</h3><p>After a raid, see who toppled each building. Joes can earn titles like Tower-Tumbler, then appear in the Hall of Legends.</p>
  <details><summary>See in game</summary><p>Pin a favorite moment or share it. Earning a title can unlock something to wear, like the Royal Crown for a Thronebreaker.</p>
- <a class="snapshot" href="images/tour/legends.webp"><img loading="lazy" width="1650" height="1170" alt="The Hall of Legends showing named Joes and memorable deeds" src="images/tour/legends.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/legends.webp"><img loading="lazy" width="726" height="515" alt="The Hall of Legends showing named Joes and memorable deeds" src="images/tour/legends-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/bldg_goose_pen.webp" alt="" loading="lazy" width="300" height="284">
  <small>Night Watch</small><h3>Put a goose on guard</h3><p>A fox, hawk, weasel or raccoon may turn up overnight. Assign Joes to watch, build a Goose Pen or add an Alarm Bell.</p>
  <details><summary>See in game</summary><p>A successful watch earns a bounty. A visitor who slips by gives the paper a story and leaves your stores alone.</p>
- <a class="snapshot" href="images/tour/watch.webp"><img loading="lazy" width="1650" height="1170" alt="Night Watch with the four visitors and village watch assignments" src="images/tour/watch.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/watch.webp"><img loading="lazy" width="726" height="515" alt="Night Watch with the four visitors and village watch assignments" src="images/tour/watch-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/icon_town_link.webp" alt="" loading="lazy" width="256" height="213">
  <small>Town Links</small><h3>Challenge a friend offline</h3><p>Share a town code. Your friend can raid a copy on their own device and send you the replay report. Your real town stays intact.</p>
  <details><summary>See in game</summary><p>Open Flock → Friends. Share your town or paste a friend’s code. You can play without an account or a live connection.</p>
- <a class="snapshot" href="images/tour/friends.webp"><img loading="lazy" width="1650" height="1170" alt="The Friends page with a practice village and town code controls" src="images/tour/friends.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/friends.webp"><img loading="lazy" width="726" height="515" alt="The Friends page with a practice village and town code controls" src="images/tour/friends-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/bldg_golden_rooster.webp" alt="" loading="lazy" width="245" height="325">
  <small>Raising Day</small><h3>Throw a parade</h3><p>Raise the Throne Hall and the flock marches out with crates. Open one to place the first copy of a newly unlocked building for free.</p>
  <details><summary>See in game</summary><p>A defense arrives ready to go. Choose Watch it fire to see how it handles a practice wave. Other buildings can still need a builder.</p>
- <a class="snapshot" href="images/tour/raising.webp"><img loading="lazy" width="1650" height="1170" alt="The Raising Day parade and two crates at Hall 6" src="images/tour/raising.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/raising.webp"><img loading="lazy" width="726" height="515" alt="The Raising Day parade and two crates at Hall 6" src="images/tour/raising-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 <article>
  <img src="images/v16/art/icon_currency_corn.webp" alt="" loading="lazy" width="232" height="325">
  <small>Lucky Coop</small><h3>Hold two, spin one</h3><p>Earn Lucky Tokens from play. Every pull pays something, and Second Chance lets you hold the reels you like and spin the rest.</p>
  <details><summary>See in game</summary><p>The game shows the odds and guarantees three matching symbols within ten pulls. Lucky Tokens can’t be bought with real money.</p>
- <a class="snapshot" href="images/tour/lucky.webp"><img loading="lazy" width="1650" height="1170" alt="Lucky Coop showing the reels, available tokens and prize odds" src="images/tour/lucky.webp"><span>Enlarge ↗</span></a></details>
+ <a class="snapshot" href="images/tour/lucky.webp"><img loading="lazy" width="726" height="515" alt="Lucky Coop showing the reels, available tokens and prize odds" src="images/tour/lucky-small.webp"><span>Enlarge ↗</span></a></details>
 </article>
 </div>
 </div></section>
 <section class="space" id="starflight"><div class="wrap split">
  <div class="mission"><span class="tag">Play Starflight</span><h2>Plot a course <br>for the stars.</h2>
  <p>Tap a glowing tile or use the arrow keys. Pick up a star and fly to the flag. Can you get all three?</p>
- <div class="planet"><img src="images/candy/hall11.webp" width="155" height="155" loading="lazy" alt=""><div><label for="route">Choose a route</label><select id="route"></select><p id="log"></p></div></div>
+ <div class="planet"><img src="images/candy/hall11.webp" width="155" height="155" loading="lazy" alt=""><div><label for="route">Choose a route</label><select id="route" aria-label="Choose a route"></select><p id="log"></p></div></div>
  <p id="landmark"></p><small><!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel--> In the game, each new star earns five gems and cuts 20% off the matching Hall’s build time if you haven’t started it yet. This demo keeps scores on this page only.</small></div>
+ <button class="expand" hidden aria-haspopup="dialog">⛶ &nbsp; Expand Starflight</button>
  <div class="console"><div class="meters"><span id="fuel"></span><span id="stars"></span></div><div id="board" aria-label="Starflight puzzle" role="group"></div>
  <div id="status" role="status"></div><div id="best"></div>
  <div class="controls"><button id="undo" class="btn">↶ Undo</button><button id="restart" class="btn"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-reset"></use></svg>Reset</button><button id="dock" class="btn gold" disabled>Dock</button></div></div>
@@ -370,6 +377,7 @@
 <section class="modes wrap" id="modes-guide" aria-labelledby="more-title">
  <div>
  <span class="tag">Beyond the campaign</span><h2 id="more-title">More ways to play.</h2>
+ <button class="expand" hidden aria-haspopup="dialog">⛶ &nbsp; Expand Lantern Roads</button>
  <div class="roads" id="lantern" hidden>
  <img class="roadscape" src="images/tour/hills.webp" width="650" height="366" loading="lazy" alt="">
  <h3>Lantern Roads</h3>
@@ -389,7 +397,7 @@
  </div>
 </section>
 <section id="faq" class="wrap split">
- <div><span class="tag">FAQ</span><h2>Before you<br>fly in.</h2><img class="hall" src="images/candy/cosmos_hall1.webp" width="520" height="427" loading="lazy" alt=""></div>
+ <div><span class="tag">FAQ</span><h2>Before you <br>fly in.</h2><img class="hall" src="images/candy/cosmos_hall1.webp" width="520" height="427" loading="lazy" alt=""></div>
  <div class="answers"><details open id="versions"><summary>What can I play today?</summary><p><!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 24.0 for iPhone and iPad is awaiting Apple’s approval. Version 31.1 is in testing.<!--/rel--></p></details>
   <details><summary>Do I pay for each device?</summary><p>No. One $9.99 purchase in the US covers iPhone, iPad and Mac with the same Apple Account. Prices vary by region. There are no ads or in-app purchases.</p></details>
   <details><summary>Can I play offline?</summary><p>Yes. Core play works offline and needs no game account. Game Center is optional.</p></details>
@@ -402,10 +410,17 @@
 <section class="closing"><img src="images/candy/badge.webp" width="110" height="110" loading="lazy" alt=""><h2>Your flock awaits.</h2><p>Pay once. Play offline. No ads or in-app purchases.</p><a class="btn gold" href="https://apps.apple.com/app/id6790244910" data-store="closing"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-apple"></use></svg>Get Joe Town · $9.99</a></section>
 </main>
 <footer><div class="wrap"><a href="#top" class="brand"><img src="images/candy/badge.webp" alt="" width="48" height="48">Joe Town</a><nav aria-label="Footer"><a href="playground.html">Playground</a><a href="press.html">Press kit</a><a href="privacy.html">Privacy</a><a href="https://www.design-prism.com/contact">Support</a></nav><small>© 2026 Design Prism</small></div></footer>
-<dialog id="menu" aria-label="Navigation"><button class="round close" aria-label="Close menu"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button><nav aria-label="Mobile"></nav></dialog>
+<dialog id="menu" aria-label="Navigation"><div class="menu-title"><strong>Explore Joe Town</strong><button class="round close" aria-label="Close menu"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
+ <nav aria-label="Mobile"></nav>
+ <div class="settings"></div>
+</dialog>
+<dialog id="arcade" aria-labelledby="arcade-title">
+ <div class="arcade-bar"><strong id="arcade-title"></strong><button class="round close" aria-label="Exit expanded view">×</button></div>
+</dialog>
 <dialog id="player" aria-labelledby="film-title">
  <div><div aria-live="polite"><small id="film-meta"></small><h2 id="film-title">Joe Town</h2></div><button class="round close" aria-label="Close video"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
  <video controls muted playsinline preload="none"></video>
+ <p id="play-error" role="status" hidden>Couldn’t play this clip. <a class="textlink">Open the video directly ↗</a></p>
  <p id="description"></p><a id="try-it" class="textlink" href="#guide">Explore the village guide →</a>
  <nav class="film-controls" aria-label="Film controls"><button class="round" id="previous-film" aria-label="Previous clip">‹</button>
  <select id="clip-list" aria-label="Choose a gameplay clip"></select>
@@ -414,5 +429,5 @@
 <dialog id="screen" aria-labelledby="screen-title"><div><h2 id="screen-title">Game screen</h2>
  <button class="round close" aria-label="Close screenshot"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
  <a target="_blank" rel="noopener"><span>Open full size ↗</span></a></dialog>
-<noscript><style>.movies .shelf{display:grid!important;margin-bottom:32px}.tools button,.namebox,.studio button,.studio small,.console,.planet{display:none}.bird{pointer-events:none}.space .split{display:block}.mast nav{display:flex;flex-wrap:wrap;justify-content:center}.mast{flex-wrap:wrap;position:relative}.tools{display:none}</style></noscript>
+<noscript><style>.shortcuts,.greeting{display:none!important}.movies .shelf{display:grid!important;margin-bottom:32px}.tools button,.namebox,.studio button,.studio small,.console,.planet{display:none}.bird{pointer-events:none}.space .split{display:block}.mast nav{display:flex;flex-wrap:wrap;justify-content:center}.mast{flex-wrap:wrap;position:relative}.tools{display:none}</style></noscript>
 </body></html>

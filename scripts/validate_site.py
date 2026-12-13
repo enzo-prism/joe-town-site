@@ -378,9 +378,9 @@ def main() -> int:
         if clip.stat().st_size > limit:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
     # Conservative upper bound for a cold homepage, including the delayed wave,
-    # fonts and decorative backgrounds. Track both responsive image variants.
+    # fonts and decorative backgrounds. Track each responsive image variant.
     base = {"index.html", "css/candy.css", "js/candy.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
-            "images/candy/hello1.webp", "fonts/fredoka.woff2", "fonts/nunito.woff2",
+            "fonts/fredoka.woff2", "fonts/nunito.woff2",
             "images/candy/district_shuttle.webp", "images/candy/result_star_gold.webp"}
     # Exclude only hidden film shelves and screenshots inside closed disclosures.
     visible = re.sub(r'<div class="shelf" id="films-[1-4]".*?</div>', "", index.split("<footer>")[0], flags=re.S)
@@ -390,8 +390,12 @@ def main() -> int:
     if len(movies) != 20 or any(len(set(col)) != 20 for col in zip(*movies)):
         fail(errors, "Expected 20 distinct films and film IDs in the gallery")
     base.update(f"images/candy/thumb{i}.webp" for i in range(18))
-    for skip, budget in (("valley.webp", 1_600_000), ("glen.webp", 1_800_000)):
-        weight = sum((ROOT / rel).stat().st_size for rel in base if not rel.endswith("/"+skip))
+    scenes = {"grove": 1_600_000, "glen": 1_600_000, "valley": 1_800_000}
+    base.difference_update(f"images/candy/{scene}.webp" for scene in scenes)
+    for scene, budget in scenes.items():
+        wave = "hello1-phone" if scene == "grove" else "hello1"
+        weight = sum((ROOT / rel).stat().st_size for rel in base | {
+            f"images/candy/{scene}.webp", f"images/candy/{wave}.webp"})
         if weight > budget:
             fail(errors, f"Candy first view exceeds {budget:,} bytes ({weight:,})")
     if 'preload="auto"' in index or re.search(r'<video[^>]*autoplay', index):

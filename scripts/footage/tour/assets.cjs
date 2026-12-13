@@ -2,6 +2,13 @@
 const sharp = require('sharp');
 const dir = process.env.G + '/Sources/GameRenderer/Resources/';
 (async () => {
+  for (const name of ['joe', 'nests', 'peck', 'legends', 'watch', 'friends', 'raising', 'lucky']) {
+    await sharp(process.env.CAP + '/' + name + '.png')
+      .resize(726)
+      .webp({ quality: 82 })
+      .toFile('images/tour/' + name + '-small.webp');
+  }
+  if (process.argv.includes('--guide')) return;
   for (const [name, src, size] of [
     ['lamp', 'VillageSprites/prop_toy_lantern_post.png', 180],
     ['hills', 'lantern-valley.jpg', 650],

@@ -11,8 +11,8 @@ function rand() {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;
 }
-async function render(small) {
-  const w = small ? 1160 : 2200,
+async function render(small, phone = false) {
+  const w = phone ? 840 : small ? 1160 : 2200,
     h = 940,
     layers = [];
   const svg = (content) => layers.push({ input: xml(w, h, content), left: 0, top: 0 });
@@ -94,45 +94,69 @@ async function render(small) {
     `<defs>${grad('water', '#a0f5ff', '#3bd8ed', '#36afe1')}</defs><g transform="scale(${w / 2200},1)"><path d="${pond}" fill="#91c62e" stroke="#76a52e" stroke-width="25"/><path d="${pond}" fill="url(#water)" stroke="#b0f7ff" stroke-width="6"/><path stroke="#b0f7ff" stroke-width="6" stroke-linecap="round" d="M117 603h93m18 -17h33m245 -68h44m60 -25h17m-177 60h26"/></g>`,
   );
   const k = small ? 0.76 : 1;
-  for (let [n, x, y, z, f, b] of [
-    ['valley_oak', 30, 424, 325],
-    ['valley_maple', 333, 407, 172],
-    ['valley_pine', 633, 410, 131],
-    ['valley_oak', 695, 401, 124],
-    ['prop_toy_windmill', 513, 441, 232],
-    ['valley_cottage', 221, 514, 415],
-    ['valley_berry', 55, 533, 210],
-    ['valley_bridge', 349, 659, 280],
-    ['valley_caps', 77, 755, 201],
-    ['valley_oak', -556, 418, 190],
-    ['valley_pine', -640, 424, 138],
-    ['bldg_corn_press', -508, 472, 249],
-    ['valley_cherry', -60, 478, 365],
-    ['cosmos_hall1', -268, 587, 417],
-    ['valley_berry', -22, 626, 285],
-    ['bldg_flower_patch', -461, 575, 143],
-    ['valley_caps', -225, 692, 175, true],
-    ['valley_berry', 2, 922, 379, true],
-    ['bldg_flower_patch', 236, 857, 171],
-    ['valley_berry', -133, 923, 350],
-    ['detail_flowers', -343, 835, 155],
-    ['valley_caps', 395, 960, 133],
-    ['valley_berry', -505, 1060, 265, true, 2],
-    ['valley_berry', 281, 1093, 294, true, 2],
-    ['valley_caps', -55, 1020, 223, false, 2],
-    ['valley_caps', 44, 1073, 230, false, 2],
-  ])
-    if (!small || y < 740 || Math.abs(x) < 350)
-      await prop(
-        n,
-        Math.round(
-          (x < 0 ? w : 0) + (x < 0 ? -1 : 1) * ((Math.abs(x) - (small ? (y > 740 ? 263 : 155) : 0)) * k),
-        ),
-        y,
-        Math.round(z * k),
-        f,
-        b,
-      );
+  // On phones the flock spans the frame. Bring the village above their shoulders.
+  if (phone) {
+    for (const [name, x, y, size, flip] of [
+      ['valley_oak', 15, 371, 183],
+      ['valley_maple', 189, 365, 154],
+      ['valley_pine', 316, 368, 110],
+      ['valley_pine', 575, 362, 113],
+      ['valley_cherry', 810, 384, 180],
+      ['prop_toy_windmill', 212, 382, 163],
+      ['valley_cottage', 48, 410, 261],
+      ['bldg_corn_press', 626, 404, 175],
+      ['cosmos_hall1', 797, 415, 256],
+      ['valley_berry', 2, 483, 141],
+      ['valley_bridge', 95, 646, 164],
+      ['valley_berry', 831, 579, 160],
+      ['valley_caps', 803, 631, 118, true],
+      ['bldg_flower_patch', -8, 693, 91],
+      ['valley_berry', -26, 948, 196, true],
+      ['valley_berry', 862, 942, 138],
+      ['valley_caps', 36, 952, 124],
+      ['detail_flowers', 807, 907, 76],
+    ])
+      await prop(name, x, y, size, flip);
+  } else
+    for (let [n, x, y, z, f, b] of [
+      ['valley_oak', 30, 424, 325],
+      ['valley_maple', 333, 407, 172],
+      ['valley_pine', 633, 410, 131],
+      ['valley_oak', 695, 401, 124],
+      ['prop_toy_windmill', 513, 441, 232],
+      ['valley_cottage', 221, 514, 415],
+      ['valley_berry', 55, 533, 210],
+      ['valley_bridge', 349, 659, 280],
+      ['valley_caps', 77, 755, 201],
+      ['valley_oak', -556, 418, 190],
+      ['valley_pine', -640, 424, 138],
+      ['bldg_corn_press', -508, 472, 249],
+      ['valley_cherry', -60, 478, 365],
+      ['cosmos_hall1', -268, 587, 417],
+      ['valley_berry', -22, 626, 285],
+      ['bldg_flower_patch', -461, 575, 143],
+      ['valley_caps', -225, 692, 175, true],
+      ['valley_berry', 2, 922, 379, true],
+      ['bldg_flower_patch', 236, 857, 171],
+      ['valley_berry', -133, 923, 350],
+      ['detail_flowers', -343, 835, 155],
+      ['valley_caps', 395, 960, 133],
+      ['valley_berry', -505, 1060, 265, true, 2],
+      ['valley_berry', 281, 1093, 294, true, 2],
+      ['valley_caps', -55, 1020, 223, false, 2],
+      ['valley_caps', 44, 1073, 230, false, 2],
+    ])
+      if (!small || y < 740 || Math.abs(x) < 350)
+        await prop(
+          n,
+          Math.round(
+            (x < 0 ? w : 0) + (x < 0 ? -1 : 1) * ((Math.abs(x) - (small ? (y > 740 ? 263 : 155) : 0)) * k),
+          ),
+          y,
+          Math.round(z * k),
+          f,
+          b,
+        );
   let flowers = '';
   for (let i = 0; i < 90; i++) {
     const x = rand() * w,
@@ -144,6 +168,14 @@ async function render(small) {
   await sharp({ create: { width: w, height: h, channels: 4, background: '#0000' } })
     .composite(layers)
     .webp({ quality: 88 })
-    .toFile(out + (small ? 'glen' : 'valley') + '.webp');
+    .toFile(out + (phone ? 'grove' : small ? 'glen' : 'valley') + '.webp');
 }
-render(false).then(() => render(true));
+async function renderAll() {
+  if (!process.argv.includes('--phone')) {
+    await render(false);
+    await render(true);
+  }
+  seed = 510;
+  await render(true, true);
+}
+renderAll();

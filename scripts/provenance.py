@@ -49,6 +49,8 @@ def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
     if rel.startswith("images/tour/"):
+        if stem.endswith("-small"):
+            return "31.1 game UI thumbnail", "scripts/footage/tour/assets.cjs from " + stem[:-6] + ".png"
         if stem == "gameplay":
             return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.1 and village-peace-excerpt."
         if stem in {"lamp", "hills", "tree", "flowers"}:
@@ -63,7 +65,7 @@ def kind(rel: str) -> tuple[str, str]:
             return "JoeRig 31.0", "scripts/footage/candy/Cast.swift and export.cjs"
         if stem in {"town", "tailor", "village", "fitting"}:
             return "Creator-provided in-engine media", "Candy Village and The Tailor. See docs/CANDY.md"
-        if stem in {"logo", "share", "valley", "glen"}:
+        if stem in {"logo", "share", "valley", "glen", "grove"}:
             return "Website composition", "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)"
         if stem.startswith("hall"):
             stem = "cosmos_" + stem

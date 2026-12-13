@@ -60,6 +60,12 @@ async function run(engine, width, height, mode) {
       await p.evaluate(() => {
         const rect = (s) => document.querySelector(s).getBoundingClientRect();
         const center = rect('.bird1');
+        if (matchMedia('(min-width:540px) and (max-width:980px) and (max-height:500px)').matches)
+          return (
+            rect('.headline').right < center.left &&
+            rect('.headline').bottom < rect('.actions').top &&
+            rect('.actions').bottom < innerHeight
+          );
         return (
           rect('.headline').bottom < center.y + center.height * 0.12 &&
           rect('.actions').top > center.y + center.height * 0.85
@@ -83,7 +89,9 @@ async function run(engine, width, height, mode) {
               rect.left > 0 &&
               rect.right < innerWidth &&
               rect.bottom < title.top &&
-              lines.every((r) => r.top <= rect.top + rect.height / 2 && r.bottom >= rect.top + rect.height / 2)
+              lines.every(
+                (r) => r.top <= rect.top + rect.height / 2 && r.bottom >= rect.top + rect.height / 2,
+              )
             );
           });
         }),
@@ -125,10 +133,12 @@ async function run(engine, width, height, mode) {
       await p.waitForFunction(() =>
         document.querySelector('.bird1 span').style.backgroundImage.includes('hello1'),
       );
+      if (width <= 700) await click('.menu');
       await click('#night');
       assert(await p.locator('html.dark').count());
       await click('#night');
       await click('#motion');
+      if (width <= 700) await click('#menu .close');
     }
     assert(!(await p.locator('html.moving').count()));
     if (width < 900) {
@@ -183,6 +193,16 @@ async function run(engine, width, height, mode) {
       assert.equal(await p.locator('.shelf:visible').count(), 1);
       assert(await p.locator('#films-' + i).isVisible());
     }
+    if (width <= 700) {
+      await click('.movies .pager:not([hidden]) button:last-child');
+      await p.waitForFunction(() => document.querySelector('#films-4').scrollLeft > 150);
+      await click('.movies .pager:not([hidden]) button:first-child');
+      await p.waitForFunction(() => document.querySelector('#films-4').scrollLeft < 2);
+      await p.locator('#guide select').selectOption('7');
+      await p.waitForFunction(() => document.querySelector('.pages').scrollLeft > 1700);
+      await click('#guide .pager button:last-child');
+      await p.waitForFunction(() => document.querySelector('.pages').scrollLeft < 2);
+    }
     await click('#films-4 a');
     assert.equal(await p.locator('#clip-list').inputValue(), 'mac');
     await click('#try-it');
@@ -192,7 +212,18 @@ async function run(engine, width, height, mode) {
     await p.locator('#screen img').evaluate((img) => img.decode());
     await click('#screen .close');
     await click('.pages summary');
+    if (width <= 700) {
+      await click('.space .expand');
+      await click('#arcade #board button:nth-child(2)');
+      await p.setViewportSize({ width: height, height: width });
+      assert.match(await p.locator('#arcade #fuel').textContent(), /13/);
+      await p.setViewportSize({ width, height });
+      await click('#arcade .close');
+      await click('#starflight #undo');
+      await click('.modes .expand');
+    }
     await click('#lanes button');
+    if (width <= 700) await click('#arcade .close');
     assert(await p.locator('#advance').isEnabled());
     await click('#rewind');
     assert(await p.locator('#advance').isDisabled());
@@ -312,6 +343,8 @@ async function run(engine, width, height, mode) {
       ['chromium', 320, 640, 'layout'],
       ['webkit', 820, 1180, 'layout'],
       ['chromium', 844, 390, 'layout'],
+      ['webkit', 568, 320, 'layout'],
+      ['webkit', 430, 932, 'layout'],
       ['webkit', 1024, 768, 'layout'],
       ['chromium', 1101, 780, 'layout'],
       ['webkit', 1201, 700, 'layout'],
