@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html")
 CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "candy.css")
-JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "candy.js", ROOT / "js" / "catalog.js")
+JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "candy.js", ROOT / "js" / "catalog.js", ROOT / "js" / "roads.js")
 GA_ID = "G-3XJQL5PVS1"
 
 
@@ -369,18 +369,26 @@ def main() -> int:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
     budgets.update({"town.mp4": 4_000_000, "tailor.mp4": 4_000_000, "starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
+    budgets.update({"gameplay.mp4": 8_000_000, "squad.mp4": 3_500_000})
     for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
-        limit = next((v for k, v in budgets.items() if k in clip.name), 1_500_000)
+        default_limit = 2_200_000 if clip.parent.name == "tour" else 1_500_000
+        limit = next((v for k, v in budgets.items() if k in clip.name), default_limit)
         if clip.stat().st_size > limit:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
     # Conservative upper bound for a cold homepage, including the delayed wave,
     # fonts and decorative backgrounds. Track both responsive image variants.
-    base = {"index.html", "css/candy.css", "js/candy.js", "js/catalog.js", "images/icons.svg",
+    base = {"index.html", "css/candy.css", "js/candy.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
             "images/candy/hello1.webp", "fonts/fredoka.woff2", "fonts/nunito.woff2",
             "images/candy/district_shuttle.webp", "images/candy/result_star_gold.webp"}
-    base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', index.split("<footer>")[0]))
+    # Exclude only hidden film shelves and screenshots inside closed disclosures.
+    visible = re.sub(r'<div class="shelf" id="films-[1-4]".*?</div>', "", index.split("<footer>")[0], flags=re.S)
+    visible = re.sub(r'<a class="snapshot".*?</a>', "", visible, flags=re.S)
+    base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', visible))
+    movies = re.findall(r'<a href="(images/[^"]+\.mp4)" data-movie="([^"]+)"', index)
+    if len(movies) != 20 or any(len(set(col)) != 20 for col in zip(*movies)):
+        fail(errors, "Expected 20 distinct films and film IDs in the gallery")
     base.update(f"images/candy/thumb{i}.webp" for i in range(18))
     for skip, budget in (("valley.webp", 1_600_000), ("glen.webp", 1_800_000)):
         weight = sum((ROOT / rel).stat().st_size for rel in base if not rel.endswith("/"+skip))

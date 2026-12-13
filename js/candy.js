@@ -79,7 +79,7 @@
   $('#menu nav').replaceChildren(...all('.mast nav a').map((el) => el.cloneNode(true)));
   $('.menu').onclick = () => menu.showModal();
   all('#menu a').forEach((a) => (a.onclick = () => menu.close()));
-  for (const dialog of [menu, player]) {
+  for (const dialog of [menu, player, $('#screen')]) {
     dialog.querySelector('.close').onclick = () => dialog.close();
     dialog.onclick = (e) => {
       if (e.target === dialog) dialog.close();
@@ -166,9 +166,12 @@
   addEventListener('hashchange', oldLinks);
   oldLinks();
 
-  $('.versions-link').addEventListener('click', () => {
-    $('#versions').open = true;
-  });
+  all('.versions-link').forEach(
+    (link) =>
+      (link.onclick = () => {
+        $('#versions').open = true;
+      }),
+  );
   const sheets = new Map();
   const runs = new WeakMap();
   function stop(node) {
@@ -237,60 +240,95 @@
     waveTimer = setTimeout(() => {
       if (!scrollY && !player.open && !document.hidden) animate($('.bird1'), 'hello1', 52);
     }, 2400);
-  const films = {
-    town: [
-      'Candy Village · 30.0 preview',
-      art('village.webp'),
-      'Meet Joe, then fly over the village and see the chick on the roof of the Hall.',
-    ],
-    tailor: [
-      'The Tailor · 31.0 preview',
-      art('fitting.webp'),
-      'The full lineup of 18 outfits turns to show hats, clothes and curled tails.',
-    ],
-    mac: [
-      'Starflight · Mac 24.0',
-      'images/sunrise/mac0.webp',
-      'Fly across a star chart, then send the flock into a raid.',
-    ],
-    ios: [
-      'Village tour · 16.0 archive',
-      'images/v16/video/trailer.poster.jpg',
-      'Watch a small farm grow into a streetcar city and an orbital station.',
-    ],
-  };
-  $('#player nav').replaceChildren(...all('.cinema .reel a').map((a) => a.cloneNode(true)));
+  // The HTML is also the no-script catalog. Only the chosen film gets a video source.
+  const shelves = all('.shelf');
+  const films = all('.shelf [data-movie]');
+  const groups = all('.genres button');
+  const playlist = $('#clip-list');
+  function browse(index) {
+    shelves.forEach((el, i) => {
+      el.hidden = i !== index;
+      press(groups[i], i === index);
+    });
+  }
+  shelves.forEach((el, i) => {
+    groups[i].onclick = () => browse(i);
+    const group = document.createElement('optgroup');
+    group.label = el.getAttribute('aria-label');
+    for (const link of el.querySelectorAll('[data-movie]')) {
+      group.append(new Option(link.querySelector('strong').textContent, link.dataset.movie));
+    }
+    playlist.append(group);
+  });
+  browse(0);
+  $('.genres').hidden = false;
+  const related = [
+    ['#guide', 'Explore the village guide'],
+    ['playground.html#eras', 'Explore the three ages'],
+    ['#flock', 'Try the Tailor'],
+    ['playground.html#practice', 'See a practice raid'],
+    ['#starflight', 'Play Starflight'],
+  ];
+  $('#try-it').onclick = () => player.close();
+  function playFilm(index) {
+    const link = films[(index + films.length) % films.length];
+    const id = link.dataset.movie;
+    playlist.value = id;
+    const [target, label] = related[shelves.indexOf(link.closest('.shelf'))];
+    $('#try-it').href = target;
+    $('#try-it').textContent = label + ' →';
+    $('#film-title').textContent = link.querySelector('strong').textContent;
+    $('#film-meta').textContent = link.querySelector('small').textContent;
+    $('#description').textContent = link.querySelector('.synopsis span').textContent;
+    if (!player.open) {
+      video.muted = !sound;
+      player.showModal();
+      syncMusic();
+    }
+    video.poster = link.querySelector('img').src;
+    video.src = link.href;
+    video.play().catch(() => {});
+    track('trailer_open', { film: id });
+  }
   all('[data-movie]').forEach(
     (a) =>
       (a.onclick = (e) => {
-        if (!player.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (!player.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        const id = a.dataset.movie,
-          [title, poster, desc] = films[id];
-        $('#film-title').textContent = title;
-        $('#description').textContent = desc;
-        all('#player nav a').forEach((link) =>
-          link.dataset.movie === id
-            ? link.setAttribute('aria-current', 'true')
-            : link.removeAttribute('aria-current'),
-        );
-        video.poster = poster;
-        video.muted = !sound;
-        video.src = a.href;
-        if (!player.open) player.showModal();
-        syncMusic();
-        video.play().catch(() => {});
-        track('trailer_open', { film: id });
+        playFilm(films.findIndex((link) => link.dataset.movie === a.dataset.movie));
       }),
   );
+  playlist.onchange = () => playFilm(playlist.selectedIndex);
+  $('#previous-film').onclick = () => playFilm(playlist.selectedIndex - 1);
+  $('#next-film').onclick = () => playFilm(playlist.selectedIndex + 1);
+  video.onended = () => {
+    if (player.open && $('#continuous').checked && playlist.selectedIndex < films.length - 1)
+      playFilm(playlist.selectedIndex + 1);
+  };
   player.onclose = () => {
     video.pause();
     video.removeAttribute('src');
     video.removeAttribute('poster');
     video.load();
+    $('#continuous').checked = false;
     syncMusic();
   };
 
+  const screenDialog = $('#screen');
+  all('.snapshot').forEach(
+    (link) =>
+      (link.onclick = (e) => {
+        if (!screenDialog.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        $('#screen-title').textContent = link.closest('article').querySelector('small').textContent;
+        const still = link.querySelector('img').cloneNode();
+        still.loading = 'eager';
+        $('#screen img')?.remove();
+        $('#screen a').prepend(still);
+        $('#screen a').href = link.href;
+        screenDialog.showModal();
+      }),
+  );
   const { looks, ages } = window.catalog;
   const model = $('#model'),
     nameField = $('#name');
@@ -453,9 +491,25 @@
     return cell;
   });
   ages.forEach((a) => route.add(new Option(a.level + ' · ' + a.name, a.level)));
+  // Each chapter has six stages and one landmark, in the order used by the flight chart.
+  const landmarks = [
+    'Sunfoil Loft · 10% faster training',
+    'Moonwell · 15% more corn',
+    'Ribbon Orchard · 12 more army spaces',
+    'Echo Embassy · 6 more reinforcement spaces',
+    'Pulse Foundry · 5% faster builds',
+    'Honeycomb Sun · 15% more gold',
+    'Pleat Gate · 1 more spell space',
+    'Nebula Nest · 20% more relics',
+    'Far Lens · 4% more raid loot',
+    'World Egg · 16 more army spaces',
+  ];
   function start() {
     age = ages[route.selectedIndex];
     $('#log').textContent = age.story;
+    const end = age.level * 6;
+    $('#landmark').textContent =
+      'Stages ' + (end - 5) + '–' + end + ' · ' + landmarks[route.selectedIndex] + ' per rank.';
     $('.planet img').src = art('hall' + age.level + '.webp');
     trail = [0];
     done = false;
@@ -600,4 +654,120 @@
     }
   };
   start();
+  // Lantern Roads: the first four layouts are exported from LanternMap.
+  // Ports are four bits in clockwise order, starting at north.
+  function mountRoads(maps) {
+    let stage = 0,
+      map,
+      tiles,
+      history,
+      pieces;
+    const delta = [-4, 1, 4, -1];
+    const edges = ['north', 'east', 'south', 'west'];
+    const ports = (mask) => edges.filter((_, dir) => mask & (1 << dir));
+    const turn = (mask, times) => ((mask << times) | (mask >> (4 - times))) & 15;
+    function light() {
+      const linked = new Set([map.source]);
+      for (const at of linked) {
+        delta.forEach((offset, d) => {
+          if ((d === 1 && at % 4 === 3) || (d === 3 && at % 4 === 0)) return;
+          const next = at + offset;
+          if (tiles[at] & (1 << d) && tiles[next] & (1 << ((d + 2) % 4))) linked.add(next);
+        });
+      }
+      const count = map.houses.filter((i) => linked.has(i)).length;
+      const won = count === map.houses.length;
+      pieces.forEach((piece, i) => {
+        const mask = tiles[i];
+        if (!mask) return;
+        const lit = linked.has(i);
+        piece.classList.toggle('lit', lit);
+        const role =
+          i === map.source
+            ? 'Lantern'
+            : map.houses.includes(i)
+              ? 'House'
+              : map.fixed.includes(i)
+                ? 'Fixed road'
+                : 'Turn road';
+        piece.setAttribute(
+          'aria-label',
+          role +
+            ', row ' +
+            (Math.floor(i / 4) + 1) +
+            ', column ' +
+            ((i % 4) + 1) +
+            ', ' +
+            ports(mask).join(' and ') +
+            (lit ? ', lit' : ', dark'),
+        );
+        piece.querySelectorAll('i').forEach((arm, d) => (arm.hidden = !(mask & (1 << d))));
+      });
+      $('#lights').textContent =
+        map.title +
+        ' · ' +
+        (won ? 'All lit!' : count + ' / ' + map.houses.length + ' lit') +
+        ' · ' +
+        history.length +
+        (history.length === 1 ? ' turn' : ' turns');
+      $('#advance').disabled = !won;
+      $('#advance').textContent = stage === maps.length - 1 ? 'Again' : 'Next →';
+      $('#rewind').disabled = !history.length;
+      return won;
+    }
+    function loadStage(index) {
+      stage = index;
+      map = maps[stage];
+      tiles = map.tiles.slice();
+      history = [];
+      pieces = tiles.map((mask, i) => {
+        const fixed = !mask || map.fixed.includes(i);
+        const piece = document.createElement(fixed ? 'span' : 'button');
+        if (mask) {
+          if (fixed) piece.setAttribute('role', 'img');
+          for (let d = 0; d < 4; d++) piece.append(document.createElement('i'));
+        }
+        const src =
+          i === map.source
+            ? 'tour/lamp.webp'
+            : map.houses.includes(i)
+              ? 'v16/art/bldg_builder_hut.webp'
+              : !mask
+                ? i % 3 === 0
+                  ? 'tour/tree.webp'
+                  : 'tour/flowers.webp'
+                : null;
+        if (src) {
+          const img = new Image(120, 120);
+          img.alt = '';
+          img.loading = 'lazy';
+          img.src = 'images/' + src;
+          piece.append(img);
+        }
+        if (!fixed)
+          piece.onclick = () => {
+            tiles[i] = turn(tiles[i], 1);
+            history.push(i);
+            cue(light() ? 'star_fanfare' : 'ui_click');
+          };
+        return piece;
+      });
+      $('#lanes').replaceChildren(...pieces);
+      light();
+    }
+    $('#rewind').onclick = () => {
+      if (!history.length) return;
+      const i = history.pop();
+      tiles[i] = turn(tiles[i], 3);
+      light();
+    };
+    $('#advance').onclick = () => {
+      loadStage((stage + 1) % maps.length);
+      $('#lanes button').focus({ preventScroll: true });
+    };
+    $('#restore').onclick = () => loadStage(stage);
+    loadStage(0);
+    $('#lantern').hidden = false;
+  }
+  if (window.roads) mountRoads(window.roads);
 })();

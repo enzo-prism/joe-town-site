@@ -1,6 +1,6 @@
 # Joe Town marketing site
 
-Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage uses the latest village art and lets visitors try 18 outfits and ten Starflight puzzles. Historic 16.4–20 scenes are on the playground. See [Candy Village media and checks](docs/CANDY.md) and [design notes](DESIGN.md).
+Static HTML, CSS and JavaScript. Serve the repository root. No build step or runtime package dependencies. The homepage offers 20 gameplay films, an illustrated guide, 18 outfits, ten Starflight puzzles and four Lantern Roads maps. Historic 16.4–20 scenes are on the playground. See [Candy Village media and checks](docs/CANDY.md) and [design notes](DESIGN.md).
 
 ## Validate a change
 

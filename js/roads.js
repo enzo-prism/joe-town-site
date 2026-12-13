@@ -1,0 +1,2 @@
+// GameCore LanternMap, district one. Export with scripts/footage/tour/Roads.swift.
+window.roads = [{"fixed":[4,5,10,11],"houses":[11],"source":4,"tiles":[0,0,0,0,2,10,6,0,0,0,3,8],"title":"First Light"},{"fixed":[0,1,2,3,4,5,7,8,10,11],"houses":[1,2,8,10],"source":4,"tiles":[0,4,4,0,2,15,3,0,2,7,8,0],"title":"Clover Lane"},{"fixed":[2,3,4,6,7,8,10,11],"houses":[2,8,10],"source":4,"tiles":[3,10,8,0,7,6,0,0,1,12,8,0],"title":"Mill Pond"},{"fixed":[2,3,4,7,9,10,11],"houses":[7,9],"source":4,"tiles":[9,6,0,0,5,12,5,8,3,8,0,0],"title":"Market Green"}];

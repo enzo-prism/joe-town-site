@@ -69,6 +69,7 @@ async function run(engine, width, height, mode) {
     );
     if (mode === 'nojs' || mode === 'layout') {
       assert(await p.locator('.actions a').first().isVisible());
+      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 20);
       return;
     }
     assert(!hits.some(([url]) => /\.(mp4|m4a|webm)$/.test(url)));
@@ -94,14 +95,73 @@ async function run(engine, width, height, mode) {
     await click('#sound');
     assert.equal(await p.locator('#sound').getAttribute('aria-pressed'), 'true');
     await click('#sound');
+    const clips = await p.locator('.shelf a').evaluateAll((links) => links.map((link) => link.dataset.movie));
+    assert.equal(clips.length, 20);
+    assert.equal(new Set(clips).size, 20);
     await click('.actions [data-movie]');
-    for (let film of ['town', 'tailor', 'mac', 'ios']) {
-      if (film !== 'town') await click('#player [data-movie="' + film + '"]');
-      await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
+    await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
+    assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
+    await click('#previous-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), clips.at(-1));
+    await click('#next-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
+    if (width === 1440) {
+      // Play the short village shot through. The default Python dev server cannot seek.
+      await p.locator('#clip-list').selectOption('orchard');
+      await p.locator('#continuous').check();
+      await p.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await p.locator('video').evaluate((v) => {
+        v.playbackRate = 8;
+      });
+      await p.waitForFunction(() => document.querySelector('#clip-list').value === 'street');
+      await p.locator('video').evaluate((v) => {
+        v.playbackRate = 1;
+      });
+      await p.locator('#continuous').uncheck();
+    }
+    for (const film of width === 1440 || engine === 'webkit' ? clips : ['town', 'tailor', 'mac', 'ios']) {
+      await p.locator('#clip-list').selectOption(film);
+      await p.waitForFunction((id) => {
+        const video = document.querySelector('#player video');
+        return (
+          video.currentSrc === document.querySelector('.shelf [data-movie="' + id + '"]').href &&
+          video.currentTime > 0.03
+        );
+      }, film);
       assert(await p.locator('video').evaluate((v) => v.muted));
     }
     await p.keyboard.press('Escape');
     await p.waitForFunction(() => !document.querySelector('video').hasAttribute('src'));
+    for (let i = 0; i < 5; i++) {
+      await p.locator('.genres button').nth(i).click();
+      assert.equal(await p.locator('.shelf:visible').count(), 1);
+      assert(await p.locator('#films-' + i).isVisible());
+    }
+    await click('#films-4 a');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'mac');
+    await click('#try-it');
+    await p.waitForFunction(() => location.hash === '#starflight' && !document.querySelector('#player').open);
+    await click('.pages summary');
+    await click('.snapshot');
+    await p.locator('#screen img').evaluate((img) => img.decode());
+    await click('#screen .close');
+    await click('.pages summary');
+    await click('#lanes button');
+    assert(await p.locator('#advance').isEnabled());
+    await click('#rewind');
+    assert(await p.locator('#advance').isDisabled());
+    // Minimal clockwise turns for each opening from the Swift district export.
+    for (const turns of [[6], [6, 6, 6, 9, 9, 9], [0, 5, 9, 9], [0, 0, 1, 5, 5, 6]]) {
+      await p.evaluate((turns) => {
+        for (const i of turns) document.querySelector('#lanes').children[i].click();
+      }, turns);
+      assert(
+        await p.locator('#advance').isEnabled(),
+        'Unsolved ' + (await p.locator('#lights').textContent()),
+      );
+      await click('#advance');
+    }
+    await click('#restore');
     assert.equal(await p.locator('#rack button').count(), 18);
     await click('#rack button:last-child');
     await click('.next');

@@ -15,3 +15,21 @@ Source tools live in scripts/footage/candy. They run offline during asset prepar
 - The supplied “Joe Town - Candy Village.mp4” and “Joe Town - The Tailor.mp4” were encoded as town.mp4 and tailor.mp4 using H.264 CRF 22, slow preset and fast start with AAC at 128 kbps when audio exists. No dialogue. Earlier recordings remain in the press kit. See SUNRISE.md for those sources.
 - valley.cjs assembles two layered landscapes from game sprites, procedural terrain and a stream. logo.cjs sets the lettering using opentype.js 1.3.4 and the Titan One Latin WOFF from Fontsource. Run card.cjs using Playwright and the local server on port 8317 to render the share image. The OFL licenses for Titan One, Fredoka and Nunito ship under fonts.
 - Rebuild the media manifest and run the checks described in README.md. Browser tests use independent route search, replay all ten solutions through real controls, check PNG dimensions, exercise the films and mobile menu, check reduced motion, and test a no-script fallback. Check actual device playback separately when needed.
+
+## Gameplay expansion · December 12, 2026
+
+The homepage library includes 20 films. Eight new moving shots come from the 31.1 game renderer. The new 40-second trailer combines six of those shots with the iPhone harvest and picnic footage, the 31.0 Tailor lineup, the 24.0 Mac flight chart, the website art and the game's village music. The short clips use the game's QA fixtures. Camera moves are for the website. The films have no spoken dialogue. Most have no audio track.
+
+The catalog lives in index.html. Each shelf is a set of ordinary MP4 links with a title, capture version, time and explanation. The JS reads the catalog to drive the player. The initial shelf shows four posters. No film is requested on page load. Advancing automatically is opt-in and resets when the dialog closes. Keep the catalog count and browser tests together when changing the library.
+
+The feature guide uses eight real SwiftUI panels populated with the game's QA town. The game documentation for Your Flock, The Road Ahead, Starflight and the 17–20 releases supplies the mechanics. Lantern Roads uses four opening boards exported from GameCore. Its browser version computes the connected houses after every clockwise turn and keeps no save. The underlying play rules and stage data remain independent of the website.
+
+### Reproduce the capture
+
+Use a scratch folder outside both repositories and the 31.1 macOS release products at 6522e27e649b23d3c62bd2d6321766014aaa8f2f. Set G to the matching game checkout, W to the website root, and CAP to the scratch folder. The scripts are in scripts/footage/tour. Copy the JoeTown dev executable, GameCore, GameAI, GamePersistence and GameRenderer object files and modules and the GameRenderer resource bundle from the release folder into CAP.
+
+1. Run prepare.py with the game's Sources/GameQA/VillageSnapshotQA.swift as input and a scratch Shoot.swift as output. From CAP compile with `swiftc -O -parse-as-library -target arm64-apple-macosx14.0 -I . Shoot.swift Game*.o -o film`. Run shoot.sh from CAP. This uses muted, offscreen scenes. The 24 fps JPEG sequences are scratch files.
+2. In CAP run `JOE_TOWN_MUTE_AUDIO=1 ./JoeTown --village-sheet "$PWD/$tab.png" --tab "$tab" --size 1100x780` for peck, watch, legends, joe, raising, nests, friends and lucky. Review the populated examples and alt text before replacing existing captures.
+3. From W, run encode.sh (FFmpeg), assets.cjs (sharp) and trailer.cjs (Playwright and FFmpeg) in that order with CAP and G exported. The title plates use the site's Fredoka font. assets.cjs resizes the smaller posters and the game art for the road puzzle. The background is lantern-valley.jpg. The post, flower and tree use prop_toy_lantern_post, detail_flowers and detail_tree from VillageSprites.
+4. Compile Roads.swift with the same target, module path and GameCore.o. Redirect its output to js/roads.js. The first district has no gears or bridges. Verify solutions against the exported data whenever the generator changes.
+5. Run the manifest, validation and browser checks from README.md. Review rendered frames because the animated fixtures are not bit-for-bit repeatable.

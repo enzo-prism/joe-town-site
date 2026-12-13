@@ -12,7 +12,7 @@
 
 ## Pages
 
-- [Joe Town](https://gojoetown.com/) — game overview, 18-look fitting room, ten playable Starflight routes and availability.
+- [Joe Town](https://gojoetown.com/) — 20 gameplay previews, an illustrated village guide, an 18-look fitting room, ten playable Starflight routes and four Lantern Roads puzzles.
 - [Playground](https://gojoetown.com/playground.html) — interactive scenes from versions 16.4 through 20.
 - [Press kit](https://gojoetown.com/press.html) — footage, screenshots, art and press contact.
 - [Privacy](https://gojoetown.com/privacy.html) — game and website data practices.

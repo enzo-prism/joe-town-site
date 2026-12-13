@@ -19,6 +19,7 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
 
 HEADER = {
     "generated": "2026-12-12",
+    "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
     "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
     "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
     "game_repository": GAME,
@@ -47,6 +48,16 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/tour/"):
+        if stem == "gameplay":
+            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.1 and village-peace-excerpt."
+        if stem in {"lamp", "hills", "tree", "flowers"}:
+            return "Lantern Roads art", "31.1 game resources. See docs/CANDY.md"
+        if stem in {"peck", "watch", "legends", "joe", "raising", "nests", "friends", "lucky"}:
+            return "31.1 game UI", f"JoeTown --village-sheet --tab {stem} --size 1100x780"
+        if stem in {"picnic", "tailor", "preview", "starflight"}:
+            return "film poster", f"{stem}.mp4. See scripts/footage/tour/encode.sh"
+        return "31.1 in-engine QA footage", "scripts/footage/tour/shoot.sh and encode.sh"
     if rel.startswith("images/candy/"):
         if stem.startswith(("hello", "look", "turn", "thumb", "lead", "badge")):
             return "JoeRig 31.0", "scripts/footage/candy/Cast.swift and export.cjs"

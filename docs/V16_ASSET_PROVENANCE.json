@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-12",
+  "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
   "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
   "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
   "game_repository": "enzo-prism/joe-town",
@@ -932,6 +933,237 @@
       "source": "Mac store capture set, build 116",
       "sha256": "e4befba0533b0c7aaecadc0516b46e151d5932fa27c5d0b2cbf54a33b0eda8df",
       "bytes": 3887363
+    },
+    {
+      "path": "images/tour/blue.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "f9fcc92001847513364a2664b19a651ac744c8a11265fba50d09ca57f2d442cd",
+      "bytes": 1469687
+    },
+    {
+      "path": "images/tour/blue.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "a5f27d3c610cd7aa85f94ccb5f4d0c403a115fda4ee0b3627d6f4b8a457ca1b3",
+      "bytes": 100882
+    },
+    {
+      "path": "images/tour/first.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "f0b15c8381b04e1679758e64b983e1bbfc11f667832fb37302dc2240949b2a4d",
+      "bytes": 1278016
+    },
+    {
+      "path": "images/tour/first.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "d5e59a65ab04f3a522d6c6217fa7cd31daf778e41eddfad45b400c1fe07e532d",
+      "bytes": 62876
+    },
+    {
+      "path": "images/tour/flowers.webp",
+      "kind": "Lantern Roads art",
+      "source": "31.1 game resources. See docs/CANDY.md",
+      "sha256": "1abb2c5b4cb9cedd96deed8b44863864a264c8e6bb63060bffa7b24b37232701",
+      "bytes": 10122
+    },
+    {
+      "path": "images/tour/friends.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab friends --size 1100x780",
+      "sha256": "4d2ad5a57a71969c744338742d2cae264c085ddc100eb64f9896058f9488112f",
+      "bytes": 68440
+    },
+    {
+      "path": "images/tour/gameplay.mp4",
+      "kind": "40-second site trailer",
+      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.1 and village-peace-excerpt.",
+      "sha256": "eaf7e5f1bd7d0cb10cf29e75985aa3f518dfe464a1fd8b6581c82694d50b4cd5",
+      "bytes": 7314607
+    },
+    {
+      "path": "images/tour/hills.webp",
+      "kind": "Lantern Roads art",
+      "source": "31.1 game resources. See docs/CANDY.md",
+      "sha256": "20fba9c2d1e121701707e94a9ee5f285cc398ba8fe916c414a1d3d9798fd510a",
+      "bytes": 42440
+    },
+    {
+      "path": "images/tour/joe.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab joe --size 1100x780",
+      "sha256": "e39b99e9c8b066aaddea3a3542e87179a669e4044f9f6b7416ac25e9224de73f",
+      "bytes": 99498
+    },
+    {
+      "path": "images/tour/lamp.webp",
+      "kind": "Lantern Roads art",
+      "source": "31.1 game resources. See docs/CANDY.md",
+      "sha256": "53e41b8ee41b67d5afc651a1b91d89299ef5e3773ab4675f759ccd5ea6fcdee9",
+      "bytes": 11408
+    },
+    {
+      "path": "images/tour/launch.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "f1e5fc90129327104b744bcd4011acfceda3e8baf8396ec704b0a3487d1257b5",
+      "bytes": 1931174
+    },
+    {
+      "path": "images/tour/launch.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "e43e582456bd4b6127df980977b25b9e07517b728e7d632a5ed1b4975e4778d7",
+      "bytes": 110166
+    },
+    {
+      "path": "images/tour/legends.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab legends --size 1100x780",
+      "sha256": "8908e6c82f3c8d70f29550e102396ddd350862058ad9d9dfa5ef680c3ab963d8",
+      "bytes": 107912
+    },
+    {
+      "path": "images/tour/lucky.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab lucky --size 1100x780",
+      "sha256": "cd79bacbe76cb0b7b779458be422b8a575b8e0927b0e5dfbaaf972a82474c7fc",
+      "bytes": 118636
+    },
+    {
+      "path": "images/tour/nests.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab nests --size 1100x780",
+      "sha256": "08986d02544a8c8dd456c82a8b2ed756254fc53a65a20a8e6e5956c83a9b74fa",
+      "bytes": 51420
+    },
+    {
+      "path": "images/tour/orchard.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "3490db4cda2b40616a3f39b5f2d5b45b7d5ac9f1f446321c900e50d3ce4fb208",
+      "bytes": 1519343
+    },
+    {
+      "path": "images/tour/orchard.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "2457831ebfa3c44193c04aae92920f954dfa9c19208d887a2e79004a4d797b01",
+      "bytes": 108554
+    },
+    {
+      "path": "images/tour/peck.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab peck --size 1100x780",
+      "sha256": "39298eb8695c9d0e94a490d4ae6b4d7725c28d3763393d7b7f6c75ac0b43cb42",
+      "bytes": 92602
+    },
+    {
+      "path": "images/tour/picnic.webp",
+      "kind": "film poster",
+      "source": "picnic.mp4. See scripts/footage/tour/encode.sh",
+      "sha256": "1d274c1aa858e6b6bbcd4a635845b3637b514a0b81609ff457e2cf8d11ef2d3e",
+      "bytes": 46632
+    },
+    {
+      "path": "images/tour/preview.webp",
+      "kind": "film poster",
+      "source": "preview.mp4. See scripts/footage/tour/encode.sh",
+      "sha256": "de2d477a9dfe34828785e6f5a1d5211a297714ff9d7837cce9e246eaf4ff77ac",
+      "bytes": 29374
+    },
+    {
+      "path": "images/tour/raising.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab raising --size 1100x780",
+      "sha256": "cdec9aaae27b6b8d812f910c188f1f3e0aa41d2e2820f87954e35ae50bcc20a4",
+      "bytes": 104586
+    },
+    {
+      "path": "images/tour/squad.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "a9605940f8ce4f44de5da3129ea49c5b909d8c143d155e6279ed0da3d17d52e9",
+      "bytes": 3231418
+    },
+    {
+      "path": "images/tour/squad.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "9be71eee377238360e121531ee0922b43d02bacec637caf1fffad671c9aa1ec1",
+      "bytes": 31674
+    },
+    {
+      "path": "images/tour/starflight.webp",
+      "kind": "film poster",
+      "source": "starflight.mp4. See scripts/footage/tour/encode.sh",
+      "sha256": "d5e3897ddd1889ebe45935ddd9ddb2ca5c9f95eed92f88ca76c2b4646e45eb2b",
+      "bytes": 38722
+    },
+    {
+      "path": "images/tour/street.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "9a095297a117f94f1d02bae6bf2c81c59e417fff901f2a77fd4fdc23f07eae9d",
+      "bytes": 1778200
+    },
+    {
+      "path": "images/tour/street.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "3b18c07645a7159efb4037eddfa43142eb5253cfc6ab600ae49fba006f31cdef",
+      "bytes": 118682
+    },
+    {
+      "path": "images/tour/stroll.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "36b48bef5d6a8490ed48df99fe5b591eec5505c6734564456aa7d3e3eab7fefe",
+      "bytes": 1480955
+    },
+    {
+      "path": "images/tour/stroll.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "3368877541f95e9b980b7097f4092efc1a6ca60eac9e941d03a97f3529b01c90",
+      "bytes": 105976
+    },
+    {
+      "path": "images/tour/tailor.webp",
+      "kind": "film poster",
+      "source": "tailor.mp4. See scripts/footage/tour/encode.sh",
+      "sha256": "c3350c353568e370e1bb817d8c9520bb4d58e0baeaf370bc030a5e6caefc1f8a",
+      "bytes": 38584
+    },
+    {
+      "path": "images/tour/tree.webp",
+      "kind": "Lantern Roads art",
+      "source": "31.1 game resources. See docs/CANDY.md",
+      "sha256": "216a695a5f9be686778562bfe65c77dfcc8a56df0c18fd67d95ee060e7cb6138",
+      "bytes": 9574
+    },
+    {
+      "path": "images/tour/watch.webp",
+      "kind": "31.1 game UI",
+      "source": "JoeTown --village-sheet --tab watch --size 1100x780",
+      "sha256": "583662cd518b4aadaf6a1624a3934e3c547473d09ab411329a05c874abe90254",
+      "bytes": 92816
+    },
+    {
+      "path": "images/tour/world.mp4",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "4afd4c644f5dd02da3d9344c352fd41428145ab08f3205f8082c020ec3017ab7",
+      "bytes": 2039159
+    },
+    {
+      "path": "images/tour/world.webp",
+      "kind": "31.1 in-engine QA footage",
+      "source": "scripts/footage/tour/shoot.sh and encode.sh",
+      "sha256": "ded46adc3146e06c596f7f329701f2c0263cd6905b3ecbc3766bc40806cd2af0",
+      "bytes": 36494
     },
     {
       "path": "images/v16/app-icon-512.webp",
