@@ -67,6 +67,52 @@ async function run(engine, width, height, mode) {
       }),
       'Hero must leave clearance above and below the central character',
     );
+    if (mode !== 'nojs') {
+      assert(
+        await p.evaluate(async () => {
+          await document.fonts.ready;
+          const header = document.querySelector('.mast');
+          const title = document.querySelector('h1').getBoundingClientRect();
+          return [...header.querySelectorAll('a, button')].every((el) => {
+            const rect = el.getBoundingClientRect();
+            if (!rect.width) return true;
+            const text = document.createRange();
+            text.selectNodeContents(el.querySelector('span') || el);
+            const lines = [...text.getClientRects()].filter((r) => r.width && r.height);
+            return (
+              rect.left > 0 &&
+              rect.right < innerWidth &&
+              rect.bottom < title.top &&
+              lines.every((r) => r.top <= rect.top + rect.height / 2 && r.bottom >= rect.top + rect.height / 2)
+            );
+          });
+        }),
+        'Header controls and labels must fit on one line above the wordmark',
+      );
+    }
+    // Rasterize the source artwork once, independently of its displayed size.
+    if (engine === 'chromium' && width === 1440) {
+      for (const selector of ['h1 img', '.mast .brand img']) {
+        const clearEdges = await p.locator(selector).evaluate(async (img) => {
+          await img.decode();
+          const canvas = document.createElement('canvas');
+          const { naturalWidth: w, naturalHeight: h } = img;
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          const pixels = ctx.getImageData(0, 0, w, h).data;
+          let painted = false;
+          for (let i = 0; i < w * h; i++) {
+            if (!pixels[4 * i + 3]) continue;
+            if (i < w || i >= w * (h - 1) || i % w === 0 || i % w === w - 1) return false;
+            painted = true;
+          }
+          return painted;
+        });
+        assert(clearEdges, selector + ' must have transparent padding on every edge');
+      }
+    }
     if (mode === 'nojs' || mode === 'layout') {
       assert(await p.locator('.actions a').first().isVisible());
       if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 20);
@@ -267,6 +313,9 @@ async function run(engine, width, height, mode) {
       ['webkit', 820, 1180, 'layout'],
       ['chromium', 844, 390, 'layout'],
       ['webkit', 1024, 768, 'layout'],
+      ['chromium', 1101, 780, 'layout'],
+      ['webkit', 1201, 700, 'layout'],
+      ['chromium', 1348, 1347, 'layout'],
       ['chromium', 768, 768, 'layout'],
       ['chromium', 600, 800, 'layout'],
     ],

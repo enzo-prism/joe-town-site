@@ -33,7 +33,7 @@ async function frames(name, n) {
     await frames('hello' + i, i === 1 ? 420 : 320);
   }
   await sharp(rig + 'lead3.png')
-    .extract({ left: 135, top: 86, width: 545, height: 545 })
+    .extract({ left: 40, top: 72, width: 680, height: 680 })
     .resize(140)
     .webp({ quality: 93 })
     .toFile(out + 'badge.webp');

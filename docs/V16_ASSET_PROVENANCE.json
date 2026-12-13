@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
   "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
   "sunrise": "Joe Town 29.1, 80d645712a926913672cfdf48874e52e924b71a6. Website scene composed from VillageSprites. See docs/SUNRISE.md for media credits and dates.",
@@ -203,8 +203,8 @@
       "path": "images/candy/badge.webp",
       "kind": "JoeRig 31.0",
       "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "5d214ac89215ea5ac2dfe65ce09cb51ed2ac4bea4be7f9e7ffa6e2543e1459bc",
-      "bytes": 6808
+      "sha256": "19b9050ef7aba3d07a93d24e89f3bc54c0f9eb468f7d323d4c1790676acdad44",
+      "bytes": 6906
     },
     {
       "path": "images/candy/barn.webp",
@@ -357,8 +357,8 @@
       "path": "images/candy/logo.svg",
       "kind": "Website composition",
       "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
-      "sha256": "ea71c2a005ae24ab614a472637e7bb86b90a54eb352be412696296185d2e20e8",
-      "bytes": 8459
+      "sha256": "5af9f0b2cda2c7688d07be07e70e95ace05cdfd45dd4a104adde551f856eddff",
+      "bytes": 9386
     },
     {
       "path": "images/candy/look0.webp",
@@ -518,8 +518,8 @@
       "path": "images/candy/share.jpg",
       "kind": "Website composition",
       "source": "scripts/footage/candy/ (Titan One, VillageSprites and JoeRig)",
-      "sha256": "15cdb9912caaa1fcb664db0975e9d8b501a8aab3e58e12f95c1d3ecef2ea9c42",
-      "bytes": 267239
+      "sha256": "e5122e7535735918b8d4879766fb0cbff7cc6b05c23a5262cf63e4a5170562b4",
+      "bytes": 266470
     },
     {
       "path": "images/candy/sunset.webp",
