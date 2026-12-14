@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html")
-CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "orbit.css")
-JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "orbit.js", ROOT / "js" / "catalog.js", ROOT / "js" / "roads.js")
+HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html", ROOT / "friends.html", ROOT / "atlas.html")
+CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "orbit.css", ROOT / "css" / "voyage.css")
+JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "orbit.js", ROOT / "js" / "catalog.js", ROOT / "js" / "roads.js", ROOT / "js" / "voyage.js", ROOT / "js" / "friends.js", ROOT / "js" / "atlas.js")
 GA_ID = "G-3XJQL5PVS1"
 
 
@@ -345,6 +345,8 @@ def main() -> int:
             if "images/orbit/" + name not in on_disk:
                 fail(errors, f"Missing campaign artwork: {name}")
             sources += "\n" + name
+    if "images/islands/pilot-square.webp" not in on_disk or "images/islands/pilot.webp" not in on_disk:
+        fail(errors, "Missing pilot campaign artwork")
     for rel in sorted(on_disk):
         if rel in unused_ok:
             continue
@@ -375,7 +377,7 @@ def main() -> int:
                 fail(errors, f"{where}: decorative video must be started by script, not autoplay")
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
     budgets.update({"town.mp4": 4_000_000, "tailor.mp4": 4_000_000, "starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
-    budgets.update({"island.mp4": 7_000_000, "gameplay.mp4": 8_000_000, "squad.mp4": 3_500_000})
+    budgets.update({"joe-can.mp4": 5_500_000, "island.mp4": 7_000_000, "gameplay.mp4": 8_000_000, "squad.mp4": 3_500_000})
     for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
@@ -385,7 +387,7 @@ def main() -> int:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
     # Conservative upper bound for a cold homepage, including the first chart,
     # fonts and decorative backgrounds. Track each responsive image variant.
-    base = {"index.html", "css/orbit.css", "js/orbit.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
+    base = {"index.html", "css/orbit.css", "css/voyage.css", "js/voyage.js", "js/orbit.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
             "fonts/condensed.woff2", "fonts/inter.woff2", "fonts/mono.woff2",
             "images/candy/district_shuttle.webp", "images/candy/result_star_gold.webp"}
     # Omit hidden shelves, inactive milestones and lazy images well below the fold.
@@ -395,13 +397,13 @@ def main() -> int:
     visible = re.sub(r'<img class="panorama" alt="" loading="lazy".*?>', "", visible)
     base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', visible))
     movies = re.findall(r'<a href="(images/[^"]+\.mp4)" data-movie="([^"]+)"', index.split('id="game"', 1)[-1].split('</section>', 1)[0])
-    if len(movies) != 21 or any(len(set(col)) != 21 for col in zip(*movies)):
-        fail(errors, "Expected 21 distinct films and film IDs in the gallery")
+    if len(movies) != 22 or any(len(set(col)) != 22 for col in zip(*movies)):
+        fail(errors, "Expected 22 distinct films and film IDs in the gallery")
     base.update(f"images/candy/thumb{i}.webp" for i in range(18))
-    scenes = {"commander-square": 1_600_000, "commander": 1_800_000}
-    base.difference_update(f"images/orbit/{scene}.webp" for scene in scenes)
+    scenes = {"pilot-square": 1_600_000, "pilot": 1_800_000}
+    base.difference_update(f"images/islands/{scene}.webp" for scene in scenes)
     for scene, budget in scenes.items():
-        weight = sum((ROOT / rel).stat().st_size for rel in base | {f"images/orbit/{scene}.webp"})
+        weight = sum((ROOT / rel).stat().st_size for rel in base | {f"images/islands/{scene}.webp"})
         if weight > budget:
             fail(errors, f"First view with {scene} exceeds {budget:,} bytes ({weight:,})")
     if 'preload="auto"' in index or re.search(r'<video[^>]*autoplay', index):

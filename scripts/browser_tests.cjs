@@ -104,7 +104,7 @@ async function run(engine, width, height, mode) {
     }
     if (mode === 'nojs' || mode === 'layout' || mode === 'offline-fonts') {
       assert(await p.locator('.actions a').first().isVisible());
-      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 21);
+      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 22);
       return;
     }
     assert(!hits.some(([url]) => /\.(mp4|m4a|webm)$/.test(url)));
@@ -114,13 +114,14 @@ async function run(engine, width, height, mode) {
     );
     const click = async (s) => p.locator(s).first().click();
     for (const [button, scene] of [
+      ['.forward', 'commander'],
       ['.forward', 'settlement'],
       ['.forward', 'launch'],
-      ['.forward', 'commander'],
+      ['.forward', 'pilot'],
       ['.back', 'launch'],
     ]) {
       await click(button);
-      const src = await p.locator('.scene img').evaluate(async (img) => {
+      const src = await p.locator('.scene:not(.departing) img').evaluate(async (img) => {
         await img.decode();
         return img.currentSrc;
       });
@@ -148,15 +149,22 @@ async function run(engine, width, height, mode) {
     assert.equal(await p.locator('#sound').getAttribute('aria-pressed'), 'true');
     await click('#sound');
     const clips = await p.locator('.shelf a').evaluateAll((links) => links.map((link) => link.dataset.movie));
-    assert.equal(clips.length, 21);
-    assert.equal(new Set(clips).size, 21);
+    assert.equal(clips.length, 22);
+    assert.equal(new Set(clips).size, 22);
+    await click('.deck');
+    assert.match(await p.locator('.mail-index span').textContent(), /Sunset/);
+    await click('.mail-index button:last-child');
+    assert.match(await p.locator('.mail-index span').textContent(), /Orbital/);
     await click('.actions [data-movie]');
     await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
     assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
     await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'island');
     await click('#previous-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'spot');
+    await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), clips.at(-1));
+    await click('#next-film');
     await click('#next-film');
     await click('#next-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
@@ -359,10 +367,64 @@ async function run(engine, width, height, mode) {
       );
     }
     if (mode === 'normal') {
-      for (let page of ['press', 'privacy', 'playground']) {
+      for (let page of ['friends', 'atlas', 'press', 'privacy', 'playground']) {
         await p.goto(base + page + '.html', { timeout: 20000 });
         await p.waitForTimeout(350);
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+        if (['friends', 'atlas'].includes(page) && engine === 'chromium' && process.env.AXE) {
+          await p.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+          const violations = await p.evaluate(async () =>
+            (await axe.run()).violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+          );
+          assert.deepEqual(violations, []);
+        }
+        if (page === 'friends') {
+          for (const button of await p.locator('.visit-steps button').all()) {
+            await button.click();
+            await p.waitForFunction(
+              () => document.querySelector('[data-visit]:not([hidden]) img')?.naturalWidth > 0,
+            );
+          }
+          await click('[data-visit]:visible a');
+          assert(await p.locator('#zoom').isVisible());
+          await click('#zoom .close');
+          await click('.stationery button:last-child');
+          await p.fill('#greeting', 'Welcome to Second Dawn!');
+          await p.fill('#sign', 'PrivateSender');
+          const [card] = await Promise.all([p.waitForEvent('download'), click('#save-post')]);
+          const bytes = require('node:fs').readFileSync(await card.path());
+          assert.equal(card.suggestedFilename(), 'joe-town-orbital.png');
+          assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1440, 1200]);
+          assert(!hits.some(([url]) => url.includes('PrivateSender')));
+        }
+        if (page === 'atlas') {
+          assert.equal(await p.locator('.stage-index li').count(), 60);
+          for (const [i, world] of (await p.locator('.world').all()).entries()) {
+            await world.click();
+            assert.equal(await p.locator('.world-card:visible').getAttribute('id'), 'hall-' + (11 + i));
+            assert.equal(
+              await p.locator('.world-card:visible .btn').getAttribute('href'),
+              '/?hall=' + (11 + i) + '#starflight',
+            );
+          }
+          await click('.world-step button:last-child');
+          assert(await p.locator('#hall-11').isVisible());
+          await click('#hall-11 .jump-stages');
+          assert.equal(await p.locator('.stage-index li:visible').count(), 6);
+          await click('#reset-find');
+          assert.equal(await p.locator('.stage-index li:visible').count(), 60);
+          await p.fill('#search', 'Moss Pilots');
+          assert.equal(await p.locator('.stage-index li:visible').count(), 6);
+          await p.fill('#search', '73');
+          assert.equal(await p.locator('.stage-index li:visible').count(), 1);
+          await click('.stage-index li:visible a');
+          assert(await p.locator('#hall-13').isVisible());
+          await click('#hall-13 .btn');
+          await p.waitForFunction(
+            () => location.hash === '#starflight' && document.querySelector('#route')?.value === '13',
+          );
+          assert.equal(await p.locator('.atlas-link').getAttribute('href'), 'atlas.html#hall-13');
+        }
         if (page === 'playground') {
           await click('.hero [data-trailer]');
           assert(await p.evaluate(() => document.querySelector('.hero video').paused));

@@ -19,6 +19,7 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
 
 HEADER = {
     "generated": "2026-12-13",
+    "islands": "Joe Town 32.1 at e92e2bf8bca962e0bad9beb200109bdccbd6a067. Exports from the supplied Friends, Visits and Island Cards captures. See docs/ISLANDS.md.",
     "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
     "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
     "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
@@ -49,6 +50,16 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/islands/"):
+        if stem == "satellite":
+            return "Island Cards satellite", "VillageSprites/isle_satellite.png, scripts/footage/islands/media.cjs"
+        if stem == "joe-can":
+            return "15-second campaign film and poster", "Joe-Town-Joe-Can.mp4, 3D pilot and game captures. See docs/ISLANDS.md"
+        if stem.startswith("pilot") or stem == "share":
+            return "Campaign illustration", "OpenAI image generation, responsive exports in scripts/footage/islands"
+        if stem in ("maple", "creek", "directory"):
+            return "32.0 Friends and Visits", "Supplied Mac preview screenshots, scripts/footage/islands/media.cjs"
+        return "32.1 Island Cards", "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs"
     if rel.startswith("images/orbit/"):
         if stem in ("sailChick", "tideMedic", "novaRam", "riftRunner", "quasarHen"):
             return "31.2 Starflight recruit", f"VillageSprites/cosmos_{stem}.png, scripts/footage/orbit/recruits.cjs"

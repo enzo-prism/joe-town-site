@@ -1,5 +1,7 @@
 # Campaign production notes · December 13, 2026
 
+This records the 31.2 campaign. See [Island Cards](ISLANDS.md) for the current hero, social image, film count and atlas. Use the newer social image renderer for current releases.
+
 ## Gameplay
 
 The original 31.2 recording was supplied as `Joe Town - Island to Orbit.mp4` (SHA-256 `8eb4641cc4b6136b43d6f67e1cef3b9ee86b8aab1b15994bd1ffc9aec5bb9454`). The site keeps its 1280 × 800 framing in the player. The silent H.264 cut runs 23.47 seconds. The shelf crops its thumbnail to 16:9.

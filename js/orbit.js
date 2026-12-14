@@ -80,10 +80,11 @@
   document.addEventListener('visibilitychange', syncMusic);
   const routes = all('.mast nav a').map((link) => link.cloneNode(true));
   for (const [href, title, index] of [
-    ['#squad', 'Squad planner', 4],
-    ['#guide', 'Field guide', 5],
-    ['#modes-guide', 'Lantern Roads', 7],
-    ['#versions', 'Versions', 9],
+    ['#civilization', 'Civilization', 2],
+    ['#squad', 'Squad planner', 5],
+    ['#guide', 'Field guide', 6],
+    ['#modes-guide', 'Lantern Roads', 8],
+    ['#versions', 'Versions', 10],
   ]) {
     const link = document.createElement('a');
     link.href = href;
@@ -129,18 +130,64 @@
 
   // Select artwork manually. Only the chosen panorama is requested.
   const scenes = [
+    ['pilot', 'Island mail', 'A chicken pilot delivers island mail at sunset'],
     ['commander', 'Orbital command', 'A chicken commander overlooking an orbital capital'],
     ['settlement', 'First settlement', 'A lone settler looking down at a mountain village'],
     ['launch', 'First launch', 'A shuttle lifting off over the island'],
   ];
   let currentScene = 0;
+  let swipeStart;
+  const hero = $('.hero');
+  hero.addEventListener(
+    'touchstart',
+    (event) => {
+      swipeStart = event.touches.length === 1 && !event.target.closest('button,a') ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    'touchend',
+    (event) => {
+      if (!swipeStart) return;
+      const { clientX, clientY } = event.changedTouches[0];
+      const dx = clientX - swipeStart.clientX;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > 2 * Math.abs(clientY - swipeStart.clientY))
+        scene(dx < 0 ? 1 : -1);
+      swipeStart = null;
+    },
+    { passive: true },
+  );
   function scene(direction) {
     currentScene = (currentScene + direction + scenes.length) % scenes.length;
     const [slug, name, alt] = scenes[currentScene];
-    const path = 'images/orbit/' + slug;
+    const path = (slug === 'pilot' ? 'images/islands/' : 'images/orbit/') + slug;
+    const picture = $('.scene');
+    const old = motion && picture.querySelector('img').complete ? picture.cloneNode(true) : null;
+    $('.departing')?.remove();
+    if (old) {
+      old.classList.add('departing');
+      old.setAttribute('aria-hidden', 'true');
+      picture.after(old);
+    }
     $('.scene source').srcset = path + '-square.webp';
     $('.scene img').src = path + '.webp';
     $('.scene img').alt = 'Campaign art. ' + alt;
+    if (old) {
+      picture
+        .querySelector('img')
+        .decode()
+        .catch(() => {})
+        .then(() => {
+          if (!old.isConnected) return;
+          old
+            .animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 440,
+              easing: 'ease-out',
+              fill: 'forwards',
+            })
+            .finished.then(() => old.remove());
+        });
+    }
     $('.scene-label b').textContent = '0' + (currentScene + 1);
     $('.scene-label span').textContent = name;
   }
@@ -157,7 +204,7 @@
   milestones.forEach((button) => (button.onclick = () => selectHall(button)));
   selectHall(milestones[0]);
   $('.era-links').hidden = false;
-  const links = all('.mast nav a');
+  const links = all('.mast nav a[href^="#"]');
   const sections = links.map((link) => $(link.hash));
   let activeLink;
 
@@ -454,7 +501,11 @@
     const id = link.dataset.movie;
     playlist.value = id;
     const [target, label] =
-      id === 'squad' ? ['#squad', 'Draft a squad'] : related[shelves.indexOf(link.closest('.shelf'))];
+      id === 'spot'
+        ? ['friends.html', 'Explore island visits']
+        : id === 'squad'
+          ? ['#squad', 'Draft a squad']
+          : related[shelves.indexOf(link.closest('.shelf'))];
     $('#try-it').href = target;
     $('#try-it').textContent = label + ' →';
     $('#film-title').textContent = link.querySelector('strong').textContent;
@@ -776,6 +827,7 @@
     age = ages[route.selectedIndex];
     $('#log').textContent = age.story;
     const end = age.level * 6;
+    $('.atlas-link').href = 'atlas.html#hall-' + age.level;
     $('#landmark').textContent =
       'Stages ' + (end - 5) + '–' + end + ' · ' + landmarks[route.selectedIndex] + ' per rank.';
     $('.planet img').src = art('hall' + age.level + '.webp');
@@ -830,10 +882,36 @@
     if (!valid(i)) return;
     if (age.map[i] === 'O') i = age.map.indexOf('O') === i ? age.map.lastIndexOf('O') : age.map.indexOf('O');
     const prev = stars();
+    const origin = pos();
     trail.push(i);
     done = age.map[i] === 'E' && stars() === 3;
     cue(done ? 'star_fanfare' : prev < stars() ? 'tap_magic' : 'ui_click');
     draw();
+    if (motion) {
+      const target = cells[i],
+        ship = target.querySelector('img');
+      const dx = cells[origin].offsetLeft - target.offsetLeft;
+      const dy = cells[origin].offsetTop - target.offsetTop;
+      const jumped =
+        Math.abs((origin % 6) - (i % 6)) + Math.abs(Math.floor(origin / 6) - Math.floor(i / 6)) > 1;
+      ship.animate(
+        jumped
+          ? [
+              { transform: 'scale(.1) rotate(-145deg)', opacity: 0.2 },
+              { transform: 'scale(1.15)' },
+              { transform: 'none' },
+            ]
+          : [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.86)' }, { transform: 'none' }],
+        { duration: jumped ? 340 : 180, easing: 'ease-out' },
+      );
+      if (stars() > prev) {
+        const tally = $('#stars');
+        tally.animate([{ transform: 'scale(1.25)', color: '#fff' }, {}], {
+          duration: 420,
+          easing: 'ease-out',
+        });
+      }
+    }
     if (done) celebrate();
   }
   function draw() {
@@ -921,6 +999,8 @@
       celebrate();
     }
   };
+  const requestedHall = new URLSearchParams(location.search).get('hall');
+  if (ages.some((a) => String(a.level) === requestedHall)) route.value = requestedHall;
   start();
   // Lantern Roads: the first four layouts are exported from LanternMap.
   // Ports are four bits in clockwise order, starting at north.

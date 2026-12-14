@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-13",
+  "islands": "Joe Town 32.1 at e92e2bf8bca962e0bad9beb200109bdccbd6a067. Exports from the supplied Friends, Visits and Island Cards captures. See docs/ISLANDS.md.",
   "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
   "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
   "candy": "Joe Town 31.0, 3c430f95011434d3b874f495e60c406f6f6bf8f2. See docs/CANDY.md for the preview films, original site compositions and rig exports.",
@@ -871,6 +872,111 @@
       "source": "hand-written SVG",
       "sha256": "8bdc55ba7a222a021ecbf1d97d3013787ac9b391f9b5ea1b2f71d751e35a528e",
       "bytes": 4412
+    },
+    {
+      "path": "images/islands/creek.webp",
+      "kind": "32.0 Friends and Visits",
+      "source": "Supplied Mac preview screenshots, scripts/footage/islands/media.cjs",
+      "sha256": "2971adffcf7d6a6fdf4de4fae6453e923586236acc0d38dc7e888e3a3fa46892",
+      "bytes": 268096
+    },
+    {
+      "path": "images/islands/directory.webp",
+      "kind": "32.0 Friends and Visits",
+      "source": "Supplied Mac preview screenshots, scripts/footage/islands/media.cjs",
+      "sha256": "26828fce2fdf8b7ba5ac53db8c111d2e9fefee58cad619865c73d623a93dae1a",
+      "bytes": 113530
+    },
+    {
+      "path": "images/islands/joe-can.mp4",
+      "kind": "15-second campaign film and poster",
+      "source": "Joe-Town-Joe-Can.mp4, 3D pilot and game captures. See docs/ISLANDS.md",
+      "sha256": "af430d49257fdf92f5b9f02096a6162f8a7b898e29f56a0c3ab584d430a0738c",
+      "bytes": 4322443
+    },
+    {
+      "path": "images/islands/joe-can.webp",
+      "kind": "15-second campaign film and poster",
+      "source": "Joe-Town-Joe-Can.mp4, 3D pilot and game captures. See docs/ISLANDS.md",
+      "sha256": "5a065a9cf2496eb7567dc2188bc78b5163f7b4c3f37b68bc5ada73b6420a554e",
+      "bytes": 21482
+    },
+    {
+      "path": "images/islands/maple.webp",
+      "kind": "32.0 Friends and Visits",
+      "source": "Supplied Mac preview screenshots, scripts/footage/islands/media.cjs",
+      "sha256": "66240489ac5a6d8967a77c8af02151d97ef189948599e3d32435401a5bc4ef93",
+      "bytes": 292658
+    },
+    {
+      "path": "images/islands/messages.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "9ae3c934fdbeaaa237f00a3a38ece53589ef41924945566e1b3c9b4e1d1d02f8",
+      "bytes": 45704
+    },
+    {
+      "path": "images/islands/morning.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "118276e0e99ed9e8eb6f430d89f119118668ce41f569024511b2de12db1bcf61",
+      "bytes": 44418
+    },
+    {
+      "path": "images/islands/open.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "1f855068095d94c99fbb2c44462b089da459ab4f3e0d73133ff357a9eef8089d",
+      "bytes": 53862
+    },
+    {
+      "path": "images/islands/orbital.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "4d47c24115e8efe1515b2b80ba48b8c66e30181283d80560a91f149bf319aa52",
+      "bytes": 45472
+    },
+    {
+      "path": "images/islands/pilot-square.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, responsive exports in scripts/footage/islands",
+      "sha256": "be4d9406453e4f5b97ab086c08dd570fb9be614bef6465e34ebb66eb9a203c4d",
+      "bytes": 168526
+    },
+    {
+      "path": "images/islands/pilot.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, responsive exports in scripts/footage/islands",
+      "sha256": "2b4fddd8ce250e0da97e56d75047192e82bf24ed8213408ea3e50311c8a994ef",
+      "bytes": 278896
+    },
+    {
+      "path": "images/islands/return.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "fc4ab019cfa2fdd1ce08b82f29e0517df0574ebe86691f3d2318de219bca86a2",
+      "bytes": 179406
+    },
+    {
+      "path": "images/islands/satellite.webp",
+      "kind": "Island Cards satellite",
+      "source": "VillageSprites/isle_satellite.png, scripts/footage/islands/media.cjs",
+      "sha256": "330509b3ce22e7d2ab7200f3a4a2766d0088786e56b6b10c9cbf9f63b07aefbd",
+      "bytes": 5346
+    },
+    {
+      "path": "images/islands/share.jpg",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, responsive exports in scripts/footage/islands",
+      "sha256": "5323ee56e104ce3dff868d7a6f6d84bfa66a9a05f5447ddb0aa823cfe892c40c",
+      "bytes": 250754
+    },
+    {
+      "path": "images/islands/sunset.webp",
+      "kind": "32.1 Island Cards",
+      "source": "Supplied iPhone captures and in-game card exports, scripts/footage/islands/media.cjs",
+      "sha256": "acab02e634b8b420ab6ce1d87f9f1c982a40448d6652973ae4bcd40f71250f06",
+      "bytes": 46672
     },
     {
       "path": "images/orbit/commander-square.webp",

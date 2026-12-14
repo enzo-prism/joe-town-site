@@ -10,7 +10,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "press.html", "llms.txt")
+PAGES = ("index.html", "press.html", "atlas.html", "friends.html", "llms.txt")
 MARK = re.compile(r"<!--rel:([a-z-]+)-->(.*?)<!--/rel-->", re.S)
 PLATFORMS = {"ios": "iPhone and iPad", "mac": "Mac"}
 
@@ -31,10 +31,14 @@ def copy(data):
         return "in testing"
 
     facts = " · ".join(f"{label} {data[platform]}" for platform, label in PLATFORMS.items()) + "."
+    pending = {}
     for p, version in data.get("review", {}).items():
         if key(version) <= key(data[p]):
             raise ValueError("Remove completed review entries")
-        facts += f" Version {version} for {PLATFORMS[p]} is awaiting Apple’s approval."
+        pending.setdefault(version, []).append(p)
+    for version, targets in pending.items():
+        devices = "all three devices" if len(targets) == 2 else PLATFORMS[targets[0]]
+        facts += f" Version {version} for {devices} is awaiting Apple’s approval."
     testing = data.get("testing")
     if testing and key(testing) > max(key(data[p]) for p in PLATFORMS):
         facts += f" Version {testing} is in testing."
@@ -42,7 +46,8 @@ def copy(data):
     wardrobe = (f'Picnics are {available("23.0")}. '
                 f'The candy village is {available("30.0")}. The Tailor and its 18 outfits are {available("31.0")}.')
     label = "31.2 preview" if available("31.2") == "in testing" else "Joe Town 31.2"
-    return {"art": label, "versions": facts, "flight": flight, "wardrobe": wardrobe,
+    cards = "32.1 preview" if available("32.1") == "in testing" else "Joe Town 32.1"
+    return {"cards": cards, "friends": "Island Cards (32.1) are " + available("32.1") + ".", "art": label, "versions": facts, "flight": flight, "wardrobe": wardrobe,
             "preview": "Joe Town 31.2 is " + available("31.2") + "."}
 
 

@@ -10,15 +10,17 @@ Enzo asked for a tougher strategy identity on December 13, 2026. The blocky floc
 
 - Use the geometric crest and weathered wordmark in `images/orbit`. Use Barlow Condensed for navigation and headings, Inter for reading and IBM Plex Mono for costs, stages and version labels. All three fonts are self-hosted with OFL licenses.
 - The background is near black #090c10. Reserve flight orange #ff702c for controls, the active selection and short labels. A cut corner marks primary actions.
-- The hero has a manual three-scene gallery. The commander, first settlement and launch are campaign illustrations. The Gameplay shelf begins with real footage. Use the press kit to keep the two asset types identifiable.
+- The hero has four campaign illustrations. Island Mail leads into the commander, first settlement and launch. Use arrows and horizontal swipes, leaving vertical scrolling to the browser. The Gameplay shelf separates the Joe Can campaign spot from game recordings. Use the press kit to keep the two asset types identifiable.
 - Portrait phones get a dedicated crop, a dark gradient behind the title, separate touch targets and a full-width gallery control. Short landscape screens use the panorama. Keep header, artwork and actions clear of one another at 320 px, tablet widths, the desktop menu breakpoint and wide desktop.
 - Use native links for store, MP4 and full-screen capture destinations. The enhanced player adds an optional queue, direct clip selection and a link into a related activity. Audio starts off. Pause background music while playing a film and when the page is hidden.
-- Preserve the archived Playground scenes and old section links. Its navigation, entry screen and footer carry the new identity. Current site development lives in `css/orbit.css` and `js/orbit.js`.
+- Preserve the archived Playground scenes and old section links. Its navigation, entry screen and footer carry the new identity. The homepage uses orbit.css and orbit.js. The new pages share voyage.css and voyage.js with the homepage. Respect the saved motion preference and reduced motion. Keep content visible before animation starts.
 
 ## Gameplay contract
 
-The reference is [Joe Town 31.2](https://github.com/enzo-prism/joe-town/tree/5235c80c76ca71004f2f9cf66239fa983b8f6063). On December 13, 2026, Apple showed iPhone and iPad 16.4 and Mac 24.0 for sale. The 31.2 builds were internal, 137 for iOS and 138 for macOS. Check release.json against Apple before updating availability. Preserve capture versions on individual recordings.
+The reference is [Joe Town 32.1](https://github.com/enzo-prism/joe-town/tree/e92e2bf8bca962e0bad9beb200109bdccbd6a067). On December 13, 2026, Apple showed iPhone and iPad 16.4 and Mac 24.0 for sale. Both platforms had 31.2 awaiting review and 32.1 in internal testing (iOS build 141 and macOS build 142). Check release.json against Apple before updating availability. Preserve capture versions on individual recordings.
 
+- Use a real capture for each step of an island visit. The invitation holds a snapshot. Distinguish visiting from friendly raids and from the website's postcard maker. The browser renders a souvenir PNG without access to game saves or invite data.
+- The atlas links each cluster of six stages to its Hall's puzzle. Use a planet's number and name alongside color. Keep the static directory and ordinary links available without JavaScript.
 - Show one example per decision. The campaign milestones visit Halls 1, 7, 11 and 20. A squad raid and the World Egg show why the landmark matters.
 - Starflight uses the ten chart maps from GameCore. Each new star reduces the corresponding Hall's future build time by 20%. A browser session can try all maps in any order. Its scores never affect the game.
 - The squad planner counts **only bonus spaces** from World Egg ranks 1–3. The limit is 16 times the rank, from VillageEngine.swift. The five recruits use 5, 9, 16, 8 and 23 spaces, from VillageModels.swift, property housingSpace. Lowering rank preserves the draft and flags an overage. It makes no prediction about winning a raid.
@@ -27,4 +29,4 @@ The reference is [Joe Town 31.2](https://github.com/enzo-prism/joe-town/tree/523
 
 ## Media
 
-The [campaign production notes](docs/ORBIT.md) cover the artwork, new footage and tests. [Candy Village](docs/CANDY.md) records the earlier capture and rig pipeline. [Sunrise](docs/SUNRISE.md) covers the Mac captures. Regenerate the asset manifest after changing a shipped image, movie or audio file.
+[Island Cards](docs/ISLANDS.md) covers the new chapter, atlas export and artwork. [Orbit](docs/ORBIT.md) records the original campaign. [Candy Village](docs/CANDY.md) records the earlier capture and rig pipeline. [Sunrise](docs/SUNRISE.md) covers the Mac captures. Regenerate the asset manifest after changing a shipped image, movie or audio file.
