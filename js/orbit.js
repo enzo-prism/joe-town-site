@@ -80,6 +80,7 @@
   document.addEventListener('visibilitychange', syncMusic);
   const routes = all('.mast nav a').map((link) => link.cloneNode(true));
   for (const [href, title, index] of [
+    ['#starflight', 'Starflight', 4],
     ['#civilization', 'Civilization', 2],
     ['#squad', 'Squad planner', 5],
     ['#guide', 'Field guide', 6],
@@ -130,6 +131,7 @@
 
   // Select artwork manually. Only the chosen panorama is requested.
   const scenes = [
+    ['admiral', 'Sky Fleet', 'A chicken admiral looks out over airships and a floating fortress'],
     ['pilot', 'Island mail', 'A chicken pilot delivers island mail at sunset'],
     ['commander', 'Orbital command', 'A chicken commander overlooking an orbital capital'],
     ['settlement', 'First settlement', 'A lone settler looking down at a mountain village'],
@@ -160,7 +162,8 @@
   function scene(direction) {
     currentScene = (currentScene + direction + scenes.length) % scenes.length;
     const [slug, name, alt] = scenes[currentScene];
-    const path = (slug === 'pilot' ? 'images/islands/' : 'images/orbit/') + slug;
+    const path =
+      (slug === 'admiral' ? 'images/fleet/' : slug === 'pilot' ? 'images/islands/' : 'images/orbit/') + slug;
     const picture = $('.scene');
     const old = motion && picture.querySelector('img').complete ? picture.cloneNode(true) : null;
     $('.departing')?.remove();
@@ -501,11 +504,17 @@
     const id = link.dataset.movie;
     playlist.value = id;
     const [target, label] =
-      id === 'spot'
-        ? ['friends.html', 'Explore island visits']
-        : id === 'squad'
-          ? ['#squad', 'Draft a squad']
-          : related[shelves.indexOf(link.closest('.shelf'))];
+      id === 'fox'
+        ? ['fleet.html#stage-6', 'Scout the Fox King']
+        : id === 'wars'
+          ? ['fleet.html#wars', 'Try the war board']
+          : ['snow', 'express'].includes(id)
+            ? ['village.html', 'Visit the winter village']
+            : id === 'spot'
+              ? ['friends.html', 'Explore island visits']
+              : id === 'squad'
+                ? ['#squad', 'Draft a squad']
+                : related[shelves.indexOf(link.closest('.shelf'))];
     $('#try-it').href = target;
     $('#try-it').textContent = label + ' →';
     $('#film-title').textContent = link.querySelector('strong').textContent;
@@ -578,7 +587,7 @@
     if (!angle) return stop(model);
     sheet(model, 'turn' + current, (img) => paint(model, img, angle));
   }
-  function choose(i) {
+  function choose(i, silent = false) {
     current = i;
     rotate(0);
     const look = looks[i];
@@ -586,19 +595,26 @@
     $('#model img').alt = 'Joe in ' + look.name;
     $('.backdrop').src = art(look.stage + '.webp');
     $('#look').textContent = look.name;
-    $('#number').textContent = String(i + 1).padStart(2, '0') + ' / 18';
-    all('#rack button').forEach((button, j) => press(button, i === j));
+    $('#number').textContent = String(i + 1).padStart(2, '0') + ' / ' + looks.length;
+    const group = (n) => (n < 18 ? 2 : n < 26 ? 0 : 1);
+    all('.collections button').forEach((button, j) => press(button, j === group(i)));
+    all('#rack button').forEach((button, j) => {
+      button.hidden = group(i) !== group(j);
+      if (!button.hidden && !button.firstChild) {
+        const img = new Image(145, 145);
+        img.loading = 'lazy';
+        img.alt = button.title;
+        img.src = art('thumb' + j + '.webp');
+        button.append(img);
+      }
+      press(button, i === j);
+    });
     $('#saved').textContent = '';
-    cue('tap_magic');
+    if (!silent) cue('tap_magic');
   }
   looks.forEach(({ name }, i) => {
-    const button = document.createElement('button'),
-      img = new Image(145, 145);
+    const button = document.createElement('button');
     button.title = name;
-    img.loading = 'lazy';
-    img.alt = name;
-    img.src = art('thumb' + i + '.webp');
-    button.append(img);
     button.onclick = () => {
       choose(i);
       track('flock_costume', { costume: name });
@@ -606,6 +622,9 @@
     press(button, !i);
     $('#rack').append(button);
   });
+  $('.collections').hidden = false;
+  all('.collections button').forEach((button, j) => (button.onclick = () => choose([18, 26, 0][j])));
+  choose(18, true);
   $('.prev').onclick = () => rotate(angle - 1);
   $('.next').onclick = () => rotate(angle + 1);
   model.onkeydown = (e) => {

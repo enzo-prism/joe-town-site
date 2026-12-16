@@ -7,6 +7,7 @@ scripts/validate_site.py fails when a shipped file is missing from the record or
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 from pathlib import Path
 
@@ -18,7 +19,9 @@ COMMIT = ("97f7f81 (main; Joe Town 20.0, TestFlight builds 95 iOS / 96 macOS, bu
           "captured at 6d8501d, and the trailer and social card were cut from masters captured at 803d992 (Joe Town 16.0).")
 
 HEADER = {
-    "generated": "2026-12-13",
+    "generated": "2026-12-15",
+    "sunlit": "Joe Town 33.0 at a75edf2c1b4de05f7398836a8490dd139e6038f0. See docs/FLEET.md.",
+    "fleet": "Joe Town 32.6 at 9576f0983fcf58cad9af2c35ad30031050d9bf2c. See docs/FLEET.md for the supplied captures, artwork and renderer.",
     "islands": "Joe Town 32.1 at e92e2bf8bca962e0bad9beb200109bdccbd6a067. Exports from the supplied Friends, Visits and Island Cards captures. See docs/ISLANDS.md.",
     "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
     "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
@@ -50,6 +53,16 @@ HEADER = {
 def kind(rel: str) -> tuple[str, str]:
     name = rel.rsplit("/", 1)[-1]
     stem = name.split(".")[0]
+    if rel.startswith("images/fleet/"):
+        if stem.startswith("sun-") or stem == "flutter":
+            return "Sunlit Village 33.0", "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh"
+        if stem.startswith("admiral") or stem == "share":
+            return "Campaign illustration", "OpenAI image generation, scripts/footage/fleet/assets.cjs and card.cjs"
+        if stem in ("fox", "wars", "express", "meet", "snow", "carol"):
+            return "Gameplay clip and poster", "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh"
+        if stem.startswith("fleet") or stem in ("gold", "corn", "relic"):
+            return "Game art", "32.6 VillageSprites, scripts/footage/fleet/assets.cjs"
+        return "Village and battle preview", "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs"
     if rel.startswith("images/islands/"):
         if stem == "satellite":
             return "Island Cards satellite", "VillageSprites/isle_satellite.png, scripts/footage/islands/media.cjs"
@@ -74,7 +87,7 @@ def kind(rel: str) -> tuple[str, str]:
         if stem.endswith("-small"):
             return "31.1 game UI thumbnail", "scripts/footage/tour/assets.cjs from " + stem[:-6] + ".png"
         if stem == "gameplay":
-            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.2, campaign end card and village-peace-excerpt."
+            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 33.0, campaign end card and village-peace-excerpt."
         if stem in {"lamp", "hills", "tree", "flowers"}:
             return "Lantern Roads art", "31.1 game resources. See docs/CANDY.md"
         if stem in {"peck", "watch", "legends", "joe", "raising", "nests", "friends", "lucky"}:
@@ -83,6 +96,12 @@ def kind(rel: str) -> tuple[str, str]:
             return "film poster", f"{stem}.mp4. See scripts/footage/tour/encode.sh"
         return "31.1 in-engine QA footage", "scripts/footage/tour/shoot.sh and encode.sh"
     if rel.startswith("images/candy/"):
+        if re.fullmatch(r"hall1[1-9]|hall20", stem):
+            return "Sunlit Village 33.0", "VillageSprites/cosmos_" + stem + ".png"
+        if re.fullmatch(r"(?:look|turn|thumb)[0-9]+", stem):
+            return "JoeRig 33.0", "scripts/footage/fleet/portraits.sh and assets.cjs"
+        if stem in ("autumn", "laurel"):
+            return "Wardrobe backdrop", "32.6 VillageSprites, scripts/footage/fleet/assets.cjs"
         if stem.startswith(("hello", "look", "turn", "thumb", "lead", "badge")):
             return "JoeRig 31.0", "scripts/footage/candy/Cast.swift and export.cjs"
         if stem in {"town", "tailor", "village", "fitting"}:

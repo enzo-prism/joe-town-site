@@ -2,17 +2,19 @@
 
 > Joe Town is a base-building strategy game by Design Prism. Build a chicken village, train the flock, plan raids and grow into a spacefaring town.
 
-- <!--rel:versions-->iPhone and iPad 16.4 · Mac 24.0. Version 31.2 for all three devices is awaiting Apple’s approval. Version 32.1 is in testing.<!--/rel-->
+- <!--rel:versions-->iPhone and iPad 16.4 · Mac 31.2. Version 32.1 for all three devices is awaiting Apple’s approval. Version 32.6 is in testing.<!--/rel-->
 - <!--rel:flight-->Starflight is on Mac. It expands the campaign from 60 to 120 stages across 20 Hall levels.<!--/rel-->
 - One $9.99 purchase in the US covers iPhone, iPad and Mac. No ads or in-app purchases. Prices vary by region.
 - Requires iOS 17, iPadOS 17 or macOS 14 or later. Core play works offline. No game account or gameplay tracking. Game Center is optional.
 - Each device keeps a local town. Transfer .joetown files manually between compatible versions. There is no automatic sync.
-- <!--rel:wardrobe-->Picnics are on Mac. The candy village is in testing. The Tailor and its 18 outfits are in testing.<!--/rel-->
+- <!--rel:wardrobe-->Picnics, the candy village and the original 18 Tailor looks are on Mac. The full collection of 42 is in testing.<!--/rel-->
 - The website includes artwork and gameplay previews from newer builds. See the platform summary before describing a feature as released.
 
 ## Pages
 
-- [Joe Town](https://gojoetown.com/) — 22 films and gameplay previews, four campaign milestones, a World Egg squad planner, an eight-part field guide, an 18-look fitting room, ten playable Starflight routes and four Lantern Roads puzzles.
+- [Joe Town](https://gojoetown.com/) — 29 films and gameplay previews, four campaign milestones, a World Egg squad planner, an eight-part field guide, a 42-look fitting room, ten playable Starflight routes and four Lantern Roads puzzles.
+- [Sky Fleet](https://gojoetown.com/fleet.html) — preview 120 forts, 20 bosses and the Flock Wars scoring rules in 32.6.
+- [Village](https://gojoetown.com/village.html) — preview the 33.0 Sunlit Village and Christmas Express, estimate land costs, and see how Golden Egg rewards work.
 - [Friends and visits](https://gojoetown.com/friends.html) — illustrated invitations, the 32.1 walkthrough and a browser postcard maker. Only in-game invitations carry town snapshots.
 - [Star atlas](https://gojoetown.com/atlas.html) — all ten Starflight worlds, a searchable index of stages 61–120 and links to play each route.
 - [Playground](https://gojoetown.com/playground.html) — interactive scenes from versions 16.4 through 20.

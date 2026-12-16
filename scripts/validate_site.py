@@ -14,9 +14,9 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html", ROOT / "friends.html", ROOT / "atlas.html")
-CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "orbit.css", ROOT / "css" / "voyage.css")
-JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "orbit.js", ROOT / "js" / "catalog.js", ROOT / "js" / "roads.js", ROOT / "js" / "voyage.js", ROOT / "js" / "friends.js", ROOT / "js" / "atlas.js")
+HTML_FILES = (ROOT / "index.html", ROOT / "privacy.html", ROOT / "press.html", ROOT / "playground.html", ROOT / "friends.html", ROOT / "atlas.html", ROOT / "village.html", ROOT / "fleet.html")
+CSS_FILES = (ROOT / "css" / "style.css", ROOT / "css" / "orbit.css", ROOT / "css" / "voyage.css", ROOT / "css" / "fleet.css")
+JS_FILES = (ROOT / "js" / "main.js", ROOT / "js" / "orbit.js", ROOT / "js" / "catalog.js", ROOT / "js" / "roads.js", ROOT / "js" / "voyage.js", ROOT / "js" / "friends.js", ROOT / "js" / "atlas.js", ROOT / "js" / "fleet.js", ROOT / "js" / "village.js", ROOT / "js" / "campaign.js")
 GA_ID = "G-3XJQL5PVS1"
 
 
@@ -332,13 +332,27 @@ def main() -> int:
         fail(errors, f"{extra}: shipped file has no provenance record (run scripts/provenance.py)")
     sources = "\n".join(p.read_text(encoding="utf-8") for p in (*HTML_FILES, *CSS_FILES, *JS_FILES))
     unused_ok = {"images/icon.png", "images/icon-512.png", "images/favicon-16.png"}
-    for prefix, levels in (("hall", range(11,21)), ("hello", range(3)), ("look", range(18)),
-                           ("thumb", range(18)), ("turn", range(18))):
+    for prefix, levels in (("hall", range(11,21)), ("hello", range(3)), ("look", range(42)),
+                           ("thumb", range(42)), ("turn", range(42))):
         for n in levels:
             name = f"{prefix}{n}.webp"
             if "images/candy/" + name not in on_disk:
                 fail(errors, f"Missing interactive frame sheet or Hall: {name}")
             sources += "\n" + name
+    for n in range(1, 26):
+        name = f"fleet{n}.webp"
+        if "images/fleet/" + name not in on_disk:
+            fail(errors, f"Missing encounter strip {n}")
+        sources += "\n" + name
+    raw = (ROOT / "js/campaign.js").read_text()
+    chapters = json.loads(raw.split(" = ", 1)[1].strip().rstrip(";"))
+    if len(chapters) != 20 or any(len(c["forts"]) != 6 for c in chapters):
+        fail(errors, "Expected twenty chapters with six forts each")
+    ids_in_order = [f["id"] for c in chapters for f in c["forts"]]
+    index_ids = re.findall(r'href="#stage-(\d+)"', (ROOT / "fleet.html").read_text())
+    if ids_in_order != list(range(1, 121)) or list(map(int, index_ids)) != ids_in_order:
+        fail(errors, "Refresh the campaign directory from GameCore")
+    sources += "\npilot-square.webp\nautumn.webp\nlaurel.webp"
     for scene in ("commander", "launch", "settlement"):
         for variant in ("", "-square"):
             name = f"{scene}{variant}.webp"
@@ -378,6 +392,7 @@ def main() -> int:
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
     budgets.update({"town.mp4": 4_000_000, "tailor.mp4": 4_000_000, "starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
     budgets.update({"joe-can.mp4": 5_500_000, "island.mp4": 7_000_000, "gameplay.mp4": 8_000_000, "squad.mp4": 3_500_000})
+    budgets.update({"fox.mp4": 6_000_000, "wars.mp4": 2_500_000, "express.mp4": 3_100_000})
     for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
@@ -387,7 +402,7 @@ def main() -> int:
             fail(errors, f"{clip.relative_to(ROOT)}: {clip.stat().st_size:,} bytes exceeds the {limit:,} byte budget")
     # Conservative upper bound for a cold homepage, including the first chart,
     # fonts and decorative backgrounds. Track each responsive image variant.
-    base = {"index.html", "css/orbit.css", "css/voyage.css", "js/voyage.js", "js/orbit.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
+    base = {"index.html", "css/orbit.css", "css/voyage.css", "css/fleet.css", "images/fleet/fox-king.webp", "js/voyage.js", "js/orbit.js", "js/catalog.js", "js/roads.js", "images/icons.svg",
             "fonts/condensed.woff2", "fonts/inter.woff2", "fonts/mono.woff2",
             "images/candy/district_shuttle.webp", "images/candy/result_star_gold.webp"}
     # Omit hidden shelves, inactive milestones and lazy images well below the fold.
@@ -397,13 +412,14 @@ def main() -> int:
     visible = re.sub(r'<img class="panorama" alt="" loading="lazy".*?>', "", visible)
     base.update(re.findall(r'(?:src|srcset)="(images/[^"]+)"', visible))
     movies = re.findall(r'<a href="(images/[^"]+\.mp4)" data-movie="([^"]+)"', index.split('id="game"', 1)[-1].split('</section>', 1)[0])
-    if len(movies) != 22 or any(len(set(col)) != 22 for col in zip(*movies)):
-        fail(errors, "Expected 22 distinct films and film IDs in the gallery")
-    base.update(f"images/candy/thumb{i}.webp" for i in range(18))
-    scenes = {"pilot-square": 1_600_000, "pilot": 1_800_000}
-    base.difference_update(f"images/islands/{scene}.webp" for scene in scenes)
+    if len(movies) != 29 or any(len(set(col)) != 29 for col in zip(*movies)):
+        fail(errors, "Expected 29 distinct films and film IDs in the gallery")
+    # Only the eight Christmas buttons receive a thumbnail URL at startup.
+    base.update(f"images/candy/thumb{i}.webp" for i in range(18,26))
+    scenes = {"admiral-square": 1_600_000, "admiral": 1_800_000}
+    base.difference_update(f"images/fleet/{scene}.webp" for scene in scenes)
     for scene, budget in scenes.items():
-        weight = sum((ROOT / rel).stat().st_size for rel in base | {f"images/islands/{scene}.webp"})
+        weight = sum((ROOT / rel).stat().st_size for rel in base | {f"images/fleet/{scene}.webp"})
         if weight > budget:
             fail(errors, f"First view with {scene} exceeds {budget:,} bytes ({weight:,})")
     if 'preload="auto"' in index or re.search(r'<video[^>]*autoplay', index):

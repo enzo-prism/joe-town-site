@@ -1,4 +1,4 @@
-// From Joe Town 31.0, TailorShelf and Starflight. See scripts/footage/candy/export.cjs.
+// Joe Town 33.0. See scripts/footage/fleet/assets.cjs for the Tailor and candy/export.cjs for Starflight.
 window.catalog = {
   "looks": [
     {
@@ -71,6 +71,102 @@ window.catalog = {
     },
     {
       "name": "Star Captain",
+      "stage": "night"
+    },
+    {
+      "name": "North Pole",
+      "stage": "barn"
+    },
+    {
+      "name": "Toy Workshop",
+      "stage": "meadow"
+    },
+    {
+      "name": "Reindeer Run",
+      "stage": "barn"
+    },
+    {
+      "name": "Cookie Swap",
+      "stage": "barn"
+    },
+    {
+      "name": "Tree Lighting",
+      "stage": "meadow"
+    },
+    {
+      "name": "Sugar Plum",
+      "stage": "velvet"
+    },
+    {
+      "name": "Snow Patrol",
+      "stage": "barn"
+    },
+    {
+      "name": "Silent Night",
+      "stage": "night"
+    },
+    {
+      "name": "Bunny Hop",
+      "stage": "meadow"
+    },
+    {
+      "name": "Kitten Club",
+      "stage": "barn"
+    },
+    {
+      "name": "Toadstool",
+      "stage": "autumn"
+    },
+    {
+      "name": "Bamboo Break",
+      "stage": "meadow"
+    },
+    {
+      "name": "Ocean Rescue",
+      "stage": "ocean"
+    },
+    {
+      "name": "Royal Delivery",
+      "stage": "barn"
+    },
+    {
+      "name": "Arcade Night",
+      "stage": "sunset"
+    },
+    {
+      "name": "Honey Harvest",
+      "stage": "meadow"
+    },
+    {
+      "name": "Little Genius",
+      "stage": "barn"
+    },
+    {
+      "name": "Stargazer",
+      "stage": "night"
+    },
+    {
+      "name": "Firefly Ball",
+      "stage": "laurel"
+    },
+    {
+      "name": "Cherry Float",
+      "stage": "barn"
+    },
+    {
+      "name": "Tea Party",
+      "stage": "meadow"
+    },
+    {
+      "name": "Lucky Strike",
+      "stage": "sunset"
+    },
+    {
+      "name": "Midnight Show",
+      "stage": "velvet"
+    },
+    {
+      "name": "Solar Flare",
       "stage": "night"
     }
   ],

@@ -1,5 +1,7 @@
 # Island Mail · December 13, 2026
 
+Historical notes for 32.1. See [Sky Fleet](FLEET.md) for the current campaign, trailer and social image.
+
 [Joe Town 32.1](https://github.com/enzo-prism/joe-town/tree/e92e2bf8bca962e0bad9beb200109bdccbd6a067) adds illustrated Island Cards to the Friends and Visits feature from 32.0. The homepage introduces the cards. Friends explains how to exchange snapshots and shows visits to Cherry Creek and Maple Landing. The website makes a 1440 × 1200 keepsake from a greeting and signature in a local canvas. Only an invitation made in the game can open a town.
 
 The atlas reads the ten StarAge entries in GameCore and joins them to the landmark table in docs/STARFLIGHT_24_0.md. Regenerate the three marked sections when this data changes. World selection uses `atlas.html#hall-13` and the corresponding puzzle uses `/?hall=13#starflight`. The stage index also works as a static directory.

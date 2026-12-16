@@ -1,5 +1,7 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-15",
+  "sunlit": "Joe Town 33.0 at a75edf2c1b4de05f7398836a8490dd139e6038f0. See docs/FLEET.md.",
+  "fleet": "Joe Town 32.6 at 9576f0983fcf58cad9af2c35ad30031050d9bf2c. See docs/FLEET.md for the supplied captures, artwork and renderer.",
   "islands": "Joe Town 32.1 at e92e2bf8bca962e0bad9beb200109bdccbd6a067. Exports from the supplied Friends, Visits and Island Cards captures. See docs/ISLANDS.md.",
   "orbit": "Joe Town 31.2, 5235c80c76ca71004f2f9cf66239fa983b8f6063. See DESIGN.md for campaign illustration and in-game footage credits.",
   "tour": "Joe Town 31.1, 6522e27e649b23d3c62bd2d6321766014aaa8f2. See docs/CANDY.md for the offscreen QA capture, title overlays, game UI and Lantern Roads.",
@@ -202,6 +204,13 @@
       "bytes": 55380
     },
     {
+      "path": "images/candy/autumn.webp",
+      "kind": "Wardrobe backdrop",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "e66921b64131c2d7cd9136322f1e4d76d655a66093053cde4ab1a8f6fdf5a526",
+      "bytes": 31772
+    },
+    {
       "path": "images/candy/badge.webp",
       "kind": "JoeRig 31.0",
       "source": "scripts/footage/candy/Cast.swift and export.cjs",
@@ -252,73 +261,73 @@
     },
     {
       "path": "images/candy/hall11.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall11.png",
-      "sha256": "041fc09752b3828580d3d9bdcdf55a76af2071cb3967d7d7a46b94098c902214",
-      "bytes": 53216
+      "sha256": "19d6ccb1d4046502fa42aa790387a92a85b19f4395b081089a90a68ea116a608",
+      "bytes": 54158
     },
     {
       "path": "images/candy/hall12.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall12.png",
-      "sha256": "8b6204cba0ea8d4ec653bfd3cee368e0a9c1844f87919db330b9e677fa633d1e",
-      "bytes": 50394
+      "sha256": "9e51b9a5b1f32520f529885a3dbbf9210fde80715a8606aa002934f1aa7aca9c",
+      "bytes": 50878
     },
     {
       "path": "images/candy/hall13.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall13.png",
-      "sha256": "46142f7c5cbcfb359f204dbafa60ee361e78715c829b07e97625dc49483a1e2f",
-      "bytes": 45068
+      "sha256": "cef233df3627b05e7b262641725b190dc05d419c14a93c1687299a228662be8e",
+      "bytes": 45792
     },
     {
       "path": "images/candy/hall14.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall14.png",
-      "sha256": "6d19afd919472005c191780e57ae9827a8600fa0bba7ae8142f627890b6bcacc",
-      "bytes": 55296
+      "sha256": "11a5c3360f95af5dcfc42b9e7d986446275f7b6b9428c182d16d333be51e9d99",
+      "bytes": 56586
     },
     {
       "path": "images/candy/hall15.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall15.png",
-      "sha256": "b946db89f4d5553ceed09811a7d9ae60119d81675db9610a3add23ecfd1ec1f9",
-      "bytes": 55854
+      "sha256": "9915dc540b21d0b272f5ce3b47ec8efdd39695b50eef9f2d2c7daa741f51df97",
+      "bytes": 57692
     },
     {
       "path": "images/candy/hall16.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall16.png",
-      "sha256": "0cc43443903bb49992a0702b4b9ee8fee252c6f1dcdc071d480ce8049e03048c",
-      "bytes": 56322
+      "sha256": "f34d5139dc0d4f5e7c77787d842a1326e90a3ea73b879dd3931185decba7071d",
+      "bytes": 57862
     },
     {
       "path": "images/candy/hall17.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall17.png",
-      "sha256": "4ab84b22bb0e29ac7fcfa14337f3210839567d654ff90da5850625718306a2f3",
-      "bytes": 66748
+      "sha256": "e6358147220559296ac18341645f21871b8fba8eda2944bd5395a61375f81161",
+      "bytes": 67792
     },
     {
       "path": "images/candy/hall18.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall18.png",
-      "sha256": "317e46b598083d5294f11b19744f00ba877bc2f54a176f516c56d76c75fa876e",
-      "bytes": 45142
+      "sha256": "9502903035ffdf5b0d2186e4d72170c02b4c5bd2c21c6dbc16649d8a8d3d2283",
+      "bytes": 46566
     },
     {
       "path": "images/candy/hall19.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall19.png",
-      "sha256": "b5030b4e95a0de49beb442d1cb919d061749bd724e9f8f1dae3b2e678f969125",
-      "bytes": 61688
+      "sha256": "64dfb1b2c3baeebbed0c8214d91058c726afd4e0687ae4a39b7ab24448ebfeb7",
+      "bytes": 63176
     },
     {
       "path": "images/candy/hall20.webp",
-      "kind": "game-sprite 31.0",
+      "kind": "Sunlit Village 33.0",
       "source": "VillageSprites/cosmos_hall20.png",
-      "sha256": "97e5512d3b94538863278b4b7fd58e82135d308fea0768ebbec38d8c9d618491",
-      "bytes": 57208
+      "sha256": "f73d47b2d05c7090bfde7d9cf452474dd1008c25643a53debe5b2e8c21fd03f7",
+      "bytes": 57910
     },
     {
       "path": "images/candy/hello0.webp",
@@ -347,6 +356,13 @@
       "source": "scripts/footage/candy/Cast.swift and export.cjs",
       "sha256": "48088a3d871957231fe34e033ab3b28c784dcc0b7feeda22dada1e457c8c9a1c",
       "bytes": 295400
+    },
+    {
+      "path": "images/candy/laurel.webp",
+      "kind": "Wardrobe backdrop",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "a0a0b677ad857ef6c2a5646b4101dcab7298d26a7f77aa0bc624158a5d4be7ec",
+      "bytes": 28362
     },
     {
       "path": "images/candy/lead0.webp",
@@ -378,129 +394,297 @@
     },
     {
       "path": "images/candy/look0.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "a2a13c4e01e7fbd889983ecb44863b7142daf61dabb3c89f336fa2cb82fd0479",
-      "bytes": 34062
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "81ac1fcbcb4293f0f9fb8598a56e6e2771ae5f0851d201d5f3f67903f21bdb30",
+      "bytes": 36908
     },
     {
       "path": "images/candy/look1.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "2023fb6d2e50d35f7280a0b92fc5934d041441505c0f3e2b57e4d209c59abaa3",
-      "bytes": 31984
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3f523abc7b514a3d5b22ff1a100aac0dd80e3494bacd90c9d1511d27f983a30d",
+      "bytes": 35182
     },
     {
       "path": "images/candy/look10.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "671b87be2be8e9b8a945250708531ee0f3736d37bf18b94939903682248cc066",
-      "bytes": 27184
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f5ceb75f29797379c35812092e61c1e55841a6ca9b63ea6db1c0b891eb073f3a",
+      "bytes": 32192
     },
     {
       "path": "images/candy/look11.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "baab80d42e0fa009cc2f92ff8aca4bbaa7be3a3edec421d63d34ea344d230bd2",
-      "bytes": 27840
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "2b638676aeb7749d11313914c78413d58b64c8e07c4620cf39b123cf339f6b6f",
+      "bytes": 31078
     },
     {
       "path": "images/candy/look12.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "65f9d995ea696f6b71ed7a686a17d48283ddacb1832f25ee73ddf3a363ed61a3",
-      "bytes": 32974
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "91bf05061afe9d100dba3a938ff116a20632e42a4fa2e5d00189d32a2fb1876b",
+      "bytes": 36822
     },
     {
       "path": "images/candy/look13.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "d06bdd678ed8cc974151264bf7356a4779478b40fb2cc41df8a97fdfa14c5aa7",
-      "bytes": 33766
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c771d347343a443116e15c1f57a795271f678161c023f3cefe9054460cf4d3db",
+      "bytes": 37140
     },
     {
       "path": "images/candy/look14.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "60d64d23e612896980a2da47a2a3843e0904f017d7544d33a089c6a336e7968b",
-      "bytes": 32158
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "6b2bfe52d174958fecd629f6307a9d754d48bf80b05239d64ef50bebbdca248c",
+      "bytes": 35700
     },
     {
       "path": "images/candy/look15.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "5419f027ff4fc49e995216794595424390abd6c1e0a8b67fc777c3fd1394f600",
-      "bytes": 30644
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "966f15e62c6d966e18c1b8af449109c87c089f522f87c9b815e279b7dac7f79e",
+      "bytes": 32242
     },
     {
       "path": "images/candy/look16.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "742adca4ba7bef1aff6c5b8af56da7ef25ba5df9a95d0765784f720330cc26e8",
-      "bytes": 36716
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "a897af0f61e9a3ccd7be30754393585d499c506746573b7ecffe43e54f631980",
+      "bytes": 40112
     },
     {
       "path": "images/candy/look17.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "68a9ed4ee789d60d794ba08cb5b0c31e944c63b0817ca87f5b97a2f630daf071",
-      "bytes": 28948
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "6a647564ed3d94f7bcbe9ee49c7aa0888b944b90b741627baf652586ba62cd23",
+      "bytes": 32554
+    },
+    {
+      "path": "images/candy/look18.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "0ca40f0d41cc61174ec0efdc271abebf467b9aa6b23703f7038b9373583c5180",
+      "bytes": 36352
+    },
+    {
+      "path": "images/candy/look19.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "027161209c301d9dbd691dc74a23bd16c77917304d7026cfea7a4b72244f3065",
+      "bytes": 40924
     },
     {
       "path": "images/candy/look2.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "9f944a77d553ea37e610e868598f3e43dc710b188518e8ed86d18fd52d4231d5",
-      "bytes": 32744
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3934b64a93df2e8812f9a9492c275bed701e802a106cad12d2b9b3137b565132",
+      "bytes": 35898
+    },
+    {
+      "path": "images/candy/look20.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "9942fa6b6134fbe638cfe4a72fea5d2fbec34c928c9c1f087c6502637aa1cc57",
+      "bytes": 34772
+    },
+    {
+      "path": "images/candy/look21.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b0dad69a3fbeed537874f1beaaa8d9ddb4db67e938fff75f70f4aa09fb9584a1",
+      "bytes": 36902
+    },
+    {
+      "path": "images/candy/look22.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "7e1043221d4393835053f5205e7397812add5b7df4eb54a3050685569ef82e0a",
+      "bytes": 43242
+    },
+    {
+      "path": "images/candy/look23.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f2e79d45fcb5fb842f0ecb70238378bdb3cebf991388725c45711b3e628e648c",
+      "bytes": 38214
+    },
+    {
+      "path": "images/candy/look24.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "492d236545637a6ce641c02c24263b7217103f73c19a7bc3f71698d9e043604a",
+      "bytes": 35002
+    },
+    {
+      "path": "images/candy/look25.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "7cea0431c5c3501526a44b2e8d3ee19f310f267163f451b91e90bbbf9170ec8f",
+      "bytes": 36788
+    },
+    {
+      "path": "images/candy/look26.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f695fa654029d067469af06772b1ac126556ffa7c22b2864514534b0cdaad636",
+      "bytes": 30564
+    },
+    {
+      "path": "images/candy/look27.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b6985c8cb9207cf21da936e0495e9da0cad86a04df80dbfd73e129fc08ce44dc",
+      "bytes": 36302
+    },
+    {
+      "path": "images/candy/look28.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e826e44297a71f95fd569229d7ab8559fed801f0255f517eda199ca54bd5dcde",
+      "bytes": 38916
+    },
+    {
+      "path": "images/candy/look29.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3f3f94c2fbe567b2960124b3fd866d62650edc13e3f2ba3a16ef095c5e9f85b2",
+      "bytes": 31712
     },
     {
       "path": "images/candy/look3.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "d1e892a5f8f215d079170c1314c8d5ea0f5f2ff563b41d5162a899c7a6211e2a",
-      "bytes": 27592
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "80c48f1c1f36408864079a6ae89506b3206151bfcda15533d32c1b7ac127d7c9",
+      "bytes": 30812
+    },
+    {
+      "path": "images/candy/look30.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b7233bb6d26d9dc60e27a82b25dd8fb9c46ec111ba03a37fa1ff5a1dccb474e6",
+      "bytes": 30346
+    },
+    {
+      "path": "images/candy/look31.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "96d2d5190e2da69e48d860a15b9d3e7d2fcb03fb3db863597b4cdd06956c03e1",
+      "bytes": 37848
+    },
+    {
+      "path": "images/candy/look32.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "939dd2be1576301f01bb33eacc90f7782edcdc377d7625994e16468bd7c8fe3a",
+      "bytes": 31330
+    },
+    {
+      "path": "images/candy/look33.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "7caa94d2a3e9d3194de29b171b08665e4575c52bae76b2828617ab8f6d4cfeca",
+      "bytes": 28994
+    },
+    {
+      "path": "images/candy/look34.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "cfa73898d88219ca9ec35221b9f0b949bd1a2bb4da79d3e2d4f5bf0231abe15c",
+      "bytes": 28734
+    },
+    {
+      "path": "images/candy/look35.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e0a3694ccb01adacef036d70c3e8b596ff5c2f672937d8eab68ab7d303343aec",
+      "bytes": 34686
+    },
+    {
+      "path": "images/candy/look36.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "556be976186349709e8d6e2e0447d7e0c0faafb3151b4e36d195022ba82a4cdc",
+      "bytes": 38198
+    },
+    {
+      "path": "images/candy/look37.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "58befdeaaa6ee83334590ee540ec4f9a9f3acd8ceeb48b6ae4c8200a3b56c68d",
+      "bytes": 35748
+    },
+    {
+      "path": "images/candy/look38.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "1b4bd8227100ab79d86f68829c25c9acbf7f0190ce23eee286557d9db9eb39f5",
+      "bytes": 36230
+    },
+    {
+      "path": "images/candy/look39.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "6576ce85157f56012df23751cff864159abf0372033ca2daa8737d4367f864e9",
+      "bytes": 35312
     },
     {
       "path": "images/candy/look4.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "8c3112cec6d176913997a6ee03f8b4a9906f9141adde512a9b98c8bca0c5db91",
-      "bytes": 30432
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "d913d28f0ebff6ce3fab4bdce01f472b4ef05fc4a4f1190b0fc167d78ffdea81",
+      "bytes": 33308
+    },
+    {
+      "path": "images/candy/look40.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "25a957560119537a2cdda03773f8b9c244370cb83ee58f0c14cd264d8db5e8cd",
+      "bytes": 34480
+    },
+    {
+      "path": "images/candy/look41.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "4393e4651825b404ce06deaa1d58f20a76e931e2ac20fd287f8a1ec5494ea771",
+      "bytes": 40538
     },
     {
       "path": "images/candy/look5.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "9875edf019482cef4711963270a53625ca4fd6c6aa72ce95c377bcf4cc99c8e6",
-      "bytes": 30552
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f986cd18329734a7562b406ee9060d91fa3b74f89e13f7871fa32a02fbd91a77",
+      "bytes": 35164
     },
     {
       "path": "images/candy/look6.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "07200d3676c40ab3cb382c9c7953209fe256bf49e6bf288656d4fe8835556425",
-      "bytes": 33598
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "dbb5f65a7ff30008c976ab7f205f6eb5ea7e9032196277cc19055dc9be97975e",
+      "bytes": 36268
     },
     {
       "path": "images/candy/look7.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "e783e1048d79f1dd14e4c77260b029a01567ff2a73e4e3457e04a6435b9b6137",
-      "bytes": 26402
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "65c81c6d9a54a111269b0774325765a0cbf9ba782551dc483009e8556a57d50c",
+      "bytes": 29634
     },
     {
       "path": "images/candy/look8.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "e9028b6ed752b6fada44e6c6505c2d204ac448b9a3a1553b773f688f0ae777ce",
-      "bytes": 30540
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e76c28e70c48ece5f105ff925c14c338baf2dd1ef2790191ca3eb0dbc625b8f6",
+      "bytes": 34264
     },
     {
       "path": "images/candy/look9.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "283ca49decf66e914b0bb5f4c808d0583c44fb123fee1e003a9fe51ceffc3192",
-      "bytes": 32250
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "83333b6d8a6a328540606e172eb75df653b9edf949348fafff147e9a1e85e6cf",
+      "bytes": 36352
     },
     {
       "path": "images/candy/meadow.webp",
@@ -553,129 +737,297 @@
     },
     {
       "path": "images/candy/thumb0.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "7725e18e7ed8d2a85277e5af209c29f3f8d85526823a43f17a2b643f104ebd18",
-      "bytes": 5292
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "a8738463b6e52c4c90fa8359e57cd03d3e1ef22367aed29e5cebdd6954d747ac",
+      "bytes": 5394
     },
     {
       "path": "images/candy/thumb1.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "2ab8f628f96fd9cfd9250e100787a6436392c7c5f9f0084a7b933c2fc15a86cb",
-      "bytes": 4956
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "bc3ba55cb3d85ba42cbc2926ad81b7d68c45b57b6d11fc4657d7397b25aa510f",
+      "bytes": 5178
     },
     {
       "path": "images/candy/thumb10.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "385ba674ef9ffddc14e528ab49f231edb3deecf59c4299f2a1d67c3d29b3fb88",
-      "bytes": 4626
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "2aa4b31304b84360b07d81eda07418cd8c23d71273a2a012d824bc0c58bbda6e",
+      "bytes": 4772
     },
     {
       "path": "images/candy/thumb11.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "b6768687674c423fc3032471475cbd79adaa36dfc0e22a33836e408c58da56d5",
-      "bytes": 4730
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "61dd82ebbc5bda80b3cd42a97cd725bb89c191f3d14a54b07529d3bfc973773e",
+      "bytes": 4884
     },
     {
       "path": "images/candy/thumb12.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "d18f3ab34eb3343711090c2a5640aee54ba8818c4fa64c5b617b4c4d4adbc930",
-      "bytes": 4930
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "317b6f062dde928ce9bef461977f61a04ee1dbbfaa366ead807bb555d22c4998",
+      "bytes": 5100
     },
     {
       "path": "images/candy/thumb13.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "78a039bc559362f03174e65b23e06d6a3dfe5682668036b0736bacdacfc8a1d5",
-      "bytes": 5012
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "5a41d9ca2304f5976d643b38140ce446db7c9abfbec61bf5c932c389e9f4d2d6",
+      "bytes": 5160
     },
     {
       "path": "images/candy/thumb14.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "209731c8f9725748627afac2a11ba8c0e6f2a7a3bc10bfdbe814ee08c2315e03",
-      "bytes": 4968
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "598ad371e8ee895d08e82f25c73f44db7d60322439ffd405ac487a1f1d162079",
+      "bytes": 5086
     },
     {
       "path": "images/candy/thumb15.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "0de99549df593b3bb495cebbaf6943e7307b13f3bd3b465016245c219f581084",
-      "bytes": 4812
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "5697e2281290941f441d5a79c0b65abc3faee07700265cd0e90ec66e350f9b7c",
+      "bytes": 5000
     },
     {
       "path": "images/candy/thumb16.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "36e8c68a1fb4bdcd4b9171caea19abad473288f04464967f68b19594d6af546b",
-      "bytes": 5538
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e1d8773544a941b2dc0ff084cc238d291b16ee4eb9617188f53265e8cf5d8835",
+      "bytes": 5718
     },
     {
       "path": "images/candy/thumb17.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "4c1ccf9d80db7688ddbb2ba4e5833fc84980fa095fe605c6a05120a181286540",
-      "bytes": 4612
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c949385916ca5d3df1a296094689cc5ad1943ae1f25b7c18f09d111b9b94012c",
+      "bytes": 4818
+    },
+    {
+      "path": "images/candy/thumb18.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c89657758a72f104229b886443100520dfaa468d1e0a83a58937acbb5f30e8ea",
+      "bytes": 4822
+    },
+    {
+      "path": "images/candy/thumb19.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "0118e5c28ab039ae026e13611d9bbcc448ffd9d27bd5d59fc813ae907c6c0f41",
+      "bytes": 5270
     },
     {
       "path": "images/candy/thumb2.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "315b4882faa57f584b8f20d7aa001077f2f28234dce3b0a7157816823a089a0b",
-      "bytes": 5122
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "15ccf314107853ec62a4479401b09c6d95d9955f06e43c7a45aed9f519e9fc6b",
+      "bytes": 5304
+    },
+    {
+      "path": "images/candy/thumb20.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "d5531a507108a1e756eef6af605afabc5c18c5ffd57fba37e0f0cdae078afdc9",
+      "bytes": 5360
+    },
+    {
+      "path": "images/candy/thumb21.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "7a177b87ce7754c5b39f44d038f8365ea842aaabcf10a53daf888aa3793891d9",
+      "bytes": 5106
+    },
+    {
+      "path": "images/candy/thumb22.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "5f69e1898ee625c2da7dfd8c04526523d6ae907f60ec95d5846dc990cc63abc8",
+      "bytes": 5568
+    },
+    {
+      "path": "images/candy/thumb23.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "19402568b45c4e63acee08c6592645d7283ad60d0c43773ee7f084f233c90312",
+      "bytes": 5108
+    },
+    {
+      "path": "images/candy/thumb24.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "82acf362408949e110a2aaf7eca3a8a1e7b07e58c93462b8484b76fcd23e85f8",
+      "bytes": 5144
+    },
+    {
+      "path": "images/candy/thumb25.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "2e28cf582b472aca358d895ac2b8d60f30540d9f3fd730e397c58dc2ab83b98a",
+      "bytes": 5102
+    },
+    {
+      "path": "images/candy/thumb26.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "1c305ae552f657938926018b36d680e93429ec025d8bc23a9316b273d335cb87",
+      "bytes": 4664
+    },
+    {
+      "path": "images/candy/thumb27.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "8b94212f89325c618849803d4d4946fee7b47c33b00361d393c81846691206ad",
+      "bytes": 5252
+    },
+    {
+      "path": "images/candy/thumb28.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "5dee1721af613f88d14e50e0f3e25920ba7dad0cb1f3ed99805cfddd276b60bf",
+      "bytes": 5792
+    },
+    {
+      "path": "images/candy/thumb29.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "2351a92ab3767fa18fbff044929614f618605203e14c8bd100a1a9a9ac0f93a5",
+      "bytes": 5012
     },
     {
       "path": "images/candy/thumb3.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "e0f108131f24a426c4c07c8950a3e2b86488b85030d8553a5a0a01c42bb84ca1",
-      "bytes": 4562
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "95ca2d2405b15dc0e8f2afd5dd3083c21891ca32f67eb29ecd470d1f9b6511b6",
+      "bytes": 4782
+    },
+    {
+      "path": "images/candy/thumb30.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "7f5f26d2df2bcfd41ef0261cdb0c958854f1182abe2adb7134216eeabfbc3473",
+      "bytes": 4542
+    },
+    {
+      "path": "images/candy/thumb31.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "925fbc8c3821f6f31cf63ff68a7e6cc9d21637b72b887f4fa2fd1bf77c5f4c44",
+      "bytes": 5284
+    },
+    {
+      "path": "images/candy/thumb32.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "bb9423773b5eb14ce6cbd9907bda2dbab2aa4b2a222967ee99415f017574671e",
+      "bytes": 4944
+    },
+    {
+      "path": "images/candy/thumb33.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e99d9f5e45c85af889e173c4fd0e9f9e960c215fd10c4be7d76c484632fd5afc",
+      "bytes": 4612
+    },
+    {
+      "path": "images/candy/thumb34.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "434879b215ca28eb02fc91204ae1e4e0c49fed4af82d58d99e7bb633f02688d0",
+      "bytes": 4672
+    },
+    {
+      "path": "images/candy/thumb35.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "8f5cde0ee5076d1098e1d7da39c5bb6ac68bf6e4fe293cf2027288e9d20d578d",
+      "bytes": 5192
+    },
+    {
+      "path": "images/candy/thumb36.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "9a16043f722ff7a3f6ab718a2287be61242299eb8128ff0eae874279b79440df",
+      "bytes": 5284
+    },
+    {
+      "path": "images/candy/thumb37.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "9d5f6ef84e05f914c594361a06a87ac9121182736d6f68b876fad67839b61822",
+      "bytes": 5006
+    },
+    {
+      "path": "images/candy/thumb38.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "164cf18e81fa76a5e2ca6f33b8a0fbcff678681d66845a7794252fb306eebd2c",
+      "bytes": 5426
+    },
+    {
+      "path": "images/candy/thumb39.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "1a67c883d11645fa67609b7bd5cd40622d472e8d969c6d2f9bf477efedb84b30",
+      "bytes": 5146
     },
     {
       "path": "images/candy/thumb4.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "cea434f87dcf47a7b1706e3f13639560a1dc4ad304d4aca47c74911450b66b67",
-      "bytes": 4768
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "4bee2d8c82b3335ef022a976735217b679459f32a716d22ff14dab72bd543fd7",
+      "bytes": 4984
+    },
+    {
+      "path": "images/candy/thumb40.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f8107191401e4e2fcf955c01bbf917bfb64a8770a617f78a230d306ac190826c",
+      "bytes": 4920
+    },
+    {
+      "path": "images/candy/thumb41.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e3fba4d135b8a5d9ad524e8b430c5bae9874e073bdfb4736408ac85c2b515ff6",
+      "bytes": 5692
     },
     {
       "path": "images/candy/thumb5.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "3549b7d239906fa56ef283be91910cc0bc44a528df36e040907d1cb392181a00",
-      "bytes": 4838
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b627b0f36395b7c859bd4687c44a72c56fa57d7c084fa44c6545b0b42876e981",
+      "bytes": 5016
     },
     {
       "path": "images/candy/thumb6.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "696b09c2f29c192e5b2f0bc9eec407f2903f67bb85a39e0bf14a6edbce1728a1",
-      "bytes": 5292
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "0463fa6d46c987b3b1c63f75970dc3b27fd82f2dcc5968d7f807489c219e76ae",
+      "bytes": 5440
     },
     {
       "path": "images/candy/thumb7.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "dc814d3568b23ad7e5c250b3eaba26fd052df9d22a35dba04d3a33effab482ae",
-      "bytes": 4374
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "ea13c2f1b1dfe153a17a783eddb1502f5e3f8604dae126b97329c35ea60dc989",
+      "bytes": 4576
     },
     {
       "path": "images/candy/thumb8.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "90afc9909e6a31a0814c5faa4e0177618102ca2e91f8d985b77e668297790c31",
-      "bytes": 4864
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "641f0bfe108cb228eea9f1dfb9bfb4df0553824a1a68c3c6fa448d5e6147c500",
+      "bytes": 5032
     },
     {
       "path": "images/candy/thumb9.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "79ca334295fa8479ccdb79f1d79e764e642f1867e978dd76cb2c841c02ff5e05",
-      "bytes": 5040
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e2958762b6b7058022b123401e53d4f3c7e569ffbd9ec994aa47ef6930ef8f82",
+      "bytes": 5212
     },
     {
       "path": "images/candy/town.mp4",
@@ -686,129 +1038,297 @@
     },
     {
       "path": "images/candy/turn0.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "0859cf3437c0fb5bdc628a8efbfd5d4688ef1e23949f7f729f02300cfa3714f7",
-      "bytes": 330054
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c4a5dc7da664c72b14319b7b43bfcc403e23f0d2afa8f192a7f828a212eca1a8",
+      "bytes": 346378
     },
     {
       "path": "images/candy/turn1.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "ce233accdba41523b6e291a1c6f4835952b9f0b83dc6b68a226a4d108c92896c",
-      "bytes": 314852
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "59cfe8b54c459ffea04ec9492231d5ca8c680ab18a475ab94d125a99c229d77f",
+      "bytes": 329140
     },
     {
       "path": "images/candy/turn10.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "f6a73ac65782b9bf4182c93e7b829418f2f29a043e3f7aeed08dd678253a6467",
-      "bytes": 274580
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "18e5bb605a3ba130793fd695fe98ae003b7930d626c06173e9a8627ec558fe50",
+      "bytes": 293078
     },
     {
       "path": "images/candy/turn11.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "f1a062fe6dea343407688b425796a4fd2befbfdceddb20dc633e60a386d5f38c",
-      "bytes": 282624
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3eff5e3a1aa56edfc0dd162bd5f116a0b033dd06cca77323acde4c091ce4f6c6",
+      "bytes": 303558
     },
     {
       "path": "images/candy/turn12.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "e7de924a9b733e6cbd84dcd47a114f0cc1f2c970dfed950b15add2afec07b530",
-      "bytes": 327156
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c34a1f004f84cab2a3533bab4d78256e6ad9bffea931e209fb1fd5c237f6034c",
+      "bytes": 346210
     },
     {
       "path": "images/candy/turn13.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "a608ae85f1bfbb5baa429e0767fa43f647bfec646c268077fb54f01160b5226d",
-      "bytes": 311202
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f58c35ab7394c9503488926668c96cc54d0eeaca1f27fd6befb633132e28b853",
+      "bytes": 323996
     },
     {
       "path": "images/candy/turn14.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "5a7f71749fe4e451e0bd5a67badf8c0e48274d6103501590ffcd8a32273777cb",
-      "bytes": 319980
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "ed7296e3553164c06f61986fe41fdcc241ea666a2bfe1238e6fbf5a8dd34cb61",
+      "bytes": 332582
     },
     {
       "path": "images/candy/turn15.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "8c8391934cb4566c41b2d03afb5df7db4c548e138621aabd036444db7a9fc915",
-      "bytes": 293632
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "5c0fd0c3967e5b8b666fe09a3aec5d967db760a6d9a825ca001a3d13c30cb600",
+      "bytes": 313556
     },
     {
       "path": "images/candy/turn16.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "af8ce78b1eef7b0a398f148fb398cf87e4d3912b676d113322079a9cf5ce15c7",
-      "bytes": 361780
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "4f779b27086a507806d62f2655c9664e6991e03e7ce692d21489006c69bb6ed0",
+      "bytes": 381372
     },
     {
       "path": "images/candy/turn17.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "ca635c13e62a47ea946ab380b6a628b52a073d470ff4caadf70c30abb51b54d2",
-      "bytes": 287742
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "955afdddb44b2e04f8b396013a33c5fcfd7a2433c778e0fa425be933149ca1b6",
+      "bytes": 299124
+    },
+    {
+      "path": "images/candy/turn18.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b5f3cdd14ae1cf87dc1bf8120048a7c870e7da50a8626a198bdb4b4e130e6cd3",
+      "bytes": 319940
+    },
+    {
+      "path": "images/candy/turn19.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b15d41dea6480dc5c975c82a70890219b5a43f1e22b10dcae96f1aede39bd93f",
+      "bytes": 346600
     },
     {
       "path": "images/candy/turn2.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "d269d7a647cdcded6ea38e333b39134a480ad5e177e34cfaa0ebb342b93cf58f",
-      "bytes": 321178
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "482df077222a4305a3584c668b751a41c578587592408600b7745fd9d59d8315",
+      "bytes": 339268
+    },
+    {
+      "path": "images/candy/turn20.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "9eafbb1d48097d4fc0374513a108b091372293aa532a7977470c037c6abb6730",
+      "bytes": 329928
+    },
+    {
+      "path": "images/candy/turn21.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "38363534135b9b44a1f7204a926d188ffac4a5e0622be6e8331337af577d33a9",
+      "bytes": 326638
+    },
+    {
+      "path": "images/candy/turn22.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "c00883a5f6e80a84b1c3dc76e1ad637593e1a24f5f24ecea6d527641ae7b15e4",
+      "bytes": 369134
+    },
+    {
+      "path": "images/candy/turn23.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "41cdb5b18f3d1d3ed13d4032ea04cfe5fe5c9755dbefbb968c9f2087f3dd0215",
+      "bytes": 336524
+    },
+    {
+      "path": "images/candy/turn24.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "11d7e9a5ac33acab62ee13928a120e4d4c21e8d980ed6120be35b697cc0ce407",
+      "bytes": 329012
+    },
+    {
+      "path": "images/candy/turn25.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "ec190a3586c59cd35749247b9d68eb2018fb04af19c652dbccf1dc5f97a210d1",
+      "bytes": 325510
+    },
+    {
+      "path": "images/candy/turn26.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "f3dc6c6fc2b296da70d766ed9f8d891010d04f473be9df73050d13e243a620df",
+      "bytes": 290620
+    },
+    {
+      "path": "images/candy/turn27.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "a93e61ef3524b9db7ddb266220e46e743c278a176c50ccca1c167bcb8cc24920",
+      "bytes": 331308
+    },
+    {
+      "path": "images/candy/turn28.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3f02061a39493271e229ad1bcff8bdb3e402ecbd157897e4a7a530f74f6e911d",
+      "bytes": 357564
+    },
+    {
+      "path": "images/candy/turn29.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "185ab342980c7b475647736deaa2cea01b717555617a0e62d28cc477c4814080",
+      "bytes": 310066
     },
     {
       "path": "images/candy/turn3.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "3187bd261fbfbbe1ebfd43369529e4f4ae769eebf43731882944d90ca4fa2d10",
-      "bytes": 280122
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "966d4ef8630e1a1491b97a3c43f7565474c01180a1399b3f4c8fe1095b9c83cd",
+      "bytes": 296276
+    },
+    {
+      "path": "images/candy/turn30.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "d9030e28342557e2f9cb30f12813458ca3a954cd6837f89e703a43482be53329",
+      "bytes": 288772
+    },
+    {
+      "path": "images/candy/turn31.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "751020dc26d103cf84c3f6f1acaa97902178a3586ad8f990928693b27ed41705",
+      "bytes": 346362
+    },
+    {
+      "path": "images/candy/turn32.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "a2bd7bc51b173a8b48d94a37aaf03907c0f8a55fa4707593420a89e751c23e8a",
+      "bytes": 294782
+    },
+    {
+      "path": "images/candy/turn33.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "1960522226a27d01b529ade7d92a1a1b1b5775da89ea5a0cab266f2ae5be164f",
+      "bytes": 286036
+    },
+    {
+      "path": "images/candy/turn34.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e36f4df030e644a8f7828c7d8489cb42e174d9220b78822ca9104e88695002de",
+      "bytes": 295928
+    },
+    {
+      "path": "images/candy/turn35.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "6cc957c1e0e12661188f6680658a2a8c90a583400b2c0cc44786686c0b4922b2",
+      "bytes": 332684
+    },
+    {
+      "path": "images/candy/turn36.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "ed636504d2bb1a3b9079c543d45888974178970c6d9ac976946bb98e1008a302",
+      "bytes": 356818
+    },
+    {
+      "path": "images/candy/turn37.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "525ffbf6ddfa228521d7e39e6d0a1f5597bf39a1fa7ea30614536334e852aa82",
+      "bytes": 323548
+    },
+    {
+      "path": "images/candy/turn38.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "bbb973b7365c5a16671ac7ea149f643e253eb6eb95f995cecc82c4647a4b9667",
+      "bytes": 339212
+    },
+    {
+      "path": "images/candy/turn39.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "e6f495e03a92cd6b8570e1198e8f6254a0b86bd3e1f97a695b63f097b8901af2",
+      "bytes": 321150
     },
     {
       "path": "images/candy/turn4.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "5e64eca0d24a2a3b381b0854e900b6de12702215e0e35693b90ddefefec57e08",
-      "bytes": 294372
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "2de360be34b99499a317b2a63754482ca4ca0b2ef2a9d249c004a102ed526e2c",
+      "bytes": 315066
+    },
+    {
+      "path": "images/candy/turn40.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "4b1f275d9e67cf38b0d34b40277ae5c2895328661c8f4865b5ece91c7cf94c60",
+      "bytes": 311554
+    },
+    {
+      "path": "images/candy/turn41.webp",
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "3a022cdb1505d83b0afbebd1fa299e896bd12f7cb5509b5bceebb7b6fd3c2b74",
+      "bytes": 372184
     },
     {
       "path": "images/candy/turn5.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "007b0982fb57b3ef2d4d960fa200fd3af0e005e203ca779b46ed9efd096fb837",
-      "bytes": 316686
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "150744beb9e632f39ea4af8a2f01cef273abc5d2b2843b879286132e11c576b3",
+      "bytes": 335446
     },
     {
       "path": "images/candy/turn6.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "bd7ace12dd4b2f755aa9279fc02491ad9af9c7a1ee95fa2382f4501aab7ca62e",
-      "bytes": 332742
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "bcd39f2498b8accde20fbe9200b9bf8dac7118a811c75643ebc9bd43ef20f2f4",
+      "bytes": 348132
     },
     {
       "path": "images/candy/turn7.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "211b7a2203a120118b827da5a35d6cbcbd4753d45103297ba6ef7aeba2cb0396",
-      "bytes": 270286
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "b2fb4997fdf8f06ccee917dbe7b8605f08e0c38053b209c989477d457e95507e",
+      "bytes": 285562
     },
     {
       "path": "images/candy/turn8.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "feb3d5ce62fe30ba73e3c691c417c67b9021a80d818fd4ee17288c8e42655cbe",
-      "bytes": 299984
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "a74b566852329e764f00ecceedba70a1a8aa65d0f42bd542a1085a0ef3d2749f",
+      "bytes": 316178
     },
     {
       "path": "images/candy/turn9.webp",
-      "kind": "JoeRig 31.0",
-      "source": "scripts/footage/candy/Cast.swift and export.cjs",
-      "sha256": "e7c6893c384b4e375c5ea42883ffbf1a0929af79b304f42e1bc89d376bb93c5d",
-      "bytes": 309792
+      "kind": "JoeRig 33.0",
+      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
+      "sha256": "8e6e1024e8916004ada1ceba4f54e9fde580dbed7e6e976f3699b1bfd4bc32ca",
+      "bytes": 329758
     },
     {
       "path": "images/candy/valley.webp",
@@ -851,6 +1371,545 @@
       "source": "AppIcon icon_1024.png",
       "sha256": "2e2dec2a31e785e48e829f4bb3aef6b3d37a27c74717eb07bf263f635cbc963d",
       "bytes": 2732
+    },
+    {
+      "path": "images/fleet/admiral-square.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/fleet/assets.cjs and card.cjs",
+      "sha256": "4927d6e7da2e58715b71ae9c7a38b9ec5652b8ae96202a4be35acab3c8c8ebda",
+      "bytes": 173992
+    },
+    {
+      "path": "images/fleet/admiral.webp",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/fleet/assets.cjs and card.cjs",
+      "sha256": "b9d7eeb52a23c9df8137a4033dc3c9c7a0c15bd41ef8f822d61550a0f50c843f",
+      "bytes": 250090
+    },
+    {
+      "path": "images/fleet/after.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "93ffc10dae700237dd28f470c3051a2fc349678e93f78cf6af48d667b77a955e",
+      "bytes": 226532
+    },
+    {
+      "path": "images/fleet/before.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "1e0857cee3a654d460f22671aed4d629c712d73332e1181810a8b85c5ba0de3f",
+      "bytes": 215750
+    },
+    {
+      "path": "images/fleet/capture11.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "0065f1df4dc1ac50e4992d0bf0a16e0a7a39ebff04b8cb8ba5631c28e2084e03",
+      "bytes": 97708
+    },
+    {
+      "path": "images/fleet/capture12.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "d8c0a6e1760842384482909a54f6d2d2814240d6f7beccb2621f9a84e9510b8b",
+      "bytes": 123654
+    },
+    {
+      "path": "images/fleet/capture5.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "b743cb76265051092b0ea8eaf5e3e2c3ec1ebe303b0e4e77c845fe8f373ae2d1",
+      "bytes": 248714
+    },
+    {
+      "path": "images/fleet/capture6.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "726f319e975a5041db98537b36f77c0cfccb61540299defa519e825de5240850",
+      "bytes": 248918
+    },
+    {
+      "path": "images/fleet/capture7.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "7afb9e36d93f0d37227f77264cc3f328b310152f4f3d53a16be9783b264bc99e",
+      "bytes": 94634
+    },
+    {
+      "path": "images/fleet/carol.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "912d194c7eace834bae4b6e9b72a3870e6f7084149cdaf1ba464ac3369fbe5d4",
+      "bytes": 1230459
+    },
+    {
+      "path": "images/fleet/carol.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "bfbe01f8bc760519bf20f2820f5d59968de1e65d80cc70b733268e3c4536f8f0",
+      "bytes": 21696
+    },
+    {
+      "path": "images/fleet/corn.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "050a5639969c44937446e4fccba8a565a61fdec35e39f899296d47577772bd68",
+      "bytes": 5824
+    },
+    {
+      "path": "images/fleet/eggs.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "5cc28feaa554d79b830ebc8f9833c1a2dc5038943038de0bf47b88324ed2f5fb",
+      "bytes": 71224
+    },
+    {
+      "path": "images/fleet/estate.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "73a14696fb5d0265fa7f5e31e52b46911d1f92ce8ec551d523935f3860d72060",
+      "bytes": 144914
+    },
+    {
+      "path": "images/fleet/evening.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "9da6e4ae90cd3a4542afc3e6672a5a1898a6270e885e80946d59a7f61b1a4155",
+      "bytes": 219420
+    },
+    {
+      "path": "images/fleet/express.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "8dea2088051f2decaf974ddbb5b10fc141239166cd45de86c40736da964159b5",
+      "bytes": 2788756
+    },
+    {
+      "path": "images/fleet/express.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "baccaf1c19dbf6fb3dc04088fe6b9fd4d985c8443ea2573879a5463108343f72",
+      "bytes": 83260
+    },
+    {
+      "path": "images/fleet/fleet1.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "6b1256026033647d2da288d5e836685bd23bdf235c60c85f1aa68c1553500f84",
+      "bytes": 47678
+    },
+    {
+      "path": "images/fleet/fleet10.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "a5ebd7fd144ea885a5f2ca37a15fd954a9312b13797dd7506e281fec1910b868",
+      "bytes": 45240
+    },
+    {
+      "path": "images/fleet/fleet11.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "e7ecdcf3dd3d8e6e8aadb4f76c096412a1fff11dcab7cd44877bc271f10623b3",
+      "bytes": 48976
+    },
+    {
+      "path": "images/fleet/fleet12.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "06a5307a2c513390569e8f947c26797fe1d2ccffa4a818a29505d6b312479052",
+      "bytes": 45286
+    },
+    {
+      "path": "images/fleet/fleet13.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "ea70432603ff1c5459be745afab3560c31c20d7ed571f945163aeb159b89596e",
+      "bytes": 47506
+    },
+    {
+      "path": "images/fleet/fleet14.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "0f119e71b589e15b901bcd38b48a6eecd2612886a5550e8ed0a174f602c99e91",
+      "bytes": 45016
+    },
+    {
+      "path": "images/fleet/fleet15.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "ac86fc0579abf7f57172a1801e37e6eed5c33bdf1cdd82975af7d9bc03397e0e",
+      "bytes": 45938
+    },
+    {
+      "path": "images/fleet/fleet16.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "0997cc97417393644c0e24ee18594e8f93278206193a5ac48d0e89cbfeecf5a8",
+      "bytes": 46200
+    },
+    {
+      "path": "images/fleet/fleet17.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "f350d152c346d97b157aac37192913be38e6ce59c474e7bf5d11032dd81ef162",
+      "bytes": 46736
+    },
+    {
+      "path": "images/fleet/fleet18.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "1069050c17aa6f7505be8900024f6445ea04394b0135e76d8fdb9a7d5feff0ec",
+      "bytes": 44940
+    },
+    {
+      "path": "images/fleet/fleet19.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "5ccaf002ad453d95f981caff6f1c88ff5431a981a61d70ef2356dbd41c8c0267",
+      "bytes": 46228
+    },
+    {
+      "path": "images/fleet/fleet2.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "45fc397e6f325f0100a7e6067206aa9fab668aece4f8bfe76a11b7658fd14fe7",
+      "bytes": 46516
+    },
+    {
+      "path": "images/fleet/fleet20.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "2340ac8d655041458c1c986ad5e9f44a3d1017224d96fa4e1282bbac52978180",
+      "bytes": 48284
+    },
+    {
+      "path": "images/fleet/fleet21.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "e1e667b876eb317989a4ac94f61565857192176edd8eb7ce630200e0c06365f5",
+      "bytes": 37340
+    },
+    {
+      "path": "images/fleet/fleet22.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "5dda255e024c51d32638e1c19f38e53d0ea7bc449ac5911a7d9ba5806162fa94",
+      "bytes": 38668
+    },
+    {
+      "path": "images/fleet/fleet23.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "882476537fef61ebad2271642e840ad6a029149e50aeafc06f666ffc7d7decfe",
+      "bytes": 37452
+    },
+    {
+      "path": "images/fleet/fleet24.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "84dc9e0d60c0758c59715fb62b1f74041e9ccde20bffac516acbf2c14227abd1",
+      "bytes": 38010
+    },
+    {
+      "path": "images/fleet/fleet25.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "5da1af60ed0bcbc943cd1aeeee060c6e75732aeff2a2741dd7c863a4f843b821",
+      "bytes": 37210
+    },
+    {
+      "path": "images/fleet/fleet3.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "4ffdd6e56d27172005387995b506656fb5571a895598cf223df69d3bec5077fb",
+      "bytes": 45040
+    },
+    {
+      "path": "images/fleet/fleet4.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "f5ff4e25b96c577a614d6ad8d8c283a9dbd65d5061fb215d752a4f7222fc6465",
+      "bytes": 47230
+    },
+    {
+      "path": "images/fleet/fleet5.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "ae7c8c278974b2a5b70a2feca434d8e1e6f8dd51b0dc2876b1dbb24c0d3d5f1f",
+      "bytes": 47182
+    },
+    {
+      "path": "images/fleet/fleet6.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "aed97f03c4a6d0b4d2d655750d65480d027c095176fcecacd38da33b0177563a",
+      "bytes": 45292
+    },
+    {
+      "path": "images/fleet/fleet7.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "bbce512fda2be16d0756036e45b40555c00435ef956d04fa2c3428603c0d0aae",
+      "bytes": 46348
+    },
+    {
+      "path": "images/fleet/fleet8.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "0b0459119f4b9099be1e559f0a3255a782dc369477a9c72ab1850bc4504a1c5d",
+      "bytes": 46818
+    },
+    {
+      "path": "images/fleet/fleet9.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "c205061509e70abbc1da4e67fa223acc53ca43b25157fe0047a99d05f3d9f008",
+      "bytes": 46988
+    },
+    {
+      "path": "images/fleet/flutter.mp4",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "50922fc20583cbce88823eb5bc48b4eeecaceac4318221068f576bccd364a5fa",
+      "bytes": 999787
+    },
+    {
+      "path": "images/fleet/flutter.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "e51b4d4c35a4e88048b1cc21ab66a44ef83ad342f6759ca6b76810c27ccb0765",
+      "bytes": 20016
+    },
+    {
+      "path": "images/fleet/fox-king.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "edc7db0e90f0e219fb3ff6d4fd7eb6d1b9f56e48cae50e4385a1d17df60fbea3",
+      "bytes": 7506
+    },
+    {
+      "path": "images/fleet/fox.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "8ec2fb1a1a83ce15e676efb9a0ca404ad139286504832de501110aede7db13c8",
+      "bytes": 5663257
+    },
+    {
+      "path": "images/fleet/fox.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "f6e5f0c472d300e05547619565499ef8a518c0dac707aca64683e42ffaf123bd",
+      "bytes": 65452
+    },
+    {
+      "path": "images/fleet/gold.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "e1eb1e5ddccb5fb9bab548da74eb69e29db2169566932feea03d4b4f7e772180",
+      "bytes": 5446
+    },
+    {
+      "path": "images/fleet/land0.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "255d5c1c35b847227fb262a102643f7ec5e5e10d5990cf1ecbef81f5bfaa1046",
+      "bytes": 79022
+    },
+    {
+      "path": "images/fleet/land1.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "a86575ceb893fa3d9956ae057ef3809895037fb55ded8a07f4b94eca62615c09",
+      "bytes": 50596
+    },
+    {
+      "path": "images/fleet/meet.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "3696fb380d66fe996d2c1120d1ed9300b6df675f25bd5e2d16e0cf2591f54326",
+      "bytes": 490164
+    },
+    {
+      "path": "images/fleet/meet.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "71df3ce5f677e8cb4026b32ac6d32e296cbfd9ebf6d77799c2dcd6bf40b9bdad",
+      "bytes": 14760
+    },
+    {
+      "path": "images/fleet/noel_post.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "a3a298c682d97e9dbcfa094e0f2fa44ff1a3a217360fc2a81bbb5dfa94848e7c",
+      "bytes": 9636
+    },
+    {
+      "path": "images/fleet/noel_sleigh.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "5778d4d633237e820c5c9b1e59bd10f127f154a5187eeee040635287a906d0bc",
+      "bytes": 12902
+    },
+    {
+      "path": "images/fleet/orbit.webp",
+      "kind": "Village and battle preview",
+      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
+      "sha256": "cb865b88fff551791316bccfe2d47c39da52a2b31240fcad4d7e1f1096b0788c",
+      "bytes": 170310
+    },
+    {
+      "path": "images/fleet/relic.webp",
+      "kind": "Game art",
+      "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
+      "sha256": "ac93af524791e77b0fe9f12f49147b7ff935a122ecb5b5df67b303aa199b4667",
+      "bytes": 4878
+    },
+    {
+      "path": "images/fleet/share.jpg",
+      "kind": "Campaign illustration",
+      "source": "OpenAI image generation, scripts/footage/fleet/assets.cjs and card.cjs",
+      "sha256": "52f05b20b775adaab3a54e9cb0fbbf0ae48fc4a7876f3c8ff360941905beeccb",
+      "bytes": 238034
+    },
+    {
+      "path": "images/fleet/snow.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "e0127773c32336c56a721d31528ff4f6dbf1de75ae088a48cad1e4de64992d93",
+      "bytes": 1470550
+    },
+    {
+      "path": "images/fleet/snow.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "108cccca891e99c4c60d161608785cefa4968ba092c0643e6b9a2c3a047a1892",
+      "bytes": 69516
+    },
+    {
+      "path": "images/fleet/sun-1.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "e64d8dabea30d1b4656474e9ccb685cf096ebf5b273cdfc582da41f85804a991",
+      "bytes": 247934
+    },
+    {
+      "path": "images/fleet/sun-20.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "be04359a8241a4598bd2936bfab4748a107e41dee952cd26fafc065cdcebda92",
+      "bytes": 254228
+    },
+    {
+      "path": "images/fleet/sun-8.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "da01e04d39e4b5108ff63c9e0cc0052aa8f6b68bc3aa7efa35555e705923f8bb",
+      "bytes": 224942
+    },
+    {
+      "path": "images/fleet/sun-9.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "249a301770a397d69a7b124d8ba23efba45d8eccb2b8e3ea904d657706d445b6",
+      "bytes": 248818
+    },
+    {
+      "path": "images/fleet/sun-Chest.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "b6dd2a4a7571106af8c0c84c586b56e74f36aa6a52fd242745095a2ca943c221",
+      "bytes": 99214
+    },
+    {
+      "path": "images/fleet/sun-Flight.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "1ca4a6113c72e910d12c8a78798513b1a9122b85686d129bce5940ced4edeec3",
+      "bytes": 255144
+    },
+    {
+      "path": "images/fleet/sun-Tailor.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "57c38dc44470c1ee42f323d3a1d496440f801f840010f6f5e8bb6d5fee72a3c1",
+      "bytes": 116094
+    },
+    {
+      "path": "images/fleet/sun-dock_army.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "819cd0721fb441de8d77409b87f23d1975a035f68e1ea05a0df76e5873cfe9a1",
+      "bytes": 9708
+    },
+    {
+      "path": "images/fleet/sun-dock_attack.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "f7432bcbdc3e3aaf9da4c99746a6327f8f5f7f668e15ff62898326fac1a52510",
+      "bytes": 9518
+    },
+    {
+      "path": "images/fleet/sun-dock_build.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "8dbd883e2d835f9374e8974290447a47a05299fb248616be5c59b5dd22e6415f",
+      "bytes": 7260
+    },
+    {
+      "path": "images/fleet/sun-dock_flock.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "737ecf7062296a71450b40a82bbfa5b1a8f755d8e2605286dc295ea710a17bb3",
+      "bytes": 9150
+    },
+    {
+      "path": "images/fleet/sun-old1.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "4fed36139d3ac5aea144d8fd1fcf19d374ad50392be3b6ef91896e26529af108",
+      "bytes": 244116
+    },
+    {
+      "path": "images/fleet/sun-old9.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "5745b554e2a04f36148b0d10cbdbe0407bb8cbd965656d79e61867964643e4f9",
+      "bytes": 242626
+    },
+    {
+      "path": "images/fleet/sun-shop.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "207d00df024b8ac9dd83a3985ba183b58873616a2cdcd134d90dcf65393eb6ac",
+      "bytes": 113886
+    },
+    {
+      "path": "images/fleet/sun-summer2.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "51e248564501ba2d674affdf5e84d332c31834e33fb9a9b0c791d64da9e7520d",
+      "bytes": 199354
+    },
+    {
+      "path": "images/fleet/sun-winter.webp",
+      "kind": "Sunlit Village 33.0",
+      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
+      "sha256": "957c66d6aa7e6b44e20e44545a740937c5985357c67d226eadb8cafe2a46b743",
+      "bytes": 219876
+    },
+    {
+      "path": "images/fleet/wars.mp4",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "3a6183f545a38622c384f9e50759b76f4f5aea1212765f08bbcc4351f30fce85",
+      "bytes": 2096491
+    },
+    {
+      "path": "images/fleet/wars.webp",
+      "kind": "Gameplay clip and poster",
+      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
+      "sha256": "b826553a2a492fd5d169b925ae0cdf99715497a48dfdb9bcccd4ce4c85491459",
+      "bytes": 38318
     },
     {
       "path": "images/icon-512.png",
@@ -1219,9 +2278,9 @@
     {
       "path": "images/tour/gameplay.mp4",
       "kind": "40-second site trailer",
-      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 31.2, campaign end card and village-peace-excerpt.",
-      "sha256": "a200cc28d680e593fa898092d5184ae3ead330c06abe3ccf5df98a20b231c560",
-      "bytes": 6665482
+      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 33.0, campaign end card and village-peace-excerpt.",
+      "sha256": "727e7e4497a47523eac0cad553a9fe7cccdab13c528cb4fb69fb767d534c3fb6",
+      "bytes": 5503804
     },
     {
       "path": "images/tour/hills.webp",

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sky Fleet · Scout all 120 campaign forts — Joe Town</title>
+  <meta name="description" content="Explore 20 chapters of Joe Town, from the Fox King to Second Dawn. Compare loot and terrain, preview 120 islands and try a Flock Wars challenge.">
+  <link rel="canonical" href="https://gojoetown.com/fleet.html">
+  <meta name="theme-color" content="#090c10">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="icon" type="image/svg+xml" href="/images/orbit/crest.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Joe Town">
+  <meta property="og:title" content="Sky Fleet · Scout all 120 campaign forts — Joe Town">
+  <meta property="og:description" content="Explore 20 chapters of Joe Town, from the Fox King to Second Dawn. Compare loot and terrain, preview 120 islands and try a Flock Wars challenge.">
+  <meta property="og:url" content="https://gojoetown.com/fleet.html">
+  <meta property="og:image" content="https://gojoetown.com/images/fleet/share.jpg">
+  <meta property="og:image:secure_url" content="https://gojoetown.com/images/fleet/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Joe Town’s admiral and the Sky Fleet above a floating fortress.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sky Fleet · Scout all 120 campaign forts — Joe Town">
+  <meta name="twitter:description" content="Explore 20 chapters of Joe Town, from the Fox King to Second Dawn. Compare loot and terrain, preview 120 islands and try a Flock Wars challenge.">
+  <meta name="twitter:image" content="https://gojoetown.com/images/fleet/share.jpg">
+  <meta name="twitter:image:alt" content="Joe Town’s admiral and the Sky Fleet above a floating fortress.">
+  <link rel="stylesheet" href="css/orbit.css">
+  <link rel="stylesheet" href="css/voyage.css">
+  <link rel="stylesheet" href="css/fleet.css">
+  <script src="js/voyage.js" defer></script>
+  <script src="js/campaign.js" defer></script>
+  <script src="js/fleet.js" defer></script>
+</head>
+<body id="top" class="voyage-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+ <div class="wrap">
+ <a href="/" class="brand"><img src="images/orbit/crest.svg" alt="" width="48" height="48"><span>Joe Town</span></a>
+ <nav aria-label="Main"><a href="/#game">Gameplay</a><a class="new-link" aria-current="page" href="fleet.html">Sky Fleet</a><a href="village.html">Village</a><a href="friends.html">Friends</a><a href="atlas.html">Atlas</a><a href="/#flock">The Flock</a><a href="/#faq">FAQ</a></nav>
+ <div class="tools">
+
+  <a class="btn primary" href="https://apps.apple.com/app/id6790244910" data-store="header">Get the game <svg viewBox="0 0 24 24" class="icon" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2"/></svg></a>
+  <button class="menu round" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2"/></svg></button>
+ </div>
+ </div>
+</header>
+<main id="main">
+<section class="fleet-sky">
+ <div class="wrap">
+  <div class="kicker"><!--rel:fleet-->32.6 preview<!--/rel--> · Attack &amp; Wars</div>
+  <div class="atlas-heading"><h1>Sky Fleet</h1><p>Scout 120 forts across 20 chapters. Pick an island to check its terrain, commander and loot before you launch.</p></div>
+  <div class="scouting" id="scout" hidden>
+   <div class="airspace">
+    <div class="helm">
+     <button class="round" id="prev-sector" aria-label="Previous chapter">‹</button>
+     <select id="sector" aria-label="Campaign chapter"></select>
+     <button class="round" id="next-sector" aria-label="Next chapter">›</button>
+    </div>
+    <div class="flightpath">
+     <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M72 78 L300 66 528 78 528 222 300 228 72 222"/></svg>
+     <div id="ports" role="group" aria-label="Choose a fort"></div>
+    </div>
+    <div class="chart-foot"><button class="textlink" id="captain">Find the boss</button><a class="textlink" href="#directory">Search stages ↓</a></div>
+   </div>
+   <div class="intel">
+    <div aria-live="polite"><small id="designation"></small><h2 id="fort"></h2><p id="opponent"></p></div>
+    <dl><dt id="terrain"></dt><dd id="condition"></dd></dl>
+    <div class="prize-head"><h3>Available loot</h3><label><input type="checkbox" id="cleared"> Cleared</label></div>
+    <div class="loot" aria-live="polite">
+     <span><img width="96" height="107" src="images/fleet/gold.webp" alt="Gold"><b id="gold"></b></span>
+     <span><img width="96" height="134" src="images/fleet/corn.webp" alt="Corn"><b id="corn"></b></span>
+     <span><img width="96" height="95" src="images/fleet/relic.webp" alt="Relics"><b id="relics"></b></span>
+    </div>
+    <p id="bounty"></p>
+    <a class="btn primary" id="related" href="#raid">Watch the raid ↓</a>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="wrap deck-section" id="raid">
+ <div class="kicker">Field footage · 32.5</div><h2>The Fox King’s last stand</h2>
+ <div class="feature-split"><video controls playsinline preload="none" poster="images/fleet/fox.webp" aria-label="Fox King raid from the campaign map through the battle" src="images/fleet/fox.mp4"></video>
+ <div><h3>Read the landing zone</h3><p>Follow the floating fort from the campaign map to the edge of the battlefield. Green markers show where the flock can land. They fade when the first Joe touches down.</p><p>Capture buildings within three seconds of each other to start a streak. The fireworks are for show. Your stars and loot still come from the raid itself.</p></div></div>
+ <div class="sequence">
+  <a href="images/fleet/capture5.webp"><img src="images/fleet/capture5.webp" width="1550" height="713" alt="Scouting a winter island" loading="lazy">01 &nbsp; Scout the base ↗</a>
+  <a href="images/fleet/capture6.webp"><img src="images/fleet/capture6.webp" width="1550" height="713" alt="Deployment markers on a winter battlefield" loading="lazy">02 &nbsp; Land the squad ↗</a>
+  <a href="images/fleet/capture7.webp"><img src="images/fleet/capture7.webp" width="1550" height="713" alt="Flock Wars result screen" loading="lazy">03 &nbsp; Review the raid ↗</a>
+ </div>
+</section>
+<section class="war-sky" id="wars"><div class="wrap deck-section">
+ <div class="kicker">Flock Wars · Practice board</div><h2>Which fort would you pick?</h2>
+ <p>Only the best raid on each of five forts counts. Pick the fort with the most stars left to earn. If two are tied, the war board favors the lower Hall.</p>
+ <div class="exercise" hidden>
+  <div id="rivals" role="group" aria-label="Choose a rival"></div>
+  <div class="war-result"><p role="status" id="verdict"></p><button class="btn ghost" id="rematch">New fleet ↻</button></div>
+ </div>
+ <div class="feature-split"><video controls playsinline preload="none" poster="images/fleet/wars.webp" aria-label="Flock Wars board and raid gameplay" src="images/fleet/wars.mp4"></video>
+ <div><h3>Two raids. One chest.</h3><p>Fly back to the board for your second attack. The side with the most stars wins. Average destruction breaks a tie. Open the chest after two attacks or a perfect sweep.</p><p>This practice board uses sample scores. The video shows two test raids ended early to show the return trip and chest claim.</p></div></div>
+</div></section>
+<section class="wrap deck-section" id="directory">
+ <div class="kicker">Campaign index</div><h2>Find a fort</h2>
+ <div class="finder" hidden><label for="fort-search">Stage, clan or boss</label><input id="fort-search" type="search" placeholder="Try 73 or Fox King" autocomplete="off"><output id="found" for="fort-search"></output></div>
+ <div class="stage-index" id="index-list"><!--stages-->
+<article><h3>Fox Den Outposts</h3><p>Fox of the Ferns · Chief Reynard the Swift</p><ul><li id="stage-1"><a href="#stage-1"><span>1</span>Sunny Clearing</a></li><li id="stage-2"><a href="#stage-2"><span>2</span>Fence Post</a></li><li id="stage-3"><a href="#stage-3"><span>3</span>Timber Watch</a></li><li id="stage-4"><a href="#stage-4"><span>4</span>Fern Hollow</a></li><li id="stage-5"><a href="#stage-5"><span>5</span>Briar Gate</a></li><li id="stage-6"><a href="#stage-6"><span>6</span>Fox King&#x27;s Camp</a></li></ul></article>
+<article><h3>Mole Hollows</h3><p>The Mole King · King Diggory Underhill</p><ul><li id="stage-7"><a href="#stage-7"><span>7</span>Burrow Ridge</a></li><li id="stage-8"><a href="#stage-8"><span>8</span>Dirt Rampart</a></li><li id="stage-9"><a href="#stage-9"><span>9</span>Twin Cannons</a></li><li id="stage-10"><a href="#stage-10"><span>10</span>Tunnel Watch</a></li><li id="stage-11"><a href="#stage-11"><span>11</span>Pebble Keep</a></li><li id="stage-12"><a href="#stage-12"><span>12</span>Mole Citadel</a></li></ul></article>
+<article><h3>Truffle Republic</h3><p>The Truffle Pigs · Governor Trufflehorn</p><ul><li id="stage-13"><a href="#stage-13"><span>13</span>Market Crossing</a></li><li id="stage-14"><a href="#stage-14"><span>14</span>Golden Trough</a></li><li id="stage-15"><a href="#stage-15"><span>15</span>Truffle Vaults</a></li><li id="stage-16"><a href="#stage-16"><span>16</span>Merchant Square</a></li><li id="stage-17"><a href="#stage-17"><span>17</span>Silo Courtyard</a></li><li id="stage-18"><a href="#stage-18"><span>18</span>Republic Treasury</a></li></ul></article>
+<article><h3>Meadow Pastures</h3><p>Meadow Collective · Warden Bramblehoof</p><ul><li id="stage-19"><a href="#stage-19"><span>19</span>Clover Patch</a></li><li id="stage-20"><a href="#stage-20"><span>20</span>Windmill Bluff</a></li><li id="stage-21"><a href="#stage-21"><span>21</span>Stone Barn</a></li><li id="stage-22"><a href="#stage-22"><span>22</span>Pasture Ring</a></li><li id="stage-23"><a href="#stage-23"><span>23</span>Twin Mortars</a></li><li id="stage-24"><a href="#stage-24"><span>24</span>Grand Pasture</a></li></ul></article>
+<article><h3>Highhorn Peaks</h3><p>Highhorn Goats · Jarlspeaker Craghorn</p><ul><li id="stage-25"><a href="#stage-25"><span>25</span>Crag Outpost</a></li><li id="stage-26"><a href="#stage-26"><span>26</span>Switchback</a></li><li id="stage-27"><a href="#stage-27"><span>27</span>Horned Bastion</a></li><li id="stage-28"><a href="#stage-28"><span>28</span>Cliffside Cross</a></li><li id="stage-29"><a href="#stage-29"><span>29</span>Iron Ridge</a></li><li id="stage-30"><a href="#stage-30"><span>30</span>Highhorn Stronghold</a></li></ul></article>
+<article><h3>Warren Mazes</h3><p>The Warren Synod · Grand Hare of the Labyrinth</p><ul><li id="stage-31"><a href="#stage-31"><span>31</span>Rabbit Run</a></li><li id="stage-32"><a href="#stage-32"><span>32</span>Pocket Walls</a></li><li id="stage-33"><a href="#stage-33"><span>33</span>Split Burrow</a></li><li id="stage-34"><a href="#stage-34"><span>34</span>Spring Alley</a></li><li id="stage-35"><a href="#stage-35"><span>35</span>Wizard&#x27;s Warren</a></li><li id="stage-36"><a href="#stage-36"><span>36</span>Synod Labyrinth</a></li></ul></article>
+<article><h3>Honking Gates</h3><p>Honking Directorate · Admiral Honksworth</p><ul><li id="stage-37"><a href="#stage-37"><span>37</span>Feather Checkpoint</a></li><li id="stage-38"><a href="#stage-38"><span>38</span>Goose Crossfire</a></li><li id="stage-39"><a href="#stage-39"><span>39</span>Storm Coil Trapline</a></li><li id="stage-40"><a href="#stage-40"><span>40</span>Flak Corridor</a></li><li id="stage-41"><a href="#stage-41"><span>41</span>Gilded Barracks</a></li><li id="stage-42"><a href="#stage-42"><span>42</span>Directorate HQ</a></li></ul></article>
+<article><h3>Pollinator Hive</h3><p>Pollinator Network · Empress Apis of the Hive</p><ul><li id="stage-43"><a href="#stage-43"><span>43</span>Hex Cell One</a></li><li id="stage-44"><a href="#stage-44"><span>44</span>Wax Bastion</a></li><li id="stage-45"><a href="#stage-45"><span>45</span>Honeycomb Vault</a></li><li id="stage-46"><a href="#stage-46"><span>46</span>Nectar Core</a></li><li id="stage-47"><a href="#stage-47"><span>47</span>Royal Apiaries</a></li><li id="stage-48"><a href="#stage-48"><span>48</span>Queen Bee Citadel</a></li></ul></article>
+<article><h3>Grand Gobble</h3><p>The Grand Gobble · Marshal Gobblecrest</p><ul><li id="stage-49"><a href="#stage-49"><span>49</span>Parade Avenue</a></li><li id="stage-50"><a href="#stage-50"><span>50</span>Crossbow Plaza</a></li><li id="stage-51"><a href="#stage-51"><span>51</span>Gobble Ramparts</a></li><li id="stage-52"><a href="#stage-52"><span>52</span>Relic Sanctum</a></li><li id="stage-53"><a href="#stage-53"><span>53</span>Double Ring</a></li><li id="stage-54"><a href="#stage-54"><span>54</span>Turkey Grand Hall</a></li></ul></article>
+<article><h3>Ironbeak Empire</h3><p>Ironbeak Dominion · Emperor Ironbeak · Solar Colossus</p><ul><li id="stage-55"><a href="#stage-55"><span>55</span>Steel Vanguard</a></li><li id="stage-56"><a href="#stage-56"><span>56</span>Obsidian Gate</a></li><li id="stage-57"><a href="#stage-57"><span>57</span>Sunbeam Spire</a></li><li id="stage-58"><a href="#stage-58"><span>58</span>Twin Sunbeams</a></li><li id="stage-59"><a href="#stage-59"><span>59</span>Crown Redoubt</a></li><li id="stage-60"><a href="#stage-60"><span>60</span>The Ironbeak Palace</a></li></ul></article>
+<article><h3>Sunwind</h3><p>Kite Corsairs · Captain Crosswind</p><ul><li id="stage-61"><a href="#stage-61"><span>61</span>Slip the Mooring</a></li><li id="stage-62"><a href="#stage-62"><span>62</span>Paper Sun</a></li><li id="stage-63"><a href="#stage-63"><span>63</span>Port Tack</a></li><li id="stage-64"><a href="#stage-64"><span>64</span>The Quiet Flare</a></li><li id="stage-65"><a href="#stage-65"><span>65</span>Kitewake</a></li><li id="stage-66"><a href="#stage-66"><span>66</span>Galleon of Light</a></li></ul></article>
+<article><h3>Brine Moon</h3><p>Kelp Divers · Matron of the Deep</p><ul><li id="stage-67"><a href="#stage-67"><span>67</span>Blue Cracks</a></li><li id="stage-68"><a href="#stage-68"><span>68</span>Salt Lanterns</a></li><li id="stage-69"><a href="#stage-69"><span>69</span>Bubble Lift</a></li><li id="stage-70"><a href="#stage-70"><span>70</span>Midnight Snow</a></li><li id="stage-71"><a href="#stage-71"><span>71</span>Frost Marina</a></li><li id="stage-72"><a href="#stage-72"><span>72</span>The Warm Current</a></li></ul></article>
+<article><h3>Halo Gardens</h3><p>Moss Pilots · The Upside-Down Gardener</p><ul><li id="stage-73"><a href="#stage-73"><span>73</span>Rimward</a></li><li id="stage-74"><a href="#stage-74"><span>74</span>Canopy Lane</a></li><li id="stage-75"><a href="#stage-75"><span>75</span>The Long Lawn</a></li><li id="stage-76"><a href="#stage-76"><span>76</span>Rain in Reverse</a></li><li id="stage-77"><a href="#stage-77"><span>77</span>Applefall</a></li><li id="stage-78"><a href="#stage-78"><span>78</span>Sky Orchard</a></li></ul></article>
+<article><h3>First Chorus</h3><p>Glasslings · Ambassador Peep</p><ul><li id="stage-79"><a href="#stage-79"><span>79</span>Open Channel</a></li><li id="stage-80"><a href="#stage-80"><span>80</span>Radio Silence</a></li><li id="stage-81"><a href="#stage-81"><span>81</span>Three Little Notes</a></li><li id="stage-82"><a href="#stage-82"><span>82</span>Doppler Waltz</a></li><li id="stage-83"><a href="#stage-83"><span>83</span>Perfect Fifth</a></li><li id="stage-84"><a href="#stage-84"><span>84</span>The Answer</a></li></ul></article>
+<article><h3>Pulsar Rodeo</h3><p>Clock Wranglers · Sheriff High Noon</p><ul><li id="stage-85"><a href="#stage-85"><span>85</span>Tick Country</a></li><li id="stage-86"><a href="#stage-86"><span>86</span>Blueshift Bay</a></li><li id="stage-87"><a href="#stage-87"><span>87</span>Pendulum Pass</a></li><li id="stage-88"><a href="#stage-88"><span>88</span>Skip a Beat</a></li><li id="stage-89"><a href="#stage-89"><span>89</span>Sundown Twice</a></li><li id="stage-90"><a href="#stage-90"><span>90</span>Midnight Bell</a></li></ul></article>
+<article><h3>Many Suns</h3><p>Mirror Bees · Queen Parhelion</p><ul><li id="stage-91"><a href="#stage-91"><span>91</span>Mirror Motel</a></li><li id="stage-92"><a href="#stage-92"><span>92</span>Honey Circuit</a></li><li id="stage-93"><a href="#stage-93"><span>93</span>Hot Side</a></li><li id="stage-94"><a href="#stage-94"><span>94</span>Lights Out</a></li><li id="stage-95"><a href="#stage-95"><span>95</span>Second Dawn</a></li><li id="stage-96"><a href="#stage-96"><span>96</span>Swarm Central</a></li></ul></article>
+<article><h3>Foldspace</h3><p>Crease Runners · Baron Backwards</p><ul><li id="stage-97"><a href="#stage-97"><span>97</span>Paper Sky</a></li><li id="stage-98"><a href="#stage-98"><span>98</span>Inside Out</a></li><li id="stage-99"><a href="#stage-99"><span>99</span>Elsewhere Station</a></li><li id="stage-100"><a href="#stage-100"><span>100</span>Yesterday’s Lunch</a></li><li id="stage-101"><a href="#stage-101"><span>101</span>The Short Way</a></li><li id="stage-102"><a href="#stage-102"><span>102</span>A Door in a Door</a></li></ul></article>
+<article><h3>Star Cradle</h3><p>Dust Shepherds · The Lullaby Giant</p><ul><li id="stage-103"><a href="#stage-103"><span>103</span>Silk Cloud</a></li><li id="stage-104"><a href="#stage-104"><span>104</span>Rose Pillars</a></li><li id="stage-105"><a href="#stage-105"><span>105</span>Stellar Snow</a></li><li id="stage-106"><a href="#stage-106"><span>106</span>Two Blue Dwarfs</a></li><li id="stage-107"><a href="#stage-107"><span>107</span>Hush Point</a></li><li id="stage-108"><a href="#stage-108"><span>108</span>Little Big Bang</a></li></ul></article>
+<article><h3>Lightweave</h3><p>Threadkeepers · The Last Cartographer</p><ul><li id="stage-109"><a href="#stage-109"><span>109</span>Pull a Thread</a></li><li id="stage-110"><a href="#stage-110"><span>110</span>Needle Eye</a></li><li id="stage-111"><a href="#stage-111"><span>111</span>Dark Filament</a></li><li id="stage-112"><a href="#stage-112"><span>112</span>Lost Signals</a></li><li id="stage-113"><a href="#stage-113"><span>113</span>Old Light</a></li><li id="stage-114"><a href="#stage-114"><span>114</span>A Dot of Green</a></li></ul></article>
+<article><h3>Second Dawn</h3><p>The Shellbound · The First Chick</p><ul><li id="stage-115"><a href="#stage-115"><span>115</span>Last Horizon</a></li><li id="stage-116"><a href="#stage-116"><span>116</span>Shell Sea</a></li><li id="stage-117"><a href="#stage-117"><span>117</span>Fossil Songs</a></li><li id="stage-118"><a href="#stage-118"><span>118</span>Heartbeat</a></li><li id="stage-119"><a href="#stage-119"><span>119</span>One Small Crack</a></li><li id="stage-120"><a href="#stage-120"><span>120</span>The Very First Morning</a></li></ul></article>
+<!--/stages--></div>
+</section>
+<section class="availability"><div class="wrap">
+ <div><h2>Play Joe Town</h2><p><!--rel:versions-->iPhone and iPad 16.4 · Mac 31.2. Version 32.1 for all three devices is awaiting Apple’s approval. Version 32.6 is in testing.<!--/rel--></p></div>
+ <a class="btn primary" href="https://apps.apple.com/app/id6790244910">Get Joe Town · $9.99 ↗</a>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img src="images/orbit/crest.svg" alt="" width="48" height="48"><span>Joe Town</span></a>
+<nav aria-label="Footer"><a aria-current="page" href="fleet.html">Sky Fleet</a><a href="village.html">Village</a><a href="/#starflight">Starflight</a><a href="friends.html">Friends</a><a href="atlas.html">Star atlas</a><a href="playground.html">Playground</a><a href="press.html">Press kit</a><a href="privacy.html">Privacy</a><a href="https://www.design-prism.com/contact">Support</a></nav>
+<button class="textlink" hidden id="page-motion">Pause motion</button><small>© 2026 Design Prism</small></div></footer>
+<dialog id="menu" aria-label="Navigation"><div class="menu-title"><strong>Explore Joe Town</strong><button class="round close" aria-label="Close menu"><svg aria-hidden="true" class="icon"><use href="images/icons.svg#i-close"></use></svg></button></div>
+ <nav aria-label="Mobile"><a href="/#game">Gameplay</a><a class="new-link" aria-current="page" href="fleet.html">Sky Fleet</a><a href="village.html">Village</a><a href="friends.html">Friends</a><a href="atlas.html">Atlas</a><a href="/#flock">The Flock</a><a href="/#faq">FAQ</a></nav>
+</dialog>
+<noscript><style>.menu{display:none}.mast nav{display:flex;flex-wrap:wrap;height:auto}.mast .wrap{height:auto;flex-wrap:wrap;padding:18px 0}.mast{position:relative}</style></noscript>
+</body></html>

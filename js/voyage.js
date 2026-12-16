@@ -89,7 +89,7 @@
       },
       { rootMargin: '0px 0px 20px' },
     );
-    document.querySelectorAll('main>section').forEach((el) => observer.observe(el));
+    document.querySelectorAll('main>section,main>.discover').forEach((el) => observer.observe(el));
   }
   const line = document.createElement('div');
   line.className = 'travel-progress';

@@ -10,7 +10,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "press.html", "atlas.html", "friends.html", "llms.txt")
+PAGES = ("index.html", "press.html", "atlas.html", "friends.html", "fleet.html", "village.html", "llms.txt")
 MARK = re.compile(r"<!--rel:([a-z-]+)-->(.*?)<!--/rel-->", re.S)
 PLATFORMS = {"ios": "iPhone and iPad", "mac": "Mac"}
 
@@ -28,6 +28,8 @@ def copy(data):
             return "on iPhone, iPad and Mac"
         if names:
             return "on " + names[0]
+        if version in data.get("review", {}).values():
+            return "awaiting Apple’s approval"
         return "in testing"
 
     facts = " · ".join(f"{label} {data[platform]}" for platform, label in PLATFORMS.items()) + "."
@@ -43,11 +45,13 @@ def copy(data):
     if testing and key(testing) > max(key(data[p]) for p in PLATFORMS):
         facts += f" Version {testing} is in testing."
     flight = f'Starflight is {available("24.0")}. It expands the campaign from 60 to 120 stages across 20 Hall levels.'
-    wardrobe = (f'Picnics are {available("23.0")}. '
-                f'The candy village is {available("30.0")}. The Tailor and its 18 outfits are {available("31.0")}.')
+    wardrobe = (f'Picnics, the candy village and the original 18 Tailor looks are {available("31.0")}. '
+                f'The full collection of 42 is {available("32.4")}.')
     label = "31.2 preview" if available("31.2") == "in testing" else "Joe Town 31.2"
-    cards = "32.1 preview" if available("32.1") == "in testing" else "Joe Town 32.1"
-    return {"cards": cards, "friends": "Island Cards (32.1) are " + available("32.1") + ".", "art": label, "versions": facts, "flight": flight, "wardrobe": wardrobe,
+    cards = "32.1 preview" if not available("32.1").startswith("on ") else "Joe Town 32.1"
+    fleet = "32.6 preview" if not available("32.6").startswith("on ") else "Joe Town 32.6"
+    sunlit = "33.0 preview" if not available("33.0").startswith("on ") else "Joe Town 33.0"
+    return {"sunlit": sunlit, "fleet": fleet, "cards": cards, "friends": "Island Cards (32.1) are " + available("32.1") + ".", "art": label, "versions": facts, "flight": flight, "wardrobe": wardrobe,
             "preview": "Joe Town 31.2 is " + available("31.2") + "."}
 
 

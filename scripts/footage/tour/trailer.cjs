@@ -4,17 +4,20 @@ const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const dir = process.env.CAP;
 const shots = [
-  ['tour/orchard', 0.4, 4, 'Build a village for chickens'],
-  ['sunrise/picnic', 0.7, 3, 'Sweep up the harvest'],
+  ['tour/orchard', 0.4, 3, 'Build a village for chickens'],
+  ['sunrise/picnic', 0.7, 2.5, 'Sweep up the harvest'],
   ['orbit/island', 2, 3, 'Survey the whole island'],
-  ['candy/tailor', 2, 3.5, 'Choose from 18 looks'],
-  ['sunrise/picnic', 7.4, 3.5, 'Make friends over a picnic'],
-  ['tour/street', 3, 3, 'Bring the streetcars to town'],
-  ['tour/squad', 0.9, 5, 'Lead your flock on a raid'],
-  ['tour/launch', 0.6, 3.5, 'Take off for orbit'],
-  ['sunrise/starflight', 7.8, 4.5, 'Plot a course through the stars'],
-  ['tour/world', 1.4, 4, 'Raise the World Egg'],
-  ['orbit/share', 0, 3, ''],
+  ['fleet/express', 2.7, 3.5, 'Catch the Christmas Express'],
+  ['fleet/carol', 0.8, 3, 'Choose from 42 looks'],
+  ['fleet/flutter', 5.3, 2, 'Watch Joe flutter'],
+  ['tour/street', 3, 2, 'Build a city'],
+  ['fleet/fox', 0.35, 2.5, 'Pick a floating fort'],
+  ['fleet/fox', 10, 3.5, 'Challenge the Fox King'],
+  ['fleet/wars', 7.55, 2.5, 'Join the Flock Wars'],
+  ['tour/launch', 0.6, 3, 'Take off for orbit'],
+  ['sunrise/starflight', 7.8, 3.5, 'Chart a route through the stars'],
+  ['tour/world', 1.4, 3, 'Raise the World Egg'],
+  ['fleet/share', 0, 3, ''],
 ];
 async function build() {
   const b = await chromium.launch();

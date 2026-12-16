@@ -104,7 +104,7 @@ async function run(engine, width, height, mode) {
     }
     if (mode === 'nojs' || mode === 'layout' || mode === 'offline-fonts') {
       assert(await p.locator('.actions a').first().isVisible());
-      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 22);
+      if (mode === 'nojs') assert.equal(await p.locator('.shelf a:visible').count(), 29);
       return;
     }
     assert(!hits.some(([url]) => /\.(mp4|m4a|webm)$/.test(url)));
@@ -114,10 +114,11 @@ async function run(engine, width, height, mode) {
     );
     const click = async (s) => p.locator(s).first().click();
     for (const [button, scene] of [
+      ['.forward', 'pilot'],
       ['.forward', 'commander'],
       ['.forward', 'settlement'],
       ['.forward', 'launch'],
-      ['.forward', 'pilot'],
+      ['.forward', 'admiral'],
       ['.back', 'launch'],
     ]) {
       await click(button);
@@ -149,8 +150,8 @@ async function run(engine, width, height, mode) {
     assert.equal(await p.locator('#sound').getAttribute('aria-pressed'), 'true');
     await click('#sound');
     const clips = await p.locator('.shelf a').evaluateAll((links) => links.map((link) => link.dataset.movie));
-    assert.equal(clips.length, 22);
-    assert.equal(new Set(clips).size, 22);
+    assert.equal(clips.length, 29);
+    assert.equal(new Set(clips).size, 29);
     await click('.deck');
     assert.match(await p.locator('.mail-index span').textContent(), /Sunset/);
     await click('.mail-index button:last-child');
@@ -159,11 +160,14 @@ async function run(engine, width, height, mode) {
     await p.waitForFunction(() => document.querySelector('video').currentTime > 0.03);
     assert.equal(await p.locator('#clip-list').inputValue(), 'gameplay');
     await click('#previous-film');
-    assert.equal(await p.locator('#clip-list').inputValue(), 'island');
-    await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'spot');
     await click('#previous-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'express');
+    await click('#previous-film');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'fox');
+    await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), clips.at(-1));
+    await click('#next-film');
     await click('#next-film');
     await click('#next-film');
     await click('#next-film');
@@ -294,11 +298,16 @@ async function run(engine, width, height, mode) {
       await click('#advance');
     }
     await click('#restore');
-    assert.equal(await p.locator('#rack button').count(), 18);
+    assert.equal(await p.locator('#rack button').count(), 42);
+    assert.equal(await p.locator('#rack button:visible').count(), 8);
+    await click('.collections button:last-child');
+    assert.equal(await p.locator('#rack button:visible').count(), 18);
+    await click('.collections button:nth-child(2)');
+    assert.equal(await p.locator('#rack button:visible').count(), 16);
     await click('#rack button:last-child');
     await click('.next');
     await p.waitForFunction(() =>
-      document.querySelector('#model span').style.backgroundImage.includes('turn17'),
+      document.querySelector('#model span').style.backgroundImage.includes('turn41'),
     );
     await p.locator('#model').press('ArrowLeft');
     assert.equal(await p.locator('#model').getAttribute('aria-valuenow'), '0');
@@ -308,6 +317,7 @@ async function run(engine, width, height, mode) {
       names.add(await p.locator('#name').inputValue());
     }
     assert.equal(names.size, 14);
+    await click('.collections button:nth-child(2)');
     await p.locator('#name').fill('PrivateName');
     await click('#rack button:last-child');
     const [download] = await Promise.all([p.waitForEvent('download'), click('#save')]);
@@ -367,16 +377,70 @@ async function run(engine, width, height, mode) {
       );
     }
     if (mode === 'normal') {
-      for (let page of ['friends', 'atlas', 'press', 'privacy', 'playground']) {
+      for (let page of ['fleet', 'village', 'friends', 'atlas', 'press', 'privacy', 'playground']) {
         await p.goto(base + page + '.html', { timeout: 20000 });
         await p.waitForTimeout(350);
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
-        if (['friends', 'atlas'].includes(page) && engine === 'chromium' && process.env.AXE) {
+        if (
+          ['fleet', 'village', 'friends', 'atlas'].includes(page) &&
+          engine === 'chromium' &&
+          process.env.AXE
+        ) {
           await p.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
           const violations = await p.evaluate(async () =>
             (await axe.run()).violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
           );
           assert.deepEqual(violations, []);
+        }
+        if (page === 'fleet') {
+          assert.equal(await p.locator('#index-list li').count(), 120);
+          const mapFits = await p.evaluate(() => {
+            const box = document.querySelector('.airspace').getBoundingClientRect();
+            return [...document.querySelectorAll('#ports button')].every((el) => {
+              const target = el.getBoundingClientRect();
+              return target.left >= box.left && target.right <= box.right;
+            });
+          });
+          assert(mapFits, 'Every fort should fit inside the chart');
+          await click('#ports button:nth-child(3)');
+          assert.equal(await p.locator('#fort').textContent(), 'Timber Watch');
+          await click('#captain');
+          assert.equal(await p.locator('#gold').textContent(), '1,920');
+          await click('#cleared');
+          assert.equal(await p.locator('#gold').textContent(), '288');
+          await click('#prev-sector');
+          await click('#captain');
+          assert.equal(await p.locator('#fort').textContent(), 'The Very First Morning');
+          assert.equal(await p.locator('#related').getAttribute('href'), 'atlas.html#hall-20');
+          await p.fill('#fort-search', '73');
+          await click('#index-list li:visible a');
+          assert.equal(await p.locator('#related').getAttribute('href'), 'atlas.html#hall-13');
+          await click('#rivals button:nth-child(3)');
+          assert.match(await p.locator('#verdict').textContent(), /three stars/);
+          await click('#rivals button:nth-child(2)');
+          assert.match(await p.locator('#verdict').textContent(), /Correct/);
+          await click('#rematch');
+          assert.match(await p.locator('#verdict').textContent(), /Fleet 02/);
+        }
+        if (page === 'village') {
+          await click('[data-hall="9"]');
+          await click('#old-town');
+          assert.match(await p.locator('.sun-track img').getAttribute('src'), /sun-old9/);
+          await click('[data-hall="20"]');
+          assert(await p.locator('#old-town').isHidden());
+          await click('.dock-links a:nth-child(3)');
+          assert.match(await p.locator('.dock-shot img').getAttribute('src'), /sun-Tailor/);
+          await click('#post');
+          assert.equal(await p.locator('.winter-view input').inputValue(), '100');
+          assert(await p.locator('#sleigh').isVisible());
+          await p.locator('.winter-view input').press('Home');
+          assert(await p.locator('#sleigh').isHidden());
+          assert.match(await p.locator('#total').textContent(), /823,600 gold/);
+          await p.selectOption('#to-land', '1');
+          await p.selectOption('#from-land', '4');
+          assert.match(await p.locator('#total').textContent(), /432,000 gold/);
+          await p.locator('#coop-level').press('End');
+          assert.match(await p.locator('#egg-pay').textContent(), /32,000/);
         }
         if (page === 'friends') {
           for (const button of await p.locator('.visit-steps button').all()) {
