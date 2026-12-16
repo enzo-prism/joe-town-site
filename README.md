@@ -4,13 +4,17 @@ Static HTML, CSS and JavaScript. Serve the repository root. No build step or run
 
 ## Validate a change
 
+Run `python3 scripts/version_assets.py` after editing CSS or JavaScript. Commit the updated HTML with the assets. This keeps returning phones from combining a new script with a cached stylesheet.
+
 ```sh
 python3 scripts/validate_site.py
 git diff --check
 python3 -m http.server 8317 --bind 127.0.0.1
 ```
 
-In a second terminal run `node scripts/browser_tests.cjs` and `node scripts/fleet_tests.cjs` with Playwright, Chromium and WebKit installed. Set `AXE=1` with axe-core installed to check accessibility. Set `BASE=https://gojoetown.com/` to exercise production. Analytics is stubbed in these checks. A server supporting byte ranges gives the best video coverage.
+In a second terminal run `node scripts/browser_tests.cjs`, `node scripts/fleet_tests.cjs` and `node scripts/mobile_tests.cjs` with Playwright, Chromium and WebKit installed. Set `AXE=1` with axe-core installed to check accessibility. Set `BASE=https://gojoetown.com/` to exercise production. Analytics is stubbed in these checks. A server supporting byte ranges gives the best video coverage.
+
+The phone suite checks swiping in Chromium, touch navigation in both engines, playback across rotation, short-screen menus, control sizes, the land table and search with the keyboard. For release checks use Safari on iOS as well. Open Gameplay with the toolbar expanded, change clips, rotate during playback and check search with the software keyboard.
 
 ## Update availability
 

@@ -205,9 +205,9 @@ async function run(engine, width, height, mode) {
       assert(await p.locator('#films-' + i).isVisible());
     }
     if (width <= 700) {
-      await click('.movies .pager:not([hidden]) button:last-child');
+      await click('.movies .pager:not([hidden]) > button:last-child');
       await p.waitForFunction(() => document.querySelector('#films-4').scrollLeft > 150);
-      await click('.movies .pager:not([hidden]) button:first-child');
+      await click('.movies .pager:not([hidden]) > button:first-child');
       await p.waitForFunction(() => document.querySelector('#films-4').scrollLeft < 2);
       await p.locator('#guide select').selectOption('7');
       await p.waitForFunction(() => document.querySelector('.pages').scrollLeft > 1700);

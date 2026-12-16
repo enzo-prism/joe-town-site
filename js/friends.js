@@ -34,9 +34,6 @@
   gallery.hidden = false;
   show(0);
   $('#zoom .close').onclick = () => zoom.close();
-  zoom.onclick = (e) => {
-    if (e.target === zoom) zoom.close();
-  };
   // Local postcard renderer. No invite codes, URLs or player data are read.
   const canvas = $('.letter canvas');
   const ctx = canvas.getContext('2d');

@@ -42,7 +42,8 @@
     btn.onclick = () => {
       search.value = panel.querySelector('h2').textContent;
       filter();
-      search.focus({ preventScroll: true });
+      // Opening the keyboard here obscures the very results the visitor asked for.
+      document.querySelector('.stage-index li:not([hidden]) a')?.focus({ preventScroll: true });
       log.scrollIntoView();
     };
     panel.append(btn);
@@ -60,12 +61,10 @@
     stepper.querySelector('span').textContent = 'World ' + String(selected + 1).padStart(2, '0') + ' / 10';
     if (!reduced()) {
       panel.animate([{ opacity: 0.35, translate: '0 8px' }, {}], { duration: 300, easing: 'ease-out' });
-      panel
-        .querySelector('img')
-        .animate([{ scale: 0.65, rotate: '-8deg' }, {}], {
-          duration: 490,
-          easing: 'cubic-bezier(.2,.85,.2,1.18)',
-        });
+      panel.querySelector('img').animate([{ scale: 0.65, rotate: '-8deg' }, {}], {
+        duration: 490,
+        easing: 'cubic-bezier(.2,.85,.2,1.18)',
+      });
     }
   }
   function load() {

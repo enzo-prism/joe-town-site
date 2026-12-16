@@ -1960,3 +1960,14 @@ html:not(.js) [data-meter-pull] { display: none; }
 .dock-text span{color:#c4d0dd}
 .dock .dock-get{border:0;border-radius:0;color:#090c10;background:#ff702c;box-shadow:none}
 .hero .btn::before,.site-header .btn::before,.dock .btn::before{display:none}
+
+@media (max-width: 800px) {
+  .site-header .brand, .site-header .sound-toggle, .site-header .nav-toggle,
+  .hero .hud-chip, .motion-toggle, .replay, .era-tab, .btn.btn-small,
+  .hour-dial input, .rail-dots button, .site-footer a { min-height: 44px; }
+  .site-header .brand { font-size: 21px; white-space: nowrap; }
+  .site-header .sound-toggle, .rail-dots button { min-width: 44px; }
+  .js .rail-dots { flex-wrap: wrap; }
+  .site-footer a, .hero .hud-chip { display: inline-flex; align-items: center; }
+  .hour-dial input { font-size: 16px; }
+}

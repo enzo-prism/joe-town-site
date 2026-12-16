@@ -1093,3 +1093,111 @@
     padding-block: 44px;
   }
 }
+
+/* Keep the close button in reach with the browser bars expanded. */
+#menu {
+  padding: 0 16px max(6px, env(safe-area-inset-bottom));
+  max-height: 96dvh;
+  max-width: 96vw;
+}
+#menu .menu-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #10161e;
+  padding-block: 12px;
+  margin: 0;
+}
+#menu nav {
+  align-items: stretch;
+  gap: 5px;
+}
+#menu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: clamp(16px, 4.7vw, 19px);
+}
+#menu nav small {
+  grid-column: 1/-1;
+  color: var(--orange);
+  margin-block: 12px 4px;
+}
+#menu .destination {
+  background-color: #202d3b;
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 36px;
+  padding-right: 42px;
+  min-height: 54px;
+}
+#menu .destination[aria-current] {
+  box-shadow: inset 3px 0 var(--orange);
+  color: var(--orange);
+}
+#menu [href='fleet.html'] {
+  background-image: url(../images/fleet/fox-king.webp);
+}
+#menu [href='village.html'] {
+  background-image: url(../images/fleet/sun-dock_build.webp);
+}
+#menu [href='friends.html'] {
+  background-image: url(../images/fleet/noel_post.webp);
+}
+#menu [href='atlas.html'] {
+  background-image: url(../images/islands/satellite.webp);
+}
+#menu .settings {
+  margin-top: 4px;
+}
+@media (max-height: 600px) and (min-width: 560px) {
+  #menu {
+    width: min(92vw, 800px);
+  }
+  #menu nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #menu .menu-title {
+    padding-block: 6px;
+  }
+  #menu nav small {
+    margin-block: 4px;
+  }
+}
+@media (max-width: 700px) and (min-height: 540px) {
+  .finder {
+    position: sticky;
+    z-index: 2;
+    top: var(--bar);
+    margin: 18px 0;
+    padding-block: 8px;
+    gap: 4px;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+  }
+  .finder label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stage-index,
+  .stage-index a {
+    scroll-margin-top: 120px;
+  }
+  .stage-index article p {
+    margin-block: 4px;
+  }
+  .stage-index {
+    gap: 14px;
+  }
+  .stage-index h3 {
+    font-size: 26px;
+  }
+  #stages .finder > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -15,6 +15,13 @@ Enzo asked for a tougher strategy identity on December 13, 2026. The blocky floc
 - Use native links for store, MP4 and full-screen capture destinations. The enhanced player adds an optional queue, direct clip selection and a link into a related activity. Audio starts off. Pause background music while playing a film and when the page is hidden.
 - Preserve the archived Playground scenes and old section links. Its navigation, entry screen and footer carry the new identity. The homepage uses orbit.css and orbit.js. The new pages share voyage.css, voyage.js and fleet.css with the homepage. Respect the saved motion preference and reduced motion. Keep content visible before animation starts.
 
+## Mobile interactions
+
+- Keep the current preview, its thumbnail and the counter in sync across swipe, genre changes and rotation. Selecting a thumbnail previews a clip. Tapping the large poster starts playback. Opening the trailer from the hero leaves the gallery alone.
+- In landscape, keep the video and playback controls side by side. Leave room for the safe areas and keep the close control reachable on short screens.
+- Put section shortcuts first in the menu and keep the four illustrated destinations in the same order. Keep motion preferences available in the menu on phones.
+- Give standalone controls at least 44 CSS pixels of height and use 16px or larger text for phone input fields. Keep campaign search accessible while browsing long lists. Jumping to a group of results should leave the keyboard closed.
+
 ## Gameplay contract
 
 The reference is [Joe Town 33.0](https://github.com/enzo-prism/joe-town/tree/a75edf2c1b4de05f7398836a8490dd139e6038f0). On December 15, 2026 Apple showed iPhone and iPad 16.4 and Mac 31.2 for sale. Both platforms had 32.1 waiting for review and 32.6 in internal testing (iOS build 153 and Mac build 154). Recheck release.json with Apple before promoting preview copy. Keep recording versions intact.

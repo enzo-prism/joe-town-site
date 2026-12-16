@@ -844,9 +844,22 @@
   #land .chart-foot {
     gap: 0 12px;
   }
+  .plan label {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+  }
   .plan select {
-    font-size: 14px;
-    max-width: 72%;
+    width: 100%;
+    font-size: 16px;
+  }
+  .scroll-table :is(th, td) {
+    padding-inline: 2px;
+    letter-spacing: normal;
+  }
+  .scroll-table thead th {
+    white-space: normal;
+    vertical-align: bottom;
   }
   .collections {
     gap: 12px;
@@ -882,6 +895,7 @@
 #ports span {
   justify-self: center;
 }
+.plan select,
 .helm select {
   appearance: none;
   border-radius: 0;
@@ -892,6 +906,7 @@
   padding-right: 30px;
 }
 @media (max-width: 400px) {
+  .plan select,
   .helm select {
     font-size: 16px;
     padding-inline: 4px 18px;
@@ -903,7 +918,8 @@
     font-size: 10px;
   }
 }
-.plan select {
+.plan select,
+#coop-level {
   min-height: 46px;
 }
 .sunlit {

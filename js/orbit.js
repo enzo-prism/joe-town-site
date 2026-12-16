@@ -78,35 +78,8 @@
     track('sound_toggle', { on: sound });
   };
   document.addEventListener('visibilitychange', syncMusic);
-  const routes = all('.mast nav a').map((link) => link.cloneNode(true));
-  for (const [href, title, index] of [
-    ['#starflight', 'Starflight', 4],
-    ['#civilization', 'Civilization', 2],
-    ['#squad', 'Squad planner', 5],
-    ['#guide', 'Field guide', 6],
-    ['#modes-guide', 'Lantern Roads', 8],
-    ['#versions', 'Versions', 10],
-  ]) {
-    const link = document.createElement('a');
-    link.href = href;
-    link.textContent = title;
-    routes.splice(index, 0, link);
-  }
-  $('#menu nav').replaceChildren(...routes);
-  const narrow = matchMedia('(max-width: 1050px)');
-  function controls() {
-    $(narrow.matches ? '.settings' : 'footer .wrap').append($('#motion'));
-    if (!narrow.matches) menu.close();
-  }
-  controls();
-  narrow.addEventListener('change', controls);
-  $('.menu').onclick = () => menu.showModal();
-  all('#menu a').forEach((a) => (a.onclick = () => menu.close()));
-  for (const dialog of [menu, player, $('#screen'), $('#arcade')]) {
+  for (const dialog of [player, $('#screen'), $('#arcade')]) {
     dialog.querySelector('.close').onclick = () => dialog.close();
-    dialog.onclick = (e) => {
-      if (e.target === dialog && dialog.id !== 'arcade') dialog.close();
-    };
   }
   // Browsers can preload offscreen images before stylesheets establish section heights.
   // Keep secondary artwork inert until the section approaches the viewport.
@@ -368,13 +341,16 @@
   const playlist = $('#clip-list');
   // Native scrolling keeps vertical page gestures, pinch zoom and trackpads working.
   // The controls offer the same choices without requiring a swipe.
+  const counter = document.createElement('output');
+  counter.className = 'clip-count';
+  $('#movie-title').after(counter);
   function pager(track, name, topics = false) {
     const slides = [...track.children];
     const controls = document.createElement('div');
     controls.className = 'pager';
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', name + ' navigation');
-    const readout = document.createElement(topics ? 'select' : 'output');
+    const readout = document.createElement(topics ? 'select' : 'div');
     if (topics) {
       readout.setAttribute('aria-label', 'Choose a guide topic');
       slides.forEach((slide, i) => {
@@ -382,6 +358,22 @@
         readout.append(new Option(i + 1 + ' / ' + slides.length + '  ·  ' + label, i));
       });
       readout.onchange = () => go(readout.selectedIndex);
+    } else {
+      readout.className = 'filmstrip';
+      slides.forEach((slide, i) => {
+        const pick = document.createElement('button');
+        pick.setAttribute(
+          'aria-label',
+          'Preview ' + (i + 1) + ': ' + slide.querySelector('strong').textContent,
+        );
+        pick.setAttribute('aria-controls', track.id);
+        pick.onclick = () => go(i);
+        const poster = slide.querySelector('img').cloneNode();
+        poster.alt = '';
+        poster.loading = 'lazy';
+        pick.append(poster);
+        readout.append(pick);
+      });
     }
     function arrow(label, symbol, step) {
       const button = document.createElement('button');
@@ -393,9 +385,10 @@
       return button;
     }
     let active = 0;
-    function go(index) {
+    function go(index, animate = true) {
       const target = (index + slides.length) % slides.length;
-      track.scrollTo({ left: target * stride(), behavior: motion ? 'smooth' : 'instant' });
+      const smooth = motion && animate && Math.abs(target - active) === 1;
+      track.scrollTo({ left: target * stride(), behavior: smooth ? 'smooth' : 'instant' });
       show(target);
     }
     function stride() {
@@ -403,32 +396,43 @@
     }
     function show(index) {
       active = index;
-      if (!topics) slides.forEach((slide, i) => slide.classList.toggle('current', i === index));
-      if (topics) readout.selectedIndex = index;
-      else readout.textContent = 'Clip ' + (index + 1) + ' of ' + slides.length;
+      if (topics) {
+        readout.selectedIndex = index;
+        return;
+      }
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('current', i === index);
+        press(readout.children[i], i === index);
+      });
+      if (track.hidden) return;
+      counter.textContent = 'Clip ' + (index + 1) + ' / ' + slides.length;
+      const pick = readout.children[index];
+      readout.scrollLeft = pick.offsetLeft - (readout.clientWidth - pick.offsetWidth) / 2;
     }
     controls.append(arrow('Previous', '‹', -1), readout, arrow('Next', '›', 1));
     track.before(controls);
     track.classList.add('swipe');
     show(0);
-    let pending = false;
-    phone.addEventListener('change', () => {
-      if (phone.matches && !track.hidden) track.scrollLeft = active * stride();
+    // A hidden genre has zero stride. Restore only once its phone layout exists again.
+    const resize = new ResizeObserver(() => {
+      if (phone.matches && track.clientWidth) go(active, false);
     });
+    resize.observe(track);
+    let pending = false;
     track.addEventListener('scroll', () => {
       if (pending) return;
       pending = true;
       requestAnimationFrame(() => {
         pending = false;
-        if (!track.clientWidth || !phone.matches) return;
+        if (!track.clientWidth || !phone.matches || !stride()) return;
         const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / stride())));
         if (index !== active) show(index);
       });
     });
-    return controls;
+    return { controls, go, restore: () => go(active, false) };
   }
   const movieControls = shelves.map((shelf) => pager(shelf, 'preview'));
-  pager($('.pages'), 'topic', true);
+  const guidePager = pager($('.pages'), 'topic', true);
   // Horizontal scrollers can cause the browser to fetch the entire guide at launch.
   // Keep its native links and reserve the image dimensions until the guide approaches.
   const guide = $('.pages');
@@ -460,7 +464,7 @@
     article.prepend(snapshot);
     article.querySelector('summary').textContent = 'How it works';
     button.onclick = () => {
-      $('#guide select').value = String(i);
+      guidePager.go(i, false);
       openTopic(i);
     };
     topicList.append(button);
@@ -476,9 +480,10 @@
   phone.addEventListener('change', () => openTopic(Number($('#guide select').value)));
   function browse(index) {
     shelves.forEach((el, i) => {
-      movieControls[i].hidden = el.hidden = i !== index;
+      movieControls[i].controls.hidden = el.hidden = i !== index;
       press(groups[i], i === index);
     });
+    if (phone.matches) movieControls[index].restore();
   }
   shelves.forEach((el, i) => {
     groups[i].onclick = () => browse(i);
@@ -499,10 +504,17 @@
     ['#starflight', 'Play Starflight'],
   ];
   $('#try-it').onclick = () => player.close();
+  let fromShelf = false;
   function playFilm(index) {
     const link = films[(index + films.length) % films.length];
     const id = link.dataset.movie;
     playlist.value = id;
+    if (fromShelf) {
+      const shelf = link.closest('.shelf');
+      const group = shelves.indexOf(shelf);
+      if (shelf.hidden) browse(group);
+      movieControls[group].go([...shelf.children].indexOf(link), false);
+    }
     const [target, label] =
       id === 'fox'
         ? ['fleet.html#stage-6', 'Scout the Fox King']
@@ -537,6 +549,7 @@
       (a.onclick = (e) => {
         if (!player.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        fromShelf = phone.matches && !!a.closest('.shelf');
         playFilm(films.findIndex((link) => link.dataset.movie === a.dataset.movie));
       }),
   );
@@ -556,6 +569,9 @@
     video.removeAttribute('poster');
     video.load();
     $('#continuous').checked = false;
+    if (fromShelf && phone.matches) {
+      $('.shelf:not([hidden]) .current').focus({ preventScroll: true });
+    }
     syncMusic();
   };
 

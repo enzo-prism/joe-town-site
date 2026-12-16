@@ -1884,11 +1884,6 @@ dialog h2,
     justify-content: space-between;
     margin-bottom: 12px;
   }
-  .pager output {
-    text-transform: uppercase;
-    font: 500 12px var(--mono);
-    letter-spacing: 0.1em;
-  }
   .pager select {
     flex: 1;
     width: 0;
@@ -2149,7 +2144,7 @@ dialog h2,
     margin-top: 4px;
   }
   #arcade .controls .btn {
-    min-height: 40px;
+    min-height: 44px;
   }
   #arcade #status,
   #arcade #best,
@@ -2398,7 +2393,7 @@ dialog h2,
     align-items: center;
     width: min(100%, calc((100dvh - 54px) * 1.2 + 18vw));
     margin-block: auto;
-    gap: 6px 10px;
+    gap: 3px 10px;
   }
   #arcade .meters {
     flex-wrap: wrap;
@@ -2429,6 +2424,9 @@ dialog h2,
   }
   #arcade #route {
     height: 44px;
+    padding-inline: 7px 22px;
+    background-position: right 6px center;
+    font: 700 16px var(--display);
   }
   #arcade #lanes {
     gap: 0;
@@ -2622,7 +2620,7 @@ dialog h2,
     font-size: 12px;
   }
   .allocation select {
-    padding-inline: 6px;
+    padding-inline: 8px 30px;
   }
   #clear-squad {
     grid-area: 1/2;
@@ -2678,5 +2676,180 @@ dialog h2,
 @media (max-width: 900px) {
   .mission .textlink {
     display: none;
+  }
+}
+
+/* Native pickers with a full-size target on iOS. */
+.brand,
+.era-links button,
+.visit-steps button,
+.movie-note a.versions-link {
+  min-height: 44px;
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  text-overflow: ellipsis;
+}
+.clip-count {
+  display: none;
+}
+@media (max-width: 700px) {
+  #game {
+    padding-top: 24px;
+  }
+  #game .section-head > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  #game .kicker {
+    grid-column: 1/-1;
+    margin-bottom: 7px;
+  }
+  .clip-count {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font: 500 12px var(--mono);
+    color: var(--muted);
+  }
+  #game .genres {
+    margin-top: 6px;
+    gap: 2px;
+  }
+  .genres button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .movies .pager {
+    gap: clamp(3px, calc(5vw - 13px), 6px);
+    margin-bottom: 9px;
+  }
+  .filmstrip {
+    position: relative;
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    gap: clamp(3px, calc(5vw - 13px), 5px);
+    scrollbar-width: none;
+  }
+  .filmstrip::-webkit-scrollbar {
+    display: none;
+  }
+  .filmstrip button {
+    flex: 1 0 clamp(44px, 14.35vw, 84px);
+    height: 44px;
+    position: relative;
+    background: var(--slate);
+  }
+  .filmstrip img {
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.68;
+  }
+  .filmstrip [aria-pressed='true'] img {
+    opacity: 1;
+  }
+  .filmstrip [aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--orange);
+    box-shadow: inset 0 0 0 2px var(--black);
+  }
+  .filmstrip :focus-visible {
+    outline-offset: -5px;
+  }
+  #player,
+  #screen,
+  #zoom {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 14px max(8px, env(safe-area-inset-bottom));
+    border-inline: 0;
+    max-height: 96dvh;
+  }
+  #player > div,
+  #screen > div {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 10px;
+    background: #10161e;
+    margin-bottom: 0;
+  }
+  #player video {
+    width: calc(100% + 28px);
+    margin-inline: -14px;
+  }
+  #player .film-controls {
+    gap: 4px 8px;
+    margin-top: 8px;
+  }
+  #description {
+    margin: 12px 0 0;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #player[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(245px, 35vw, 360px);
+    grid-template-rows: auto auto auto auto 1fr;
+    align-items: start;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: var(--black);
+    border: 0;
+    gap: 0 14px;
+    padding: 0 max(12px, env(safe-area-inset-right)) 0 env(safe-area-inset-left);
+  }
+  #player video {
+    position: sticky;
+    top: 0;
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    object-fit: contain;
+    height: 100dvh;
+    max-height: none;
+    width: 100%;
+    margin: 0;
+  }
+  #player > div {
+    position: sticky;
+    background: var(--black);
+    top: 0;
+    z-index: 1;
+    padding-block: 8px;
+    margin: 0;
+  }
+  #player h2 {
+    font-size: 23px;
+  }
+  #player .film-controls {
+    grid-column: 2;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 0;
+  }
+  #player .film-controls label {
+    width: 100%;
+    justify-content: start;
+    font-size: 14px;
+  }
+  #player #description {
+    font-size: 14px;
+    margin: 4px 0 0;
+  }
+  #player #try-it {
+    margin-bottom: env(safe-area-inset-bottom);
   }
 }
