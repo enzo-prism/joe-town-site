@@ -52,7 +52,7 @@
           wars: 'Flock Wars',
           directory: 'Find a fort',
           dock: 'Village dock',
-          winter: 'Winter village',
+          newyear: 'New Year’s',
           land: 'Land planner',
           coop: 'Lucky Coop',
           'post-office': 'Postcard maker',

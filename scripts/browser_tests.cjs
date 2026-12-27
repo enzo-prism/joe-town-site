@@ -162,7 +162,7 @@ async function run(engine, width, height, mode) {
     await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'spot');
     await click('#previous-film');
-    assert.equal(await p.locator('#clip-list').inputValue(), 'express');
+    assert.equal(await p.locator('#clip-list').inputValue(), 'eggdrop');
     await click('#previous-film');
     assert.equal(await p.locator('#clip-list').inputValue(), 'fox');
     await click('#previous-film');
@@ -424,17 +424,24 @@ async function run(engine, width, height, mode) {
         }
         if (page === 'village') {
           await click('[data-hall="9"]');
-          await click('#old-town');
-          assert.match(await p.locator('.sun-track img').getAttribute('src'), /sun-old9/);
+          await click('#night');
+          assert.match(await p.locator('.sun-track img').getAttribute('src'), /ny-9-night/);
+          assert.equal(await p.locator('#sun-version').textContent(), 'Hall 9 · 54.1 · Night');
           await click('[data-hall="20"]');
-          assert(await p.locator('#old-town').isHidden());
+          assert.match(await p.locator('.sun-track img').getAttribute('src'), /ny-20-night/);
+          await click('#night');
+          assert.match(await p.locator('.sun-track img').getAttribute('src'), /ny-20\.webp/);
           await click('.dock-links a:nth-child(3)');
-          assert.match(await p.locator('.dock-shot img').getAttribute('src'), /sun-Tailor/);
-          await click('#post');
-          assert.equal(await p.locator('.winter-view input').inputValue(), '100');
-          assert(await p.locator('#sleigh').isVisible());
-          await p.locator('.winter-view input').press('Home');
-          assert(await p.locator('#sleigh').isHidden());
+          assert.match(await p.locator('.dock-shot img').getAttribute('src'), /ny-tailor/);
+          await click('#midnight');
+          assert.equal(await p.locator('.party-view input').inputValue(), '100');
+          assert(await p.locator('#blimp').isVisible());
+          await p.waitForFunction(() => /Happy New Year/.test(document.querySelector('#cheer').textContent), null, { timeout: 9000 });
+          assert.equal(await p.locator('#count b').count(), 4);
+          await p.locator('.party-view input').press('Home');
+          assert(await p.locator('#blimp').isHidden());
+          assert(await p.locator('#count').isHidden());
+          assert.equal(await p.locator('#cheer').textContent(), '');
           assert.match(await p.locator('#total').textContent(), /823,600 gold/);
           await p.selectOption('#to-land', '1');
           await p.selectOption('#from-land', '4');

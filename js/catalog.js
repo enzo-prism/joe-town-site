@@ -1,4 +1,4 @@
-// Joe Town 33.0. See scripts/footage/fleet/assets.cjs for the Tailor and candy/export.cjs for Starflight.
+// Joe Town 33.0, with the New Year’s looks from 54.1. See scripts/footage/fleet/assets.cjs for the Tailor and candy/export.cjs for Starflight.
 window.catalog = {
   "looks": [
     {
@@ -74,27 +74,27 @@ window.catalog = {
       "stage": "night"
     },
     {
-      "name": "North Pole",
-      "stage": "barn"
+      "name": "Midnight Countdown",
+      "stage": "fireworks"
     },
     {
-      "name": "Toy Workshop",
+      "name": "Golden Hour",
+      "stage": "fireworks"
+    },
+    {
+      "name": "First of January",
       "stage": "meadow"
     },
     {
-      "name": "Reindeer Run",
-      "stage": "barn"
+      "name": "Confetti Storm",
+      "stage": "fireworks"
     },
     {
-      "name": "Cookie Swap",
-      "stage": "barn"
+      "name": "Grand Finale",
+      "stage": "fireworks"
     },
     {
-      "name": "Tree Lighting",
-      "stage": "meadow"
-    },
-    {
-      "name": "Sugar Plum",
+      "name": "Gumdrop Gala",
       "stage": "velvet"
     },
     {
@@ -102,7 +102,7 @@ window.catalog = {
       "stage": "barn"
     },
     {
-      "name": "Silent Night",
+      "name": "Frozen Lake",
       "stage": "night"
     },
     {
