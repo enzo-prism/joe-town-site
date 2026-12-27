@@ -10,6 +10,6 @@ Joe Town 54.1 replaced Christmas with a New Year’s party. The site follows it.
 
 ## Checks and limits
 
-- `scripts/validate_site.py`, the browser tests at 17 sizes and modes with axe-core, the fleet tests and the phone tests pass in Chromium. WebKit was not available where they ran, so Safari is unchecked.
+- `scripts/validate_site.py`, the browser tests in 18 combinations of size and mode with axe-core, the fleet tests and the phone tests pass in Chromium. WebKit was not available where they ran, so Safari is unchecked.
 - `scripts/footage/fleet/portraits.sh` no longer compiles against today’s game files. The eight looks were drawn by the game’s own renderer instead.
 - Several pictures show the game’s real sign from December 26, “6 days to go”. They will look dated after New Year’s Day. After January 6, swap them for pictures without the party.
