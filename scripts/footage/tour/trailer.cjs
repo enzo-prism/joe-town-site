@@ -7,7 +7,7 @@ const shots = [
   ['tour/orchard', 0.4, 3, 'Build a village for chickens'],
   ['sunrise/picnic', 0.7, 2.5, 'Sweep up the harvest'],
   ['orbit/island', 2, 3, 'Survey the whole island'],
-  ['fleet/eggdrop', 4, 3.5, 'Count down to midnight'],
+  ['fleet/eggdrop', 2.7, 3.5, 'Count down to midnight'],
   ['fleet/toot', 0.8, 3, 'Choose from 42 looks'],
   ['fleet/flutter', 5.3, 2, 'Watch Joe flutter'],
   ['tour/street', 3, 2, 'Build a city'],

@@ -7,3 +7,9 @@ Joe Town 54.1 replaced Christmas with a New Year’s party. The site follows it.
 - **Films.** `eggdrop`, `confetti` and `toot` replace `express`, `snow` and `carol`. The gallery still has 29. The 40-second trailer uses the new clips.
 - **Tailor.** Web looks 18–25 are the five New Year’s looks and the three winter looks of 54.1. The other 34 keep their numbers. 170 pieces is every wardrobe item in 54.1 except the 17 packed-away Christmas ones, and it includes hats won in duels.
 - **Season.** The game shows the party on its own from December 26 through January 6. Nothing on the site turns itself off after that date.
+
+## Checks and limits
+
+- `scripts/validate_site.py`, the browser tests at 17 sizes and modes with axe-core, the fleet tests and the phone tests pass in Chromium. WebKit was not available where they ran, so Safari is unchecked.
+- `scripts/footage/fleet/portraits.sh` no longer compiles against today’s game files. The eight looks were drawn by the game’s own renderer instead.
+- Several pictures show the game’s real sign from December 26, “6 days to go”. They will look dated after New Year’s Day. After January 6, swap them for pictures without the party.

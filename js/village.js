@@ -137,7 +137,7 @@
   const $ = (s) => document.querySelector(s);
   const light = $('#night'),
     scene = $('.sun-track .sun-photo');
-  let hall = 1,
+  let choice = $('.sun-choices a'),
     night = false;
   function picture(link, src, alt) {
     const img = link.querySelector('img');
@@ -148,12 +148,13 @@
       img.animate([{ opacity: 0.65, scale: 1.025 }, {}], { duration: 320, easing: 'ease-out' });
   }
   function update() {
+    const hall = choice.dataset.hall;
     $('#sun-version').textContent = 'Hall ' + hall + ' · 54.1' + (night ? ' · Night' : '');
     light.textContent = night ? 'Back to daylight' : 'See it at night';
     light.setAttribute('aria-pressed', String(night));
     picture(
       scene,
-      'images/fleet/ny-' + hall + (night ? '-night' : '') + '.webp',
+      night ? choice.dataset.night : choice.getAttribute('href'),
       'Hall ' + hall + ' in Joe Town 54.1' + (night ? ' at night' : ''),
     );
   }
@@ -172,7 +173,7 @@
     return links;
   }
   wire('.sun-choices a', (link) => {
-    hall = Number(link.dataset.hall);
+    choice = link;
     $('.sun-story p').textContent = link.dataset.story;
     $('.sun-story h2').textContent = link.querySelector('strong').textContent;
     update();

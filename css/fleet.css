@@ -554,7 +554,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  background: radial-gradient(#0b102899, transparent 62%);
+  background: radial-gradient(#0b1028d9, #0b102866 45%, transparent 70%);
 }
 #count[hidden] {
   display: none;

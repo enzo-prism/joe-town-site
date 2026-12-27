@@ -239,6 +239,13 @@
       "bytes": 30868
     },
     {
+      "path": "images/candy/fireworks.webp",
+      "kind": "Wardrobe backdrop",
+      "source": "54.1 VillageSprites wardrobe_backdrop_fireworks",
+      "sha256": "38dffe0a3209b47e952410b9d66ced05b9848df0ed19b2601667cbc0ffe76ab0",
+      "bytes": 30632
+    },
+    {
       "path": "images/candy/fitting.webp",
       "kind": "Creator-provided in-engine media",
       "source": "Candy Village and The Tailor. See docs/CANDY.md",
@@ -464,17 +471,17 @@
     },
     {
       "path": "images/candy/look18.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "0ca40f0d41cc61174ec0efdc271abebf467b9aa6b23703f7038b9373583c5180",
-      "bytes": 36352
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "2ba3411ee3407c1078ac90bbc57a11d5aabbeddff3180b462ab9a7107891e62a",
+      "bytes": 37514
     },
     {
       "path": "images/candy/look19.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "027161209c301d9dbd691dc74a23bd16c77917304d7026cfea7a4b72244f3065",
-      "bytes": 40924
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "75cec1fa42dd52bd4c4112bb783c66b209f4f4b6383c45f424164830ad7a80b1",
+      "bytes": 44350
     },
     {
       "path": "images/candy/look2.webp",
@@ -485,45 +492,45 @@
     },
     {
       "path": "images/candy/look20.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "9942fa6b6134fbe638cfe4a72fea5d2fbec34c928c9c1f087c6502637aa1cc57",
-      "bytes": 34772
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "b731d562b021625ecf95e2971eb09b29c0327ada8884c8c942ff748dd7ccb988",
+      "bytes": 43728
     },
     {
       "path": "images/candy/look21.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "b0dad69a3fbeed537874f1beaaa8d9ddb4db67e938fff75f70f4aa09fb9584a1",
-      "bytes": 36902
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "22b03ca41c04f9f0329824202f21c2336957a19d871eaa004d1ce83264bc7f2e",
+      "bytes": 45846
     },
     {
       "path": "images/candy/look22.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "7e1043221d4393835053f5205e7397812add5b7df4eb54a3050685569ef82e0a",
-      "bytes": 43242
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "d7f2423b597e737de5e0b2347d3d9321631d184e9e8001e9596ba0a21d14ceb5",
+      "bytes": 36418
     },
     {
       "path": "images/candy/look23.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "f2e79d45fcb5fb842f0ecb70238378bdb3cebf991388725c45711b3e628e648c",
-      "bytes": 38214
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "9ca7a9fa6ed3da46c97254107894397d703ba2ab4885986d78289b792110ddc4",
+      "bytes": 38336
     },
     {
       "path": "images/candy/look24.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "492d236545637a6ce641c02c24263b7217103f73c19a7bc3f71698d9e043604a",
-      "bytes": 35002
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "6fa108794d7113cbe018353240b3fc349ed226aafa2985ab62b5ad8ce94c0732",
+      "bytes": 35026
     },
     {
       "path": "images/candy/look25.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "7cea0431c5c3501526a44b2e8d3ee19f310f267163f451b91e90bbbf9170ec8f",
-      "bytes": 36788
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "4fded824fac91130035c39dc67e5f3c5f7a986fc7f5aa5dea76dfb34685390c4",
+      "bytes": 36120
     },
     {
       "path": "images/candy/look26.webp",
@@ -807,17 +814,17 @@
     },
     {
       "path": "images/candy/thumb18.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "c89657758a72f104229b886443100520dfaa468d1e0a83a58937acbb5f30e8ea",
-      "bytes": 4822
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "c919fa728957d62e45e815b8a6a959803bbafe9a69c39f9a2020b04993741d74",
+      "bytes": 4926
     },
     {
       "path": "images/candy/thumb19.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "0118e5c28ab039ae026e13611d9bbcc448ffd9d27bd5d59fc813ae907c6c0f41",
-      "bytes": 5270
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "22f3424eebac22c1f6a390e85e7c51ad88d0fdd91ccbb22b056a0beaa415296e",
+      "bytes": 5250
     },
     {
       "path": "images/candy/thumb2.webp",
@@ -828,45 +835,45 @@
     },
     {
       "path": "images/candy/thumb20.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "d5531a507108a1e756eef6af605afabc5c18c5ffd57fba37e0f0cdae078afdc9",
-      "bytes": 5360
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "1b1cc2b6ee98d802572bffeda0a9426b98e9ab952333594d4c8c3d63bc071235",
+      "bytes": 5542
     },
     {
       "path": "images/candy/thumb21.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "7a177b87ce7754c5b39f44d038f8365ea842aaabcf10a53daf888aa3793891d9",
-      "bytes": 5106
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "1c3bf5475a50150c1380582b5796aa5d18d398e8d6fae87af1fc854a58f2f614",
+      "bytes": 5330
     },
     {
       "path": "images/candy/thumb22.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "5f69e1898ee625c2da7dfd8c04526523d6ae907f60ec95d5846dc990cc63abc8",
-      "bytes": 5568
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "bd1e617d35c54373897e857c0cf085b4153441acbf0d24593c9469ee1e5e57fc",
+      "bytes": 4808
     },
     {
       "path": "images/candy/thumb23.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "19402568b45c4e63acee08c6592645d7283ad60d0c43773ee7f084f233c90312",
-      "bytes": 5108
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "489bdc2b5ffb6298af2953b323b2bc39075e3eb0d522c4b267fed859e4bd9151",
+      "bytes": 5036
     },
     {
       "path": "images/candy/thumb24.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "82acf362408949e110a2aaf7eca3a8a1e7b07e58c93462b8484b76fcd23e85f8",
-      "bytes": 5144
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "20602edc4dbabad7207066c31e7307c00fcda60fcda3e5919d1e127212664d5d",
+      "bytes": 5040
     },
     {
       "path": "images/candy/thumb25.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "2e28cf582b472aca358d895ac2b8d60f30540d9f3fd730e397c58dc2ab83b98a",
-      "bytes": 5102
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "85ed32baa55e9f31b43fe928dd299743f443ecc33115e1462aad4061a446edaa",
+      "bytes": 5106
     },
     {
       "path": "images/candy/thumb26.webp",
@@ -1108,17 +1115,17 @@
     },
     {
       "path": "images/candy/turn18.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "b5f3cdd14ae1cf87dc1bf8120048a7c870e7da50a8626a198bdb4b4e130e6cd3",
-      "bytes": 319940
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "0277d0cc90e8a2478c0e4ff73c866c27ff7fae525cb5bfb4bb89cf5b56acc583",
+      "bytes": 315838
     },
     {
       "path": "images/candy/turn19.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "b15d41dea6480dc5c975c82a70890219b5a43f1e22b10dcae96f1aede39bd93f",
-      "bytes": 346600
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "15345a998d723f4e8a91e8a5850226b92c62b8a039c40932be3b06d7b0882b62",
+      "bytes": 362846
     },
     {
       "path": "images/candy/turn2.webp",
@@ -1129,45 +1136,45 @@
     },
     {
       "path": "images/candy/turn20.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "9eafbb1d48097d4fc0374513a108b091372293aa532a7977470c037c6abb6730",
-      "bytes": 329928
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "2b15a6f2eead9e5de4ff01ec70af3e4569e536c0120a1088032d681958002fe7",
+      "bytes": 380494
     },
     {
       "path": "images/candy/turn21.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "38363534135b9b44a1f7204a926d188ffac4a5e0622be6e8331337af577d33a9",
-      "bytes": 326638
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "41de1c24995323eff3f603316380a998157e74814c72a0608114d5cc0e86a53d",
+      "bytes": 362264
     },
     {
       "path": "images/candy/turn22.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "c00883a5f6e80a84b1c3dc76e1ad637593e1a24f5f24ecea6d527641ae7b15e4",
-      "bytes": 369134
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "654a191b4a5e4f4abd80ee45cfc5baafc6fa8c53acf5afbddf521bb8b43086d5",
+      "bytes": 325916
     },
     {
       "path": "images/candy/turn23.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "41cdb5b18f3d1d3ed13d4032ea04cfe5fe5c9755dbefbb968c9f2087f3dd0215",
-      "bytes": 336524
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "1d0ab6daba64d8afac37d9209a69e275b343cc846b209bf158a5589472064d6e",
+      "bytes": 332774
     },
     {
       "path": "images/candy/turn24.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "11d7e9a5ac33acab62ee13928a120e4d4c21e8d980ed6120be35b697cc0ce407",
-      "bytes": 329012
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "a91fe86373bd31ea6b3554672a76b2b08e90b39b4f4c695a0cafc4115bc0fa76",
+      "bytes": 323486
     },
     {
       "path": "images/candy/turn25.webp",
-      "kind": "JoeRig 33.0",
-      "source": "scripts/footage/fleet/portraits.sh and assets.cjs",
-      "sha256": "ec190a3586c59cd35749247b9d68eb2018fb04af19c652dbccf1dc5f97a210d1",
-      "bytes": 325510
+      "kind": "JoeRig 54.1",
+      "source": "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md",
+      "sha256": "f7ab4f1576c49fbc2e919d8eff08208dafa2460bde59adbb1168c2b16238d0b9",
+      "bytes": 323754
     },
     {
       "path": "images/candy/turn26.webp",
@@ -1387,20 +1394,6 @@
       "bytes": 250090
     },
     {
-      "path": "images/fleet/after.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "93ffc10dae700237dd28f470c3051a2fc349678e93f78cf6af48d667b77a955e",
-      "bytes": 226532
-    },
-    {
-      "path": "images/fleet/before.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "1e0857cee3a654d460f22671aed4d629c712d73332e1181810a8b85c5ba0de3f",
-      "bytes": 215750
-    },
-    {
       "path": "images/fleet/capture11.webp",
       "kind": "Village and battle preview",
       "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
@@ -1436,18 +1429,18 @@
       "bytes": 94634
     },
     {
-      "path": "images/fleet/carol.mp4",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "912d194c7eace834bae4b6e9b72a3870e6f7084149cdaf1ba464ac3369fbe5d4",
-      "bytes": 1230459
+      "path": "images/fleet/confetti.mp4",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "31e7b5683598718d74965013ef2d0cf21d250d1671d54d20eb7cb5d1c808f5dc",
+      "bytes": 1268006
     },
     {
-      "path": "images/fleet/carol.webp",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "bfbe01f8bc760519bf20f2820f5d59968de1e65d80cc70b733268e3c4536f8f0",
-      "bytes": 21696
+      "path": "images/fleet/confetti.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "3ad6c7cb2e2a84b5858899f6005814767ab367b18e882b4d8babdb59ae522071",
+      "bytes": 37822
     },
     {
       "path": "images/fleet/corn.webp",
@@ -1455,6 +1448,20 @@
       "source": "32.6 VillageSprites, scripts/footage/fleet/assets.cjs",
       "sha256": "050a5639969c44937446e4fccba8a565a61fdec35e39f899296d47577772bd68",
       "bytes": 5824
+    },
+    {
+      "path": "images/fleet/eggdrop.mp4",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "6b06015092365025b0c44393892455a9fae35f6807da38fd88dde4e6635a1d4c",
+      "bytes": 2805145
+    },
+    {
+      "path": "images/fleet/eggdrop.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "bf7d78855b3d8e8a29e24b38caf72e7f5211251d6294718339bbb107a048afcc",
+      "bytes": 70500
     },
     {
       "path": "images/fleet/eggs.webp",
@@ -1469,27 +1476,6 @@
       "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
       "sha256": "73a14696fb5d0265fa7f5e31e52b46911d1f92ce8ec551d523935f3860d72060",
       "bytes": 144914
-    },
-    {
-      "path": "images/fleet/evening.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "9da6e4ae90cd3a4542afc3e6672a5a1898a6270e885e80946d59a7f61b1a4155",
-      "bytes": 219420
-    },
-    {
-      "path": "images/fleet/express.mp4",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "8dea2088051f2decaf974ddbb5b10fc141239166cd45de86c40736da964159b5",
-      "bytes": 2788756
-    },
-    {
-      "path": "images/fleet/express.webp",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "baccaf1c19dbf6fb3dc04088fe6b9fd4d985c8443ea2573879a5463108343f72",
-      "bytes": 83260
     },
     {
       "path": "images/fleet/fleet1.webp",
@@ -1737,25 +1723,123 @@
       "bytes": 14760
     },
     {
-      "path": "images/fleet/noel_post.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "a3a298c682d97e9dbcfa094e0f2fa44ff1a3a217360fc2a81bbb5dfa94848e7c",
-      "bytes": 9636
+      "path": "images/fleet/newyear_after.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "a5b22e19f0245e2f4aeb2ce3321a8faf0947e67167d17b389ed1e613f98a28c4",
+      "bytes": 267258
     },
     {
-      "path": "images/fleet/noel_sleigh.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "5778d4d633237e820c5c9b1e59bd10f127f154a5187eeee040635287a906d0bc",
-      "bytes": 12902
+      "path": "images/fleet/newyear_before.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "be1108ab27209ef6b96eca41de5731a301ffd6b1a4b03d027016cdddc4725f98",
+      "bytes": 348814
     },
     {
-      "path": "images/fleet/orbit.webp",
-      "kind": "Village and battle preview",
-      "source": "Supplied game captures and artwork, scripts/footage/fleet/assets.cjs",
-      "sha256": "cb865b88fff551791316bccfe2d47c39da52a2b31240fcad4d7e1f1096b0788c",
-      "bytes": 170310
+      "path": "images/fleet/newyear_blimp.webp",
+      "kind": "New Year’s art",
+      "source": "54.1 VillageSprites eve_blimp, eve_tower and eve_digit_0 through 9, resized",
+      "sha256": "cd8479f56a99d0a203f239d84535d969d2f81032272f3e6f2599d25dec7a379a",
+      "bytes": 19542
+    },
+    {
+      "path": "images/fleet/newyear_digits.webp",
+      "kind": "New Year’s art",
+      "source": "54.1 VillageSprites eve_blimp, eve_tower and eve_digit_0 through 9, resized",
+      "sha256": "dc9b6ffe66c6eddca97a4040d52a4f457fb5486ddee0d31491fe3d6d93dba4fe",
+      "bytes": 29926
+    },
+    {
+      "path": "images/fleet/newyear_evening.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "2a83568cbcff19c3ff0cb65302ce14e7635515da17999b81edbed1bb83c349c2",
+      "bytes": 208674
+    },
+    {
+      "path": "images/fleet/newyear_orbit.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "21f6e54fd456d9902aa5cce1144ba0fea9b42c14f3a3f067bb12e41adb469f50",
+      "bytes": 283948
+    },
+    {
+      "path": "images/fleet/newyear_tower.webp",
+      "kind": "New Year’s art",
+      "source": "54.1 VillageSprites eve_blimp, eve_tower and eve_digit_0 through 9, resized",
+      "sha256": "8baf66625e47234640835150d5adf3089f124aa6a6ac7841855c26a05afc995f",
+      "bytes": 16112
+    },
+    {
+      "path": "images/fleet/ny-1-night.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "5f8a17a0a9aa8474a4ad5bb6eb4477f5c8aab54020442ef71554d5c2a2cd8ca9",
+      "bytes": 252462
+    },
+    {
+      "path": "images/fleet/ny-1.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "8efe3cfccc005959839d24ccb20795dc9fe16c9922ea1d47b09ee6d0496c579e",
+      "bytes": 357808
+    },
+    {
+      "path": "images/fleet/ny-20-night.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "decc77f2021b6c72fa77300fa2ce02f0d777fc83e339c640c34d35b8885e41e6",
+      "bytes": 250406
+    },
+    {
+      "path": "images/fleet/ny-20.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "daeabc798f0567e3231e2a844301afbae9de821c46dec20d0f13319643a51c72",
+      "bytes": 345198
+    },
+    {
+      "path": "images/fleet/ny-8-night.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "a7eba08d311cec413114c4f1750597a7987c3a6f347e0801794b1f774140c540",
+      "bytes": 243086
+    },
+    {
+      "path": "images/fleet/ny-8.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "ed29839458e57dad7242c9f0c5f110df5dc0ba40d263ee431486cfa1099c9715",
+      "bytes": 325560
+    },
+    {
+      "path": "images/fleet/ny-9-night.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "c1af2044f53f43548d7e64d92d6a8e45f381a294a20c1d9d521eff7defd6cdc5",
+      "bytes": 253102
+    },
+    {
+      "path": "images/fleet/ny-9.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "a825ba76d8c208455591a9e861cc153d7253728f83472573d75ebd1230902dec",
+      "bytes": 348242
+    },
+    {
+      "path": "images/fleet/ny-phone.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "893e65081cae16df88c1d9ee2b126e65c45b5addf5d0ca20823a59dbf0a9d99c",
+      "bytes": 243548
+    },
+    {
+      "path": "images/fleet/ny-tailor.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "b558b9656fc4b72a8f331c38631035b5450da3976a3cbf0d5a54f87130c9162a",
+      "bytes": 184054
     },
     {
       "path": "images/fleet/relic.webp",
@@ -1772,48 +1856,6 @@
       "bytes": 238034
     },
     {
-      "path": "images/fleet/snow.mp4",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "e0127773c32336c56a721d31528ff4f6dbf1de75ae088a48cad1e4de64992d93",
-      "bytes": 1470550
-    },
-    {
-      "path": "images/fleet/snow.webp",
-      "kind": "Gameplay clip and poster",
-      "source": "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh",
-      "sha256": "108cccca891e99c4c60d161608785cefa4968ba092c0643e6b9a2c3a047a1892",
-      "bytes": 69516
-    },
-    {
-      "path": "images/fleet/sun-1.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "e64d8dabea30d1b4656474e9ccb685cf096ebf5b273cdfc582da41f85804a991",
-      "bytes": 247934
-    },
-    {
-      "path": "images/fleet/sun-20.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "be04359a8241a4598bd2936bfab4748a107e41dee952cd26fafc065cdcebda92",
-      "bytes": 254228
-    },
-    {
-      "path": "images/fleet/sun-8.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "da01e04d39e4b5108ff63c9e0cc0052aa8f6b68bc3aa7efa35555e705923f8bb",
-      "bytes": 224942
-    },
-    {
-      "path": "images/fleet/sun-9.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "249a301770a397d69a7b124d8ba23efba45d8eccb2b8e3ea904d657706d445b6",
-      "bytes": 248818
-    },
-    {
       "path": "images/fleet/sun-Chest.webp",
       "kind": "Sunlit Village 33.0",
       "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
@@ -1826,13 +1868,6 @@
       "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
       "sha256": "1ca4a6113c72e910d12c8a78798513b1a9122b85686d129bce5940ced4edeec3",
       "bytes": 255144
-    },
-    {
-      "path": "images/fleet/sun-Tailor.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "57c38dc44470c1ee42f323d3a1d496440f801f840010f6f5e8bb6d5fee72a3c1",
-      "bytes": 116094
     },
     {
       "path": "images/fleet/sun-dock_army.webp",
@@ -1863,20 +1898,6 @@
       "bytes": 9150
     },
     {
-      "path": "images/fleet/sun-old1.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "4fed36139d3ac5aea144d8fd1fcf19d374ad50392be3b6ef91896e26529af108",
-      "bytes": 244116
-    },
-    {
-      "path": "images/fleet/sun-old9.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "5745b554e2a04f36148b0d10cbdbe0407bb8cbd965656d79e61867964643e4f9",
-      "bytes": 242626
-    },
-    {
       "path": "images/fleet/sun-shop.webp",
       "kind": "Sunlit Village 33.0",
       "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
@@ -1891,11 +1912,18 @@
       "bytes": 199354
     },
     {
-      "path": "images/fleet/sun-winter.webp",
-      "kind": "Sunlit Village 33.0",
-      "source": "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh",
-      "sha256": "957c66d6aa7e6b44e20e44545a740937c5985357c67d226eadb8cafe2a46b743",
-      "bytes": 219876
+      "path": "images/fleet/toot.mp4",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "53532b73be43bf43b8ef5160aaa52027ede3c4c3d4c5e9a58c91246ca3393083",
+      "bytes": 1092977
+    },
+    {
+      "path": "images/fleet/toot.webp",
+      "kind": "New Year’s 54.1",
+      "source": "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md",
+      "sha256": "670cc030e3328c766234ecdb1ae39cf25daf72612a3564d97c20d2fa1d9cd719",
+      "bytes": 30092
     },
     {
       "path": "images/fleet/wars.mp4",
@@ -2278,9 +2306,9 @@
     {
       "path": "images/tour/gameplay.mp4",
       "kind": "40-second site trailer",
-      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 33.0, campaign end card and village-peace-excerpt.",
-      "sha256": "727e7e4497a47523eac0cad553a9fe7cccdab13c528cb4fb69fb767d534c3fb6",
-      "bytes": 5503804
+      "source": "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 54.1, campaign end card and village-peace-excerpt.",
+      "sha256": "2e02da0f020adf48d48d3e9dc6f3c71434ceb78e9fe567cb8be46347baf619dc",
+      "bytes": 5114911
     },
     {
       "path": "images/tour/hills.webp",
