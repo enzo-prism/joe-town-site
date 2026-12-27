@@ -392,7 +392,7 @@ def main() -> int:
     budgets = {"hero-1600": 2_600_000, "hero-": 1_800_000, "raid14s-1280": 2_500_000, "raid45-1280": 2_500_000, "tags45-1280": 2_500_000, "rival-1280": 2_500_000, "trailer-": 8_000_000}
     budgets.update({"town.mp4": 4_000_000, "tailor.mp4": 4_000_000, "starflight.mp4": 5_000_000, "picnic.mp4": 3_000_000, "preview.mp4": 4_000_000})
     budgets.update({"joe-can.mp4": 5_500_000, "island.mp4": 7_000_000, "gameplay.mp4": 8_000_000, "squad.mp4": 3_500_000})
-    budgets.update({"fox.mp4": 6_000_000, "wars.mp4": 2_500_000, "express.mp4": 3_100_000})
+    budgets.update({"fox.mp4": 6_000_000, "wars.mp4": 2_500_000, "eggdrop.mp4": 3_100_000})
     for clip in sorted((ROOT / "images").rglob("*")):
         if clip.suffix not in {".mp4", ".webm"}:
             continue
@@ -414,7 +414,7 @@ def main() -> int:
     movies = re.findall(r'<a href="(images/[^"]+\.mp4)" data-movie="([^"]+)"', index.split('id="game"', 1)[-1].split('</section>', 1)[0])
     if len(movies) != 29 or any(len(set(col)) != 29 for col in zip(*movies)):
         fail(errors, "Expected 29 distinct films and film IDs in the gallery")
-    # Only the eight Christmas buttons receive a thumbnail URL at startup.
+    # Only the eight New Year’s and winter buttons receive a thumbnail URL at startup.
     base.update(f"images/candy/thumb{i}.webp" for i in range(18,26))
     scenes = {"admiral-square": 1_600_000, "admiral": 1_800_000}
     base.difference_update(f"images/fleet/{scene}.webp" for scene in scenes)

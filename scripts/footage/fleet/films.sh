@@ -7,9 +7,6 @@ clip(){
 }
 clip "$1/Sky Fleet/Fox King.mp4" fox 4
 clip "$1/Sky Fleet/Flock Wars.mp4" wars 1
-clip "$1/Christmas Express/Christmas Express.mp4" express 3
-clip "$1/Christmas Express/Carol.mp4" carol 2
-clip "$1/Christmas 32.4/Christmas.mp4" snow 2
 clip "$1/Village Studio/Meet the flock.mp4" meet 1
 ffmpeg -y -v error -i "$1/Sunlit Village/Greetings.mp4" -an -c:v libx264 -threads 5 -pix_fmt yuv420p -crf 22 -preset medium -movflags +faststart images/fleet/flutter.mp4
 ffmpeg -y -v error -ss 6.9 -i images/fleet/flutter.mp4 -vf 'scale=450:450,pad=800:450:175:0:color=0x0f1f28' -frames:v 1 -quality 82 images/fleet/flutter.webp

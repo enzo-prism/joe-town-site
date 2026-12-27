@@ -32,8 +32,6 @@ async function write(src, name, w, q = 86, rotate = 0) {
   for (let i = 1; i <= 25; i++) await write(sprites + 'atlas_' + i + '.png', 'fleet' + i, 1536, 89);
   for (const name of ['gold', 'corn', 'relic'])
     await write(sprites + 'icon_currency_' + name + '.png', name, 96);
-  for (const name of ['before', 'after', 'evening', 'orbit', 'noel_sleigh', 'noel_post'])
-    await write(source + '/Christmas Express/Art/' + name + '.png', name, 1440);
   for (const i of [5, 6, 7, 11, 12])
     await write(
       source + '/Sky Fleet/Encounter Atlas/Art/screen' + i + '.png',

@@ -134,7 +134,7 @@
   margin-block: 6px;
 }
 .fleet-sky,
-.winter-sky,
+.party-sky,
 .war-sky {
   isolation: isolate;
   position: relative;
@@ -143,8 +143,8 @@
     url(../images/fleet/admiral.webp) center 30% / cover;
   border-bottom: 1px solid var(--line);
 }
-.winter-sky {
-  background: radial-gradient(ellipse at 65% 35%, #174358, transparent 75%), #0b131e;
+.party-sky {
+  background: radial-gradient(ellipse at 65% 35%, #2b2a6b, transparent 75%), #0c0f22;
 }
 .war-sky {
   background: radial-gradient(ellipse at 70% 30%, #1e263e, transparent 85%), #101722;
@@ -153,7 +153,7 @@
   padding-block: clamp(34px, 4vw, 70px);
 }
 .fleet-sky .atlas-heading,
-.winter-sky .atlas-heading {
+.party-sky .atlas-heading {
   margin-bottom: 32px;
   align-items: end;
 }
@@ -461,23 +461,23 @@
 #directory .stage-index h3 {
   font-size: 30px;
 }
-.winter-view,
+.party-view,
 .survey {
   position: relative;
   overflow: hidden;
   background: #0d141f;
 }
-.winter-view {
+.party-view {
   --edge: 35%;
 }
-.winter-view img:nth-child(2),
-#flakes,
-.winter-view input {
+.party-view img:nth-child(2),
+#glitter,
+.party-view input {
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 0 var(--edge));
 }
-.winter-view input {
+.party-view input {
   opacity: 0;
   clip-path: none;
   cursor: ew-resize;
@@ -486,17 +486,17 @@
   margin: 0;
   touch-action: pan-y;
 }
-.winter-view:focus-within {
+.party-view:focus-within {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
-.winter-view:has(input[aria-valuetext='0% winter']) i:before,
-.winter-view:has(input[aria-valuetext='0% winter']) i:after,
-.winter-view:has(input[aria-valuetext='100% winter']) i:before,
-.winter-view:has(input[aria-valuetext='100% winter']) i:after {
+.party-view:has(input[aria-valuetext='0% decorated']) i:before,
+.party-view:has(input[aria-valuetext='0% decorated']) i:after,
+.party-view:has(input[aria-valuetext='100% decorated']) i:before,
+.party-view:has(input[aria-valuetext='100% decorated']) i:after {
   display: none;
 }
-.winter-view i {
+.party-view i {
   position: absolute;
   left: clamp(18px, var(--edge), calc(100% - 18px));
   top: 50%;
@@ -509,8 +509,8 @@
   border-radius: 100%;
   box-shadow: 0 2px 12px #0008;
 }
-.winter-view i:before,
-.winter-view i:after {
+.party-view i:before,
+.party-view i:after {
   content: '';
   height: 60vh;
   width: 3px;
@@ -519,50 +519,110 @@
   position: absolute;
   bottom: 100%;
 }
-.winter-view i:after {
+.party-view i:after {
   top: 100%;
 }
-#flakes {
+#glitter {
   background:
-    radial-gradient(white 1.5px, transparent 2.5px) 0 0/73px 89px,
-    radial-gradient(#fff9 1px, transparent 2px) 0 0/33px 45px;
+    radial-gradient(#ffd75e 1.5px, transparent 2.5px) 0 0/97px 121px,
+    radial-gradient(#ff7ab8b0 1px, transparent 2px) 20px 30px/71px 89px,
+    radial-gradient(#6ff0dcb0 1px, transparent 2px) 44px 12px/83px 103px;
 }
-.moving .in-sight #flakes {
-  animation: snowfall 8s linear infinite;
+.moving .in-sight #glitter {
+  animation: glitter 11s linear infinite;
 }
-@keyframes snowfall {
+@keyframes glitter {
   to {
     background-position:
-      73px 178px,
-      33px 225px;
+      97px 242px,
+      91px 208px,
+      127px 218px;
   }
 }
-#sleigh {
+#blimp {
   position: absolute;
-  left: 78%;
-  top: 6%;
-  rotate: -6deg;
-  width: 21%;
+  left: 76%;
+  top: 5%;
+  width: 22%;
   pointer-events: none;
-  filter: drop-shadow(0 10px 9px #2b12088a);
+  filter: drop-shadow(0 10px 9px #10122b8a);
 }
-#post {
+#count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: radial-gradient(#0b102899, transparent 62%);
+}
+#count[hidden] {
+  display: none;
+}
+#count b {
+  width: 17%;
+  aspect-ratio: 1;
+  margin-inline: -1.8%;
+  background: url(../images/fleet/newyear_digits.webp) calc(var(--digit) * 100% / 9) 0/1000% 100%;
+}
+#count b:only-child {
+  width: 34%;
+}
+.moving #count b {
+  animation: digit 0.32s ease-out;
+}
+@keyframes digit {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+.burst {
+  position: absolute;
+  pointer-events: none;
+}
+.burst u {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: hsl(var(--hue) 100% 68%);
+  box-shadow: 0 0 10px 2px hsl(var(--hue) 100% 60%);
+  opacity: 0;
+  rotate: var(--turn);
+  animation: burst 1.5s cubic-bezier(0.1, 0.7, 0.4, 1) var(--wait) 2;
+}
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(clamp(50px, 9vw, 120px));
+  }
+}
+#midnight {
   display: flex;
   align-items: center;
   gap: 10px;
   font: 700 22px var(--display);
   text-transform: uppercase;
-  background: #10342e;
-  color: #effff1;
+  background: #1c1d55;
+  color: #fff6d8;
   padding: 0 16px 0 4px;
-  border: 1px solid #63e6b9;
+  border: 1px solid #ffd75e;
 }
-#post img {
+#midnight img {
   width: 70px;
 }
-#delivery {
+#cheer {
   display: block;
-  color: #9ff6ca;
+  color: #ffe08a;
   margin-top: 8px;
 }
 .survey small {
@@ -690,7 +750,7 @@
     grid-template-columns: 1fr;
   }
   .fleet-sky .atlas-heading,
-  .winter-sky .atlas-heading {
+  .party-sky .atlas-heading {
     align-items: start;
     gap: 10px;
     margin-bottom: 20px;
