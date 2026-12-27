@@ -1,5 +1,7 @@
 # Sky Fleet and Sunlit Village · December 15, 2026
 
+The Christmas section, films and looks described in earlier versions of this page were replaced on December 26. See [NEW_YEAR.md](NEW_YEAR.md).
+
 The [32.6 game revision](https://github.com/enzo-prism/joe-town/tree/9576f0983fcf58cad9af2c35ad30031050d9bf2c) supplies the catalog and encounter strips. [33.0](https://github.com/enzo-prism/joe-town/tree/a75edf2c1b4de05f7398836a8490dd139e6038f0) adds new character geometry, Hall models, animation and navigation. The campaign rules and Tailor collection stayed the same. The site serves static files. The tools below are for regenerating assets on a Mac.
 
 ## Gameplay references
@@ -7,7 +9,7 @@ The [32.6 game revision](https://github.com/enzo-prism/joe-town/tree/9576f0983fc
 - The campaign export reads VillageCampaignCatalog and ChapterBiome in GameCore. Each row of six miniatures comes from atlas_1 through atlas_20. The player can compare fresh loot with the 15% repeat amount, rounded down separately per resource. The sixth fort is the boss. Link to a specific one with `fleet.html#stage-73`.
 - The practice boards use the first five ships from atlas_21 through atlas_25 and sample scores. Each board has one best target by unearned stars and then lowest Hall. These exercises do not simulate battles or award loot.
 - VillageLandGrant and the Village land table in GAME_DESIGN.md define unlocks and prices. The calculator sums the rows between two island sizes. Its mint diamond illustrates added area on a fixed 56 × 56 screenshot. The Lucky Coop example uses the triple egg result in VillageLuckyCoop.swift.
-- The first 24 entries of TailorSet.featured in the game supply eight Christmas and 16 other new looks. Web asset indices 0–17 stay stable. The remaining indices are 18–25 and 26–41. All 42 portraits, thumbnails and turntables are rendered with the 33.0 rig. The website initially shows North Pole. No web selection changes an in-game outfit.
+- The first 24 entries of TailorSet.featured in the game supplied eight Christmas and 16 other new looks in 33.0. Web asset indices 0–17 stay stable. The remaining indices are 18–25, now the New Year’s and winter looks from 54.1, and 26–41. All 42 portraits, thumbnails and turntables are rendered with the 33.0 rig. The website initially shows Midnight Countdown. No web selection changes an in-game outfit.
 
 ## Regeneration
 
@@ -30,7 +32,7 @@ AXE=1 node scripts/browser_tests.cjs
 node scripts/fleet_tests.cjs
 ```
 
-The supplied recordings span Village Studio (32.2), Christmas (32.4), Christmas Express and Sky Fleet (32.5), and Sunlit Village (33.0). Greetings, Carol and Meet the flock are character studies from the game renderer. The 32.6 screens show test villages. The 40-second trailer combines clips from 24.0–33.0 with the game's music and a campaign end card. The Fox King clip shows a seeded army. The Flock Wars demo ends the attacks early to show the return trip and chest.
+The supplied recordings span Village Studio (32.2), Sky Fleet (32.5), and Sunlit Village (33.0). Greetings and Meet the flock are character studies from the game renderer. The 32.6 screens show test villages. The 40-second trailer combines clips from 24.0–54.1 with the game's music and a campaign end card. The Fox King clip shows a seeded army. The Flock Wars demo ends the attacks early to show the return trip and chest.
 
 Repeat the browser checks with BASE set to the canonical URL after deployment. Compare assets against the published output. Check native share sheets and in-game invitation handling separately on devices.
 

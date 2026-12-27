@@ -14,7 +14,7 @@
 
 - [Joe Town](https://gojoetown.com/) — 29 films and gameplay previews, four campaign milestones, a World Egg squad planner, an eight-part field guide, a 42-look fitting room, ten playable Starflight routes and four Lantern Roads puzzles.
 - [Sky Fleet](https://gojoetown.com/fleet.html) — preview 120 forts, 20 bosses and the Flock Wars scoring rules in 32.6.
-- [Village](https://gojoetown.com/village.html) — preview the 33.0 Sunlit Village and Christmas Express, estimate land costs, and see how Golden Egg rewards work.
+- [Village](https://gojoetown.com/village.html) — preview the Sunlit Village and its New Year’s party (54.1), estimate land costs, and see how Golden Egg rewards work.
 - [Friends and visits](https://gojoetown.com/friends.html) — illustrated invitations, the 32.1 walkthrough and a browser postcard maker. Only in-game invitations carry town snapshots.
 - [Star atlas](https://gojoetown.com/atlas.html) — all ten Starflight worlds, a searchable index of stages 61–120 and links to play each route.
 - [Playground](https://gojoetown.com/playground.html) — interactive scenes from versions 16.4 through 20.

@@ -26,9 +26,9 @@ Enzo asked for a tougher strategy identity on December 13, 2026. The blocky floc
 
 The reference is [Joe Town 33.0](https://github.com/enzo-prism/joe-town/tree/a75edf2c1b4de05f7398836a8490dd139e6038f0). On December 15, 2026 Apple showed iPhone and iPad 16.4 and Mac 31.2 for sale. Both platforms had 32.1 waiting for review and 32.6 in internal testing (iOS build 153 and Mac build 154). Recheck release.json with Apple before promoting preview copy. Keep recording versions intact.
 
-- The 33.0 Sunlit Village tour pairs Mac captures of the same town at Halls 1 and 9 across two versions. The four dock icons link to related previews. Treat the scenes as demonstrations. The site has no connection to game saves.
+- The Sunlit Village tour shows 54.1 captures of a town at Halls 1, 8, 9 and 20 by day and by night. The four dock icons link to related previews. Treat the scenes as demonstrations. The site has no connection to game saves.
 - Sky Fleet covers all 120 stages. Show the selected stage’s miniature, biome effect and unclaimed loot. Keep the practice board separate from saved game data. The Starflight atlas focuses on Hall upgrades and playable routes for the last ten chapters.
-- The village comparison and the sleigh are web previews. Do not imply that moving a slider affects any player's save. Land planning uses permanent upgrades purchased in sequence. The Golden Egg example reports a total reward, including any overflow to the wagon.
+- The village comparison and the New Year’s countdown are web previews. Do not imply that moving a slider affects any player's save. Land planning uses permanent upgrades purchased in sequence. The Golden Egg example reports a total reward, including any overflow to the wagon.
 - Use a real capture for each step of an island visit. The invitation holds a snapshot. Distinguish visiting from friendly raids and from the website's postcard maker. The browser renders a souvenir PNG without access to game saves or invite data.
 - The atlas links each cluster of six stages to its Hall's puzzle. Use a planet's number and name alongside color. Keep the static directory and ordinary links available without JavaScript.
 - Show one example per decision. The campaign milestones visit Halls 1, 7, 11 and 20. A squad raid and the World Egg show why the landmark matters.

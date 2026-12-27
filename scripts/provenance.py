@@ -58,7 +58,11 @@ def kind(rel: str) -> tuple[str, str]:
             return "Sunlit Village 33.0", "Supplied game art, captures and character reel, scripts/footage/fleet/sunlit.cjs and films.sh"
         if stem.startswith("admiral") or stem == "share":
             return "Campaign illustration", "OpenAI image generation, scripts/footage/fleet/assets.cjs and card.cjs"
-        if stem in ("fox", "wars", "express", "meet", "snow", "carol"):
+        if stem in ("newyear_blimp", "newyear_tower", "newyear_digits"):
+            return "New Year’s art", "54.1 VillageSprites eve_blimp, eve_tower and eve_digit_0 through 9, resized"
+        if stem.startswith(("newyear", "ny-")) or stem in ("eggdrop", "confetti", "toot"):
+            return "New Year’s 54.1", "Game captures at 3859b29f with a test village. See docs/NEW_YEAR.md"
+        if stem in ("fox", "wars", "meet"):
             return "Gameplay clip and poster", "Supplied 32.2–32.5 recording, scripts/footage/fleet/films.sh"
         if stem.startswith("fleet") or stem in ("gold", "corn", "relic"):
             return "Game art", "32.6 VillageSprites, scripts/footage/fleet/assets.cjs"
@@ -87,7 +91,7 @@ def kind(rel: str) -> tuple[str, str]:
         if stem.endswith("-small"):
             return "31.1 game UI thumbnail", "scripts/footage/tour/assets.cjs from " + stem[:-6] + ".png"
         if stem == "gameplay":
-            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 33.0, campaign end card and village-peace-excerpt."
+            return "40-second site trailer", "scripts/footage/tour/trailer.cjs. Game footage 24.0 through 54.1, campaign end card and village-peace-excerpt."
         if stem in {"lamp", "hills", "tree", "flowers"}:
             return "Lantern Roads art", "31.1 game resources. See docs/CANDY.md"
         if stem in {"peck", "watch", "legends", "joe", "raising", "nests", "friends", "lucky"}:
@@ -98,6 +102,10 @@ def kind(rel: str) -> tuple[str, str]:
     if rel.startswith("images/candy/"):
         if re.fullmatch(r"hall1[1-9]|hall20", stem):
             return "Sunlit Village 33.0", "VillageSprites/cosmos_" + stem + ".png"
+        if re.fullmatch(r"(?:look|turn|thumb)(?:1[89]|2[0-5])", stem):
+            return "JoeRig 54.1", "TailorSet.newYear and TailorSet.winter. See docs/NEW_YEAR.md"
+        if stem == "fireworks":
+            return "Wardrobe backdrop", "54.1 VillageSprites wardrobe_backdrop_fireworks"
         if re.fullmatch(r"(?:look|turn|thumb)[0-9]+", stem):
             return "JoeRig 33.0", "scripts/footage/fleet/portraits.sh and assets.cjs"
         if stem in ("autumn", "laurel"):

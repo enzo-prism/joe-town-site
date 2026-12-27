@@ -520,8 +520,8 @@
         ? ['fleet.html#stage-6', 'Scout the Fox King']
         : id === 'wars'
           ? ['fleet.html#wars', 'Try the war board']
-          : ['snow', 'express'].includes(id)
-            ? ['village.html', 'Visit the winter village']
+          : ['confetti', 'eggdrop'].includes(id)
+            ? ['village.html#newyear', 'Join the New Year’s party']
             : id === 'spot'
               ? ['friends.html', 'Explore island visits']
               : id === 'squad'
